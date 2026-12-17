@@ -1,5 +1,116 @@
 # Tracker
 
-A personal, offline-first app for tracking **daily food intake** (calories and protein) and **gym workouts**. It installs on a phone from the browser, with no app store.
+A personal app for tracking **daily food intake** (calories and protein) and **gym workouts**.
 
-> Work in progress. The milestone plan is in `docs/ROADMAP.md` (added in milestone 1).
+- **No app store:** it installs on your phone from the browser.
+- **Offline:** it keeps working without an internet connection.
+- **Free and private:** no account, no fees, and all your data stays on your phone.
+
+**Open the app:** https://jaimon-james.github.io/Tracker/
+
+> **Status:** milestone 1 of 10 (setup) is done. The app installs and works offline, and its screens show what each upcoming milestone adds. See [docs/ROADMAP.md](docs/ROADMAP.md) for progress and [CHANGELOG.md](CHANGELOG.md) for what each release changed.
+
+## What it will do
+
+- **Nutrition:**
+  - Scan a product's nutrition label with the camera; the text is read on the phone.
+  - Keep a product database so a label is never scanned twice.
+  - Log meals in grams, ml or servings.
+  - See calories and protein against a goal from a cut, maintenance or bulk plan.
+- **Workouts:**
+  - Choose the day's body parts (for example Chest + Triceps).
+  - Pick exercises from a library that runs from beginner to advanced, with form guidance.
+  - Log weight, reps and set type for every set, plus warm-ups and optional timers.
+- **Insights:**
+  - Daily, weekly and monthly trends.
+  - Body-weight trend against calorie intake.
+  - Exercise progress and personal records.
+- **Backup:** export and import as JSON, or CSV for Excel and Power BI.
+
+## Install on your phone
+
+### Android (Chrome)
+
+1. Open https://jaimon-james.github.io/Tracker/ in **Chrome**.
+2. Tap **⋮** (top right), then **Install app** (on some phones, **Add to Home screen**).
+3. Open **Tracker** from your home screen. From now on it works offline.
+
+### iPhone (Safari)
+
+1. Open the link in **Safari**.
+2. Tap **Share**, then **Add to Home Screen**.
+
+### Updates
+
+When a new version is published, the app shows *"A new version of Tracker is ready"*; tap **Update**. You can also check from **Settings → About → Check for updates**.
+
+### Where your data lives
+
+Everything is stored on your phone, in the app's browser storage (IndexedDB). Nothing is uploaded.
+
+- Uninstalling the app, or clearing Chrome's site data for this page, deletes your data. Milestone 9 adds backups.
+- **Settings → Data and storage** shows whether the phone has protected the data from automatic cleanup. Installed apps usually get this protection automatically.
+
+## Development
+
+Requirements: [Node.js](https://nodejs.org) 24 (see `.nvmrc`) and npm.
+
+```bash
+npm ci            # install the exact dependency versions from package-lock.json
+npm run dev       # dev server: http://localhost:5173/Tracker/
+npm run check     # type-check + lint + unit tests (run before every commit)
+npm run build     # production build in dist/
+npm run preview   # serve the production build: http://localhost:4173/Tracker/
+npm run icons     # regenerate the app icons from public/logo.svg
+```
+
+**Trying a change on your phone before it's deployed:**
+
+1. Run `npm run dev -- --host` and connect the phone to the same Wi-Fi as the PC.
+2. Open the "Network" address that Vite prints, with `/Tracker/` at the end.
+
+Installing and offline mode need HTTPS, so they only work from the GitHub Pages address.
+
+### Project structure
+
+```text
+src/
+  app/          App shell: router, bottom navigation, theme, update prompt
+  components/   Shared UI components
+  db/           Database: schema and migrations (Dexie), types, settings, seed data
+  features/     One folder per area: today, products, workout, insights, settings
+  lib/          Plain helper functions (dates, storage)
+  styles/       Global CSS and design tokens
+  test/         Test setup
+docs/
+  ROADMAP.md    Milestones and progress
+  schema.md     Database tables, fields and the migration policy
+  adr/          Architecture decision records
+public/         Icons and other static files
+```
+
+### Tech stack
+
+| Area | Tools |
+|---|---|
+| App | React 19, TypeScript 6, Vite 8 |
+| Storage | IndexedDB via Dexie 4 |
+| Offline and install | vite-plugin-pwa (Workbox) |
+| Quality checks | Vitest for unit tests, ESLint |
+| Label scanning (milestone 3) | Tesseract.js, which runs on the phone |
+
+The original spec asked for Flutter. [ADR 0001](docs/adr/0001-pwa-instead-of-flutter.md) explains why this is a web app instead.
+
+### Deployment
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs the type-check, lint, unit tests and build on every push. A push to `main` also deploys `dist/` to GitHub Pages. That requires **Settings → Pages → Build and deployment → Source: GitHub Actions**, which is already set for this repository.
+
+### Workflow and change tracking
+
+- **Branches:** one per feature or milestone (`feature/<name>`), merged into `main` with a merge commit once all checks pass.
+- **Commits:** [Conventional Commits](https://www.conventionalcommits.org), e.g. `feat(products): parse kcal and protein from OCR text`.
+- **Records:**
+  - [CHANGELOG.md](CHANGELOG.md) follows [Keep a Changelog](https://keepachangelog.com).
+  - Each milestone is tagged (`v0.1.0`, `v0.2.0`, …) and ticked off in [docs/ROADMAP.md](docs/ROADMAP.md).
+  - The version and commit of the running build are shown in **Settings → About**.
+- **History:** never force-push to, or rewrite the history of, `main`.
