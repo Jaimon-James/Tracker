@@ -34,17 +34,23 @@ export function SettingsPage() {
 
   useEffect(() => {
     let cancelled = false;
-    getStorageStatus().then((status) => {
-      if (!cancelled) setStorage(status);
-    });
+    getStorageStatus()
+      .catch((): StorageStatus => ({ persisted: null }))
+      .then((status) => {
+        if (!cancelled) setStorage(status);
+      });
     return () => {
       cancelled = true;
     };
   }, []);
 
   const protectData = async () => {
-    await requestPersistentStorage();
-    setStorage(await getStorageStatus());
+    try {
+      await requestPersistentStorage();
+      setStorage(await getStorageStatus());
+    } catch {
+      setStorage({ persisted: null });
+    }
   };
 
   const runUpdateCheck = async () => {
