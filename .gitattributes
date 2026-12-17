@@ -1,0 +1,12 @@
+# Store text files with LF line endings in the repo and the working tree,
+# so Windows and Linux (CI) see identical files.
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.webp binary
+*.gz binary
+*.wasm binary
