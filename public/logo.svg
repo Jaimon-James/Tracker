@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Tracker</title>
+  <rect width="512" height="512" rx="112" fill="#0f172a"/>
+  <!-- Flame: calories -->
+  <path d="M256 130c34 30 46 64 34 94-6 16-19 26-34 26s-28-10-34-26c-12-30 0-64 34-94z" fill="#fb923c"/>
+  <!-- Dumbbell: workouts (kept inside the maskable-icon safe zone) -->
+  <g fill="#34d399">
+    <rect x="92" y="234" width="44" height="112" rx="16"/>
+    <rect x="144" y="198" width="52" height="184" rx="18"/>
+    <rect x="196" y="270" width="120" height="40" rx="12"/>
+    <rect x="316" y="198" width="52" height="184" rx="18"/>
+    <rect x="376" y="234" width="44" height="112" rx="16"/>
+  </g>
+</svg>
