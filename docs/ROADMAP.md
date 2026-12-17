@@ -11,10 +11,10 @@ Each milestone is built on its own `feature/…` branch. Before it is merged int
   - [x] Installable PWA: manifest, icons, offline cache, "new version" prompt, persistent-storage request
   - [x] CI on every push (type-check, lint, unit tests, build); `main` deploys to GitHub Pages
   - [x] Git repository, README, CHANGELOG, ROADMAP, schema docs, ADR 0001
-- [ ] **2. Onboarding, profile and body-weight log**
-  - [ ] First-launch setup: age, sex, height and weight (required); body fat %, activity level and target weight (optional)
-  - [ ] Profile editing in Settings; kg/lb units
-  - [ ] Body-weight log; the latest entry updates the profile
+- [x] **2. Onboarding, profile and body-weight log** (`v0.2.0`)
+  - [x] First-launch setup: age, sex, height and weight (required); body fat %, activity level and target weight (optional)
+  - [x] Profile editing in Settings; kg/lb units
+  - [x] Body-weight log; the latest entry updates the profile
 - [ ] **3. Products**
   - [ ] Add, edit, duplicate and delete (with confirmation); search and A–Z sorting; food, drink and supplement categories
   - [ ] Warning when a product with the same name and brand already exists

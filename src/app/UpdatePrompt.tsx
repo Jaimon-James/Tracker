@@ -7,8 +7,11 @@ const ONE_HOUR = 60 * 60 * 1000;
  * Registers the service worker and shows a small prompt when a new version has been
  * downloaded. The update is applied only when the user taps "Update", so nothing
  * they are typing is lost.
+ *
+ * `holdOfflineNotice` keeps the one-off "ready to work offline" message back, e.g.
+ * during first-launch setup, where it would cover the form; it shows afterwards.
  */
-export function UpdatePrompt() {
+export function UpdatePrompt({ holdOfflineNotice = false }: { holdOfflineNotice?: boolean }) {
   const {
     needRefresh: [needRefresh, setNeedRefresh],
     offlineReady: [offlineReady, setOfflineReady],
@@ -27,7 +30,7 @@ export function UpdatePrompt() {
     },
   });
 
-  if (!needRefresh && !offlineReady) return null;
+  if (!needRefresh && (!offlineReady || holdOfflineNotice)) return null;
 
   const close = () => {
     setNeedRefresh(false);

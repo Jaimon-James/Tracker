@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
+import { useAppData } from '../../app/appData';
 import { checkForUpdates, type UpdateCheckResult } from '../../app/serviceWorker';
 import { ComingSoon } from '../../components/ComingSoon';
 import { Icon } from '../../components/Icon';
+import { Link } from '../../components/Link';
 import { PageHeader } from '../../components/PageHeader';
 import { Segmented } from '../../components/Segmented';
-import { updateSettings, useSettings } from '../../db/settings';
-import type { ThemePreference } from '../../db/types';
+import { updateSettings } from '../../db/settings';
+import type { Profile, ThemePreference, WeightUnit } from '../../db/types';
 import { APP_VERSION, BUILD_DATE, COMMIT_HASH, REPO_URL } from '../../lib/appInfo';
 import {
   formatBytes,
@@ -13,6 +15,8 @@ import {
   requestPersistentStorage,
   type StorageStatus,
 } from '../../lib/storage';
+import { formatDecimal, formatWeight } from '../../lib/units';
+import { activityLabel, sexLabel, WEIGHT_UNIT_OPTIONS } from '../profile/profileOptions';
 
 const THEME_OPTIONS = [
   { value: 'system', label: 'System' },
@@ -28,7 +32,7 @@ const UPDATE_MESSAGES: Record<UpdateCheckResult, string> = {
 };
 
 export function SettingsPage() {
-  const settings = useSettings();
+  const { settings, profile } = useAppData();
   const [storage, setStorage] = useState<StorageStatus | null>(null);
   const [updateStatus, setUpdateStatus] = useState<'checking' | UpdateCheckResult | null>(null);
 
@@ -65,6 +69,38 @@ export function SettingsPage() {
   return (
     <>
       <PageHeader title="Settings" />
+
+      <h2 className="section-title">Profile</h2>
+      <div className="card">
+        <ProfileSummary profile={profile} unit={settings.weightUnit} />
+        <div className="button-row">
+          <Link to="/settings/profile" className="btn">
+            <Icon name="edit" size={18} />
+            Edit profile
+          </Link>
+          <Link to="/weight" className="btn btn-ghost">
+            <Icon name="scale" size={18} />
+            Body-weight log
+          </Link>
+        </div>
+      </div>
+
+      <h2 className="section-title">Units</h2>
+      <div className="card">
+        <p className="field-label" id="weight-unit-label">
+          Weight unit
+        </p>
+        <Segmented
+          labelledBy="weight-unit-label"
+          value={settings.weightUnit}
+          options={WEIGHT_UNIT_OPTIONS}
+          onChange={(weightUnit) => void updateSettings({ weightUnit })}
+        />
+        <p className="muted small">
+          For body weight and the weights you lift. Weights are saved in kg, so switching
+          never changes your data.
+        </p>
+      </div>
 
       <h2 className="section-title">Appearance</h2>
       <div className="card">
@@ -157,12 +193,57 @@ export function SettingsPage() {
       <ComingSoon
         title="More settings"
         items={[
-          'Profile and kg/lb units (milestone 2)',
           'Goal plan (milestone 5)',
           'Exercise timer and rest timer (milestone 7)',
           'Backup: export and import as JSON, CSV per table (milestone 9)',
         ]}
       />
     </>
+  );
+}
+
+function ProfileSummary({ profile, unit }: { profile: Profile; unit: WeightUnit }) {
+  const notSet = <dd className="muted">Not set</dd>;
+  return (
+    <dl className="details">
+      {profile.name && (
+        <div>
+          <dt>Name</dt>
+          <dd>{profile.name}</dd>
+        </div>
+      )}
+      <div>
+        <dt>Sex</dt>
+        <dd>{sexLabel(profile.sex)}</dd>
+      </div>
+      <div>
+        <dt>Age</dt>
+        <dd>{profile.age} years</dd>
+      </div>
+      <div>
+        <dt>Height</dt>
+        <dd>{formatDecimal(profile.heightCm)} cm</dd>
+      </div>
+      <div>
+        <dt>Weight</dt>
+        <dd>{formatWeight(profile.weightKg, unit)}</dd>
+      </div>
+      <div>
+        <dt>Body fat</dt>
+        {profile.bodyFatPct === undefined ? notSet : <dd>{formatDecimal(profile.bodyFatPct)}%</dd>}
+      </div>
+      <div>
+        <dt>Activity level</dt>
+        {profile.activityLevel ? <dd>{activityLabel(profile.activityLevel)}</dd> : notSet}
+      </div>
+      <div>
+        <dt>Target weight</dt>
+        {profile.targetWeightKg === undefined ? (
+          notSet
+        ) : (
+          <dd>{formatWeight(profile.targetWeightKg, unit)}</dd>
+        )}
+      </div>
+    </dl>
   );
 }

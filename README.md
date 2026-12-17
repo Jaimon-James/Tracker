@@ -8,24 +8,28 @@ A personal app for tracking **daily food intake** (calories and protein) and **g
 
 **Open the app:** https://jaimon-james.github.io/Tracker/
 
-> **Status:** milestone 1 of 10 (setup) is done. The app installs and works offline, and its screens show what each upcoming milestone adds. See [docs/ROADMAP.md](docs/ROADMAP.md) for progress and [CHANGELOG.md](CHANGELOG.md) for what each release changed.
+> **Status:** milestones 1 and 2 of 10 are done. The app installs and works offline, sets up your profile on first launch, and keeps a body-weight log. The other screens show what each upcoming milestone adds. See [docs/ROADMAP.md](docs/ROADMAP.md) for progress and [CHANGELOG.md](CHANGELOG.md) for what each release changed.
 
-## What it will do
+## What it does
 
-- **Nutrition:**
+- **Profile and body weight** *(ready)*:
+  - A short setup on first launch: age, sex, height and weight, plus optional body fat, activity level and target weight. Everything can be changed later in **Settings → Profile**.
+  - A daily body-weight log on the Today screen, with the change since the last entry and the distance to your target.
+  - Weights in kilograms or pounds.
+- **Nutrition** *(milestones 3–5)*:
   - Scan a product's nutrition label with the camera; the text is read on the phone.
   - Keep a product database so a label is never scanned twice.
   - Log meals in grams, ml or servings.
   - See calories and protein against a goal from a cut, maintenance or bulk plan.
-- **Workouts:**
+- **Workouts** *(milestones 6–7)*:
   - Choose the day's body parts (for example Chest + Triceps).
   - Pick exercises from a library that runs from beginner to advanced, with form guidance.
   - Log weight, reps and set type for every set, plus warm-ups and optional timers.
-- **Insights:**
+- **Insights** *(milestone 8)*:
   - Daily, weekly and monthly trends.
   - Body-weight trend against calorie intake.
   - Exercise progress and personal records.
-- **Backup:** export and import as JSON, or CSV for Excel and Power BI.
+- **Backup** *(milestone 9)*: export and import as JSON, or CSV for Excel and Power BI.
 
 ## Install on your phone
 
@@ -77,11 +81,13 @@ Installing and offline mode need HTTPS, so they only work from the GitHub Pages 
 src/
   app/          App shell: router, bottom navigation, theme, update prompt
   components/   Shared UI components
-  db/           Database: schema and migrations (Dexie), types, settings, seed data
-  features/     One folder per area: today, products, workout, insights, settings
-  lib/          Plain helper functions (dates, storage)
+  db/           Database: schema and migrations (Dexie), types, seed data, and one
+                module per area (settings, profile, body weights)
+  features/     One folder per area: onboarding, profile, weight, today, products,
+                workout, insights, settings
+  lib/          Plain helper functions (dates, units, validation, storage)
   styles/       Global CSS and design tokens
-  test/         Test setup
+  test/         Test setup and helpers
 docs/
   ROADMAP.md    Milestones and progress
   schema.md     Database tables, fields and the migration policy

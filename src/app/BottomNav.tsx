@@ -5,10 +5,12 @@ interface Tab {
   path: string;
   label: string;
   icon: IconName;
+  /** Other sections that belong to this tab. */
+  sections?: readonly string[];
 }
 
 const TABS: readonly Tab[] = [
-  { path: '/today', label: 'Today', icon: 'utensils' },
+  { path: '/today', label: 'Today', icon: 'utensils', sections: ['/weight'] },
   { path: '/products', label: 'Products', icon: 'package' },
   { path: '/workout', label: 'Workout', icon: 'dumbbell' },
   { path: '/insights', label: 'Insights', icon: 'chart' },
@@ -21,7 +23,9 @@ export function BottomNav() {
     <nav className="bottom-nav" aria-label="Main">
       <ul>
         {TABS.map((tab) => {
-          const active = path === tab.path || path.startsWith(`${tab.path}/`);
+          const active = [tab.path, ...(tab.sections ?? [])].some(
+            (section) => path === section || path.startsWith(`${section}/`),
+          );
           return (
             <li key={tab.path}>
               <a href={`#${tab.path}`} aria-current={active ? 'page' : undefined}>

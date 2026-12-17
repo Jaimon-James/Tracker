@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { addDays, isISODate, parseISODate, toISODate } from './dates';
+import {
+  addDays,
+  describeDay,
+  formatShortDate,
+  isISODate,
+  parseISODate,
+  toISODate,
+} from './dates';
 
 describe('toISODate', () => {
   it('uses the local calendar day, even late in the evening', () => {
@@ -45,5 +52,31 @@ describe('parseISODate', () => {
 
   it('throws on a malformed date', () => {
     expect(() => parseISODate('17/12/2026')).toThrow();
+  });
+});
+
+describe('formatShortDate', () => {
+  // Punctuation varies between ICU versions ("Tue 15 Dec" / "Tue, 15 Dec"), so match the parts.
+  it('leaves out the current year', () => {
+    expect(formatShortDate('2026-12-15', '2026-12-17', 'en-GB')).toMatch(/^Tue,? 15 Dec$/);
+  });
+
+  it('shows another year', () => {
+    expect(formatShortDate('2025-12-15', '2026-12-17', 'en-GB')).toMatch(/^Mon,? 15 Dec 2025$/);
+  });
+});
+
+describe('describeDay', () => {
+  it('names today and yesterday', () => {
+    expect(describeDay('2026-12-17', '2026-12-17')).toBe('today');
+    expect(describeDay('2026-12-16', '2026-12-17')).toBe('yesterday');
+  });
+
+  it('knows yesterday across a year end', () => {
+    expect(describeDay('2026-12-31', '2027-01-01')).toBe('yesterday');
+  });
+
+  it('shows older days as a short date', () => {
+    expect(describeDay('2026-12-15', '2026-12-17', 'en-GB')).toMatch(/^Tue,? 15 Dec$/);
   });
 });

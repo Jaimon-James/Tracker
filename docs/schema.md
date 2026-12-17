@@ -50,7 +50,7 @@ Optional fields are marked with `?`.
 
 **`profile`**: `id`, `name?`, `sex` (`male` | `female`), `age`, `heightCm`, `weightKg`, `bodyFatPct?`, `activityLevel?` (`sedentary` | `light` | `moderate` | `active` | `very_active`), `targetWeightKg?`, `createdAt`, `updatedAt`. `weightKg` follows the latest `bodyWeights` entry.
 
-**`bodyWeights`**: `id`, `date`, `weightKg`, `note?`, `createdAt`.
+**`bodyWeights`**: `id`, `date`, `weightKg`, `note?`, `createdAt`, `updatedAt`. Logging a day that already has an entry replaces that entry.
 
 **`goalPlans`**: `id`, `planId` (`aggressive_cut` | `moderate_cut` | `mild_cut` | `maintenance` | `lean_bulk` | `bulk`), `startDate`, `bmrFormula` (`mifflin_st_jeor` | `katch_mcardle`), `bmrKcal`, `tdeeKcal`, `weightKg`, `proteinPerKg`, `calorieGoal`, `proteinGoalG`, `carbsGoalG?`, `fatGoalG?`, `createdAt`. The goals for a given day come from the latest plan whose `startDate` is on or before it.
 

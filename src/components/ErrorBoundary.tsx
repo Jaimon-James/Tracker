@@ -3,6 +3,8 @@ import { Icon } from './Icon';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
+  /** Lays the message out as a whole page, for errors outside the app layout. */
+  fullPage?: boolean;
 }
 
 interface ErrorBoundaryState {
@@ -24,7 +26,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   render(): ReactNode {
     const { error } = this.state;
     if (!error) return this.props.children;
-    return (
+    const message = (
       <div className="card error-card" role="alert">
         <h2 className="card-title">
           <Icon name="alert" /> Something went wrong
@@ -39,5 +41,6 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         </button>
       </div>
     );
+    return this.props.fullPage ? <main className="app-main">{message}</main> : message;
   }
 }
