@@ -2,10 +2,14 @@ import { useEffect, type ReactNode } from 'react';
 import { EmptyState } from '../components/EmptyState';
 import { ErrorBoundary } from '../components/ErrorBoundary';
 import { InsightsPage } from '../features/insights/InsightsPage';
+import { ProductAddPage } from '../features/products/ProductAddPage';
+import { ProductDetailPage } from '../features/products/ProductDetailPage';
+import { ProductEditPage, ProductNewPage } from '../features/products/ProductEditorPages';
 import { ProductsPage } from '../features/products/ProductsPage';
 import { ProfileEditPage } from '../features/profile/ProfileEditPage';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { TodayPage } from '../features/today/TodayPage';
+import { ScanPage } from '../features/scan/ScanPage';
 import { WeightEntryPage } from '../features/weight/WeightEntryPage';
 import { WeightLogPage } from '../features/weight/WeightLogPage';
 import { WorkoutPage } from '../features/workout/WorkoutPage';
@@ -26,6 +30,17 @@ const ROUTES: readonly RouteDefinition[] = [
   { pattern: '/weight/new', render: () => <WeightEntryPage /> },
   { pattern: '/weight/:id', render: ({ id }) => <WeightEntryPage entryId={Number(id)} /> },
   { pattern: '/products', render: () => <ProductsPage /> },
+  { pattern: '/products/add', render: () => <ProductAddPage /> },
+  { pattern: '/products/scan', render: () => <ScanPage /> },
+  {
+    pattern: '/products/new',
+    render: (_params, query) => {
+      const from = query.get('from');
+      return <ProductNewPage copyOf={from ? Number(from) : undefined} />;
+    },
+  },
+  { pattern: '/products/:id', render: ({ id }) => <ProductDetailPage productId={Number(id)} /> },
+  { pattern: '/products/:id/edit', render: ({ id }) => <ProductEditPage productId={Number(id)} /> },
   { pattern: '/workout', render: () => <WorkoutPage /> },
   { pattern: '/insights', render: () => <InsightsPage /> },
   { pattern: '/settings', render: () => <SettingsPage /> },

@@ -17,6 +17,7 @@ import {
 } from '../../lib/storage';
 import { formatDecimal, formatWeight } from '../../lib/units';
 import { activityLabel, sexLabel, WEIGHT_UNIT_OPTIONS } from '../profile/profileOptions';
+import { LabelReaderSection } from './LabelReaderSection';
 
 const THEME_OPTIONS = [
   { value: 'system', label: 'System' },
@@ -153,6 +154,9 @@ export function SettingsPage() {
           </>
         )}
       </div>
+
+      <h2 className="section-title">Label reader</h2>
+      <LabelReaderSection />
 
       <h2 className="section-title">About</h2>
       <div className="card">
