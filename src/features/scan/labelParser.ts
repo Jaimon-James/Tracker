@@ -66,6 +66,9 @@ export function normalizeLine(line: string): string {
       // Table rules read as characters.
       .replace(/[|¦]/g, ' ')
       .replace(/[–—]/g, '-')
+      // Units in brackets misread as digits or letters: "(9)" for "(g)", "(rng)" for "(mg)".
+      .replace(/\(\s*9\s*\)/g, '(g)')
+      .replace(/\(\s*(?:rng|mq|m9|rnq)\s*\)/gi, '(mg)')
       // Letter O for zero next to digits: "1O.2", "2O mg", "O.5".
       .replace(/(\d)[oO](?![a-zA-Z])/g, '$10')
       .replace(/(\d[.,])[oO](?![a-zA-Z])/g, '$10')
@@ -104,11 +107,18 @@ function toUnit(raw: string | undefined): TokenUnit | undefined {
 }
 
 function readTokens(text: string): Token[] {
-  const tokens: Token[] = [];
-  for (const match of text.matchAll(TOKEN_RE)) {
-    tokens.push({ value: Number(match[1]), unit: toUnit(match[2]) });
-  }
-  return tokens;
+  const raw = [...text.matchAll(TOKEN_RE)].map((match) => ({
+    digits: match[1],
+    unit: toUnit(match[2]),
+  }));
+  // OCR often reads a "g" stuck to a number as a 9: "0.45g" → "0.459". When other values
+  // on the row are in g, a unit-less number with 2+ decimals ending in 9 is taken as "…g".
+  const rowInGrams = raw.some((token) => token.unit === 'g');
+  return raw.map(({ digits, unit }) =>
+    rowInGrams && !unit && /\.\d{2,}$/.test(digits) && digits.endsWith('9')
+      ? { value: Number(digits.slice(0, -1)), unit: 'g' }
+      : { value: Number(digits), unit },
+  );
 }
 
 /* --------------------------------------------------------------- Nutrients */

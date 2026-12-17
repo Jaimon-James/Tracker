@@ -100,6 +100,23 @@ Carbohydrate (g) | 58,5 | 14,6
 Fat (g) | 25.O | 6.3
 `;
 
+/** Real Tesseract output for a printed table (see the e2e check): "(g)" read as "(9)". */
+const REAL_OCR = `
+NUTRITIONAL INFORMATION
+Per 100 g       Per serve (30 g)
+
+Energy (kcal)                                       387              116
+
+Protein (g)                                     10.2            3.1
+Carbohydrate (9)                                 66.0             19.8
+
+Total Sugars (g)                                22.0            6.6
+
+Total Fat (g)                                 6.8            2.0
+
+Sodium (mg)                                   180            54
+`;
+
 const TWO_LINE_ENERGY = `
 Per 100 g   Per 30 g
 Energy kJ   1,620   486
@@ -125,6 +142,9 @@ describe('normalizeLine', () => {
     ['Energy 1,620 kJ', 'Energy 1620 kJ'],
     ['Sodium | 2O mg', 'Sodium   20 mg'],
     ['Sugars 0,500 g', 'Sugars 0.500 g'],
+    // Seen from real OCR of "(g)" and "(mg)".
+    ['Carbohydrate (9) 66.0 19.8', 'Carbohydrate (g) 66.0 19.8'],
+    ['Sodium (rng) 180 54', 'Sodium (mg) 180 54'],
   ])('%j → %j', (input, expected) => {
     expect(normalizeLine(input)).toBe(expected);
   });
@@ -234,6 +254,12 @@ describe('parseLabel: OCR noise and variations', () => {
     expect(label.values).toEqual({ kcal: 490, proteinG: 10.2, carbsG: 58.5, fatG: 25 });
   });
 
+  it('reads real OCR output with a unit misread as a digit', () => {
+    const label = parseLabel(REAL_OCR);
+    expect(label.values).toEqual({ kcal: 387, proteinG: 10.2, carbsG: 66, sugarsG: 22, fatG: 6.8, sodiumMg: 180 });
+    expect(label.status).toMatchObject({ kcal: 'ok', carbsG: 'ok', sugarsG: 'ok', fibreG: 'missing' });
+  });
+
   it('reads energy split over a kJ line and a kcal line', () => {
     const label = parseLabel(TWO_LINE_ENERGY);
     expect(label.values).toMatchObject({ kcal: 387, proteinG: 10.2, carbsG: 66, fatG: 6.8 });
@@ -248,6 +274,16 @@ describe('parseLabel: OCR noise and variations', () => {
   it('takes values from the next line when the name stands alone', () => {
     const label = parseLabel('per 100 g\nProtein\n12.5 g\nTotal Carbohydrate\n40 g 13%');
     expect(label.values).toEqual({ proteinG: 12.5, carbsG: 40 });
+  });
+
+  it('reads a "g" misread as a 9 at the end of a number', () => {
+    // Real Tesseract output for "Salt 0.45g 0.14g" on a blurred photo.
+    expect(parseLabel('per 100g per 30g serving\nSalt 0.459 0.14g').values.sodiumMg).toBe(180);
+    expect(parseLabel('per 100g per 30g serving\nFat 6.89 2.0g').values.fatG).toBe(6.8);
+    // Left alone: one decimal, whole numbers, or no gram values to compare with.
+    expect(parseLabel('per 100g\nFat 6.9 2.0g').values.fatG).toBe(6.9);
+    expect(parseLabel('per 100g\nProtein 19 3.0g').values.proteinG).toBe(19);
+    expect(parseLabel('per 100g\nFat 0.459').values.fatG).toBe(0.46);
   });
 
   it('reads "less than" values', () => {
