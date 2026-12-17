@@ -13,20 +13,36 @@ interface FieldBaseProps {
   optional?: boolean;
   hint?: ReactNode;
   error?: string;
+  /** Something to check, e.g. a value a scan couldn't read. Shown in amber when there's no error. */
+  flag?: string;
 }
 
-function describedBy(id: string, hint: ReactNode, error: string | undefined) {
-  const ids = [error && `${id}-error`, hint && `${id}-hint`].filter(Boolean);
+function describedBy(id: string, hint: ReactNode, error: string | undefined, flag?: string) {
+  const ids = [
+    error && `${id}-error`,
+    !error && flag && `${id}-flag`,
+    hint && `${id}-hint`,
+  ].filter(Boolean);
   return ids.length > 0 ? ids.join(' ') : undefined;
 }
 
-function FieldMessages({ id, hint, error }: Pick<FieldBaseProps, 'id' | 'hint' | 'error'>) {
+function fieldClass(base: string, error?: string, flag?: string) {
+  return `${base}${error ? ' field-invalid' : flag ? ' field-flagged' : ''}`;
+}
+
+function FieldMessages({ id, hint, error, flag }: Pick<FieldBaseProps, 'id' | 'hint' | 'error' | 'flag'>) {
   return (
     <>
       {error && (
         <p className="field-error" id={`${id}-error`}>
           <Icon name="alert" size={16} />
           <span>{error}</span>
+        </p>
+      )}
+      {!error && flag && (
+        <p className="field-flag" id={`${id}-flag`}>
+          <Icon name="info" size={16} />
+          <span>{flag}</span>
         </p>
       )}
       {hint && (
@@ -65,6 +81,7 @@ function InputField({
   optional,
   hint,
   error,
+  flag,
   value,
   onChange,
   suffix,
@@ -80,7 +97,7 @@ function InputField({
   max?: string;
 }) {
   return (
-    <div className={error ? 'field field-invalid' : 'field'}>
+    <div className={fieldClass('field', error, flag)}>
       <label className="field-label" htmlFor={id}>
         {label}
         {suffix && <span className="visually-hidden"> ({suffix})</span>}
@@ -98,7 +115,7 @@ function InputField({
           value={value}
           onChange={(event) => onChange(event.target.value)}
           aria-invalid={error ? true : undefined}
-          aria-describedby={describedBy(id, hint, error)}
+          aria-describedby={describedBy(id, hint, error, flag)}
         />
         {suffix && (
           <span className="input-suffix" aria-hidden="true">
@@ -106,7 +123,7 @@ function InputField({
           </span>
         )}
       </div>
-      <FieldMessages id={id} hint={hint} error={error} />
+      <FieldMessages id={id} hint={hint} error={error} flag={flag} />
     </div>
   );
 }

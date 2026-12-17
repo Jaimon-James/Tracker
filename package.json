@@ -1,6 +1,6 @@
 {
   "name": "tracker",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Offline-first installable web app (PWA) for tracking calories, protein and gym workouts.",
   "type": "module",
@@ -19,10 +19,12 @@
     "icons": "pwa-assets-generator"
   },
   "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
     "dexie": "^4.4.7",
     "dexie-react-hooks": "^4.4.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "tesseract.js": "^7.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

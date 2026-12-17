@@ -33,6 +33,8 @@ export interface NumberRule {
   unit?: string;
   integer?: boolean;
   required?: boolean;
+  /** Message when a required value is empty; default "Enter your <name>." */
+  requiredMessage?: string;
 }
 
 /** `value` is undefined when an optional field is left empty. */
@@ -45,7 +47,8 @@ const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1
 export function checkNumber(input: string, rule: NumberRule): NumberCheck {
   const parsed = parseDecimal(input);
   if (parsed.kind === 'empty') {
-    return rule.required ? { error: `Enter your ${rule.name}.` } : { value: undefined };
+    if (!rule.required) return { value: undefined };
+    return { error: rule.requiredMessage ?? `Enter your ${rule.name}.` };
   }
   if (parsed.kind === 'negative') {
     return { error: `${capitalise(rule.name)} can't be negative.` };

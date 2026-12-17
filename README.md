@@ -8,7 +8,7 @@ A personal app for tracking **daily food intake** (calories and protein) and **g
 
 **Open the app:** https://jaimon-james.github.io/Tracker/
 
-> **Status:** milestones 1 and 2 of 10 are done. The app installs and works offline, sets up your profile on first launch, and keeps a body-weight log. The other screens show what each upcoming milestone adds. See [docs/ROADMAP.md](docs/ROADMAP.md) for progress and [CHANGELOG.md](CHANGELOG.md) for what each release changed.
+> **Status:** milestones 1–3 of 10 are done. The app installs and works offline, sets up your profile on first launch, keeps a body-weight log, and has a product database you can fill by scanning nutrition labels. The other screens show what each upcoming milestone adds. See [docs/ROADMAP.md](docs/ROADMAP.md) for progress and [CHANGELOG.md](CHANGELOG.md) for what each release changed.
 
 ## What it does
 
@@ -16,9 +16,11 @@ A personal app for tracking **daily food intake** (calories and protein) and **g
   - A short setup on first launch: age, sex, height and weight, plus optional body fat, activity level and target weight. Everything can be changed later in **Settings → Profile**.
   - A daily body-weight log on the Today screen, with the change since the last entry and the distance to your target.
   - Weights in kilograms or pounds.
-- **Nutrition** *(milestones 3–5)*:
-  - Scan a product's nutrition label with the camera; the text is read on the phone.
-  - Keep a product database so a label is never scanned twice.
+- **Products** *(ready)*:
+  - Scan a product's nutrition label with the camera; the text is read on the phone, and you check the values before saving.
+  - Or type the values in. Foods, drinks and supplements, per 100 g, per 100 ml or per serving.
+  - A product is saved once and reused, with search, filters and sorting.
+- **Nutrition** *(milestones 4–5)*:
   - Log meals in grams, ml or servings.
   - See calories and protein against a goal from a cut, maintenance or bulk plan.
 - **Workouts** *(milestones 6–7)*:
@@ -53,6 +55,7 @@ When a new version is published, the app shows *"A new version of Tracker is rea
 Everything is stored on your phone, in the app's browser storage (IndexedDB). Nothing is uploaded.
 
 - Uninstalling the app, or clearing Chrome's site data for this page, deletes your data. Milestone 9 adds backups.
+- Label photos are read on the phone and are never saved or uploaded. The label reader (about 7 MB) downloads from this app's own site the first time you scan; after that it works offline. **Settings → Label reader** shows its status.
 - **Settings → Data and storage** shows whether the phone has protected the data from automatic cleanup. Installed apps usually get this protection automatically.
 
 ## Development
@@ -84,7 +87,7 @@ src/
   db/           Database: schema and migrations (Dexie), types, seed data, and one
                 module per area (settings, profile, body weights)
   features/     One folder per area: onboarding, profile, weight, today, products,
-                workout, insights, settings
+                scan (label reader and parser), workout, insights, settings
   lib/          Plain helper functions (dates, units, validation, storage)
   styles/       Global CSS and design tokens
   test/         Test setup and helpers
@@ -92,7 +95,8 @@ docs/
   ROADMAP.md    Milestones and progress
   schema.md     Database tables, fields and the migration policy
   adr/          Architecture decision records
-public/         Icons and other static files
+public/         Icons and other static files; public/tesseract/ is generated (see ocr-assets.ts)
+ocr-assets.ts   Copies the label reader's files from node_modules when the app is built
 ```
 
 ### Tech stack
@@ -103,7 +107,7 @@ public/         Icons and other static files
 | Storage | IndexedDB via Dexie 4 |
 | Offline and install | vite-plugin-pwa (Workbox) |
 | Quality checks | Vitest for unit tests, ESLint |
-| Label scanning (milestone 3) | Tesseract.js, which runs on the phone |
+| Label scanning | Tesseract.js 7 (Apache-2.0) with its English model, running on the phone |
 
 The original spec asked for Flutter. [ADR 0001](docs/adr/0001-pwa-instead-of-flutter.md) explains why this is a web app instead.
 

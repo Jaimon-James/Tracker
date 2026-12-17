@@ -24,7 +24,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['*.config.{js,ts}', 'scripts/**/*.{js,mjs,ts}'],
+    files: ['*.config.{js,ts}', 'ocr-assets.ts', 'scripts/**/*.{js,mjs,ts}'],
     languageOptions: { globals: globals.node },
   },
 ]);

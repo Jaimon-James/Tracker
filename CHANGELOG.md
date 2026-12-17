@@ -6,6 +6,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-17
+
+Milestone 3: products and nutrition-label scanning.
+
+### Added
+
+- **Products:** a database of foods, drinks and supplements, so a label is never scanned twice.
+  - Search by name or brand, filter by category, and sort A–Z, Z–A or newest first. Back returns to the same view.
+  - Add, edit, duplicate and delete. Deleting asks "Are you sure?".
+  - A product with the same name and brand is pointed out while typing and can't be saved twice.
+  - Values per 100 g, per 100 ml or per serving, with an optional serving size and description. Energy and protein are required; carbohydrates, sugars, fat, fibre and sodium are optional.
+  - Checks for impossible values: ranges that depend on the basis, sugars above carbohydrates, and more than 100 g of protein, carbohydrates and fat per 100 g.
+  - A detail screen with values per 100 g/ml and per serving.
+- **Label scanning:** take a photo of the nutrition table or choose one, optionally crop it, and the text is read on the phone.
+  - Tesseract.js runs on the phone; its files (about 7 MB) come from the app's own site and are cached after first use, so scanning works offline afterwards.
+  - The label parser understands Indian, EU, US and Australian layouts, per 100 g / per serving / %RDA columns in either order, kJ and kcal, salt instead of sodium, decimal commas and common OCR slips. It has unit tests built from sample and real OCR text.
+  - The values fill the product form. Values that weren't found, or look wrong, are highlighted for checking, and the text the scanner read can be viewed.
+  - Photos are never saved or uploaded.
+- **Settings → Label reader:** shows whether the label reader is downloaded for offline use, with a button to download it now.
+
+### Changed
+
+- The service worker now controls the app from the first visit, so files used in that visit are cached for offline use.
+
 ## [0.2.0] - 2026-12-17
 
 Milestone 2: onboarding, profile and body-weight log.
@@ -53,6 +77,7 @@ Milestone 1: setup.
 - **CI:** a GitHub Actions workflow that type-checks, lints, tests and builds on every push, and deploys `main` to GitHub Pages.
 - **Documentation:** README, roadmap, database schema, and ADR 0001 (a PWA instead of a Flutter APK).
 
-[Unreleased]: https://github.com/Jaimon-James/Tracker/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/Jaimon-James/Tracker/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/Jaimon-James/Tracker/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Jaimon-James/Tracker/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Jaimon-James/Tracker/releases/tag/v0.1.0

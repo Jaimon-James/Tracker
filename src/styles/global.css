@@ -1005,3 +1005,399 @@ textarea {
 .list-row-chevron {
   color: var(--text-muted);
 }
+
+/* ------------------------------------------- Form layout and highlights */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 12px;
+  align-items: start;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  gap: 12px;
+  align-items: start;
+}
+
+.form-note {
+  margin: 0;
+}
+
+/* A value a scan couldn't read or that looks wrong: amber, not red. */
+.field-flagged .input {
+  border-color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 8%, var(--surface-2));
+}
+
+.field-flag {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 6px 0 0;
+  color: var(--warning);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.field-flag .icon {
+  margin-top: 2px;
+}
+
+.notice-warning .icon {
+  color: var(--warning);
+}
+
+/* A notice between page sections rather than inside a form. */
+.notice-page {
+  margin-bottom: 12px;
+}
+
+.notice p {
+  margin: 0;
+}
+
+.notice-list {
+  margin: 6px 0 0;
+  padding-left: 1.2em;
+}
+
+.center {
+  text-align: center;
+}
+
+.button-row-center {
+  justify-content: center;
+}
+
+/* ------------------------------------------------------- Product list */
+
+.list-tools {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-field .icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-field .input {
+  padding-left: 42px;
+}
+
+.sort-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sort-row p {
+  margin: 0;
+}
+
+.sort-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.sort-select select {
+  min-height: 40px;
+  padding: 0 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.choice-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.choice-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 14px 18px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.choice-card:hover,
+.choice-card:active {
+  border-color: var(--primary);
+}
+
+.choice-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  background: var(--surface-2);
+  border-radius: var(--radius);
+  color: var(--primary);
+}
+
+.choice-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.choice-title {
+  font-weight: 700;
+}
+
+.choice-description {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.nutrition-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.nutrition-table th,
+.nutrition-table td {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+
+.nutrition-table th:first-child {
+  color: var(--text-muted);
+  font-weight: 500;
+  text-align: left;
+}
+
+.nutrition-table thead th {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.nutrition-table td {
+  padding-left: 12px;
+  font-weight: 600;
+}
+
+.nutrition-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.nutrition-table .nutrition-sub th {
+  padding-left: 14px;
+  font-size: 0.9rem;
+}
+
+.card + .card,
+.card + .stack {
+  margin-top: 12px;
+}
+
+/* ------------------------------------------------------------- Scanning */
+
+.scan-buttons {
+  margin-top: 16px;
+}
+
+.crop-wrap {
+  margin: 12px 0;
+}
+
+.crop {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.crop-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.crop-box {
+  position: absolute;
+  outline: 2px solid var(--primary);
+  /* Darkens everything outside the box. */
+  box-shadow: 0 0 0 100vmax rgb(2 6 23 / 0.55);
+  cursor: move;
+}
+
+.crop-box:focus-visible {
+  outline-width: 3px;
+  outline-offset: 0;
+}
+
+/* A 44 px touch target inside each corner, drawn as a corner bracket, so it can be
+   grabbed even when the box fills the photo. */
+.crop-handle {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  cursor: nwse-resize;
+}
+
+.crop-handle::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 0 solid var(--primary);
+  filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.8));
+}
+
+.crop-handle-nw::after {
+  top: 0;
+  left: 0;
+  border-top-width: 5px;
+  border-left-width: 5px;
+}
+
+.crop-handle-ne::after {
+  top: 0;
+  right: 0;
+  border-top-width: 5px;
+  border-right-width: 5px;
+}
+
+.crop-handle-sw::after {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 5px;
+  border-left-width: 5px;
+}
+
+.crop-handle-se::after {
+  right: 0;
+  bottom: 0;
+  border-right-width: 5px;
+  border-bottom-width: 5px;
+}
+
+.crop-handle:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: -3px;
+}
+
+.crop-handle-nw {
+  top: 0;
+  left: 0;
+}
+
+.crop-handle-ne {
+  top: 0;
+  right: 0;
+  cursor: nesw-resize;
+}
+
+.crop-handle-sw {
+  bottom: 0;
+  left: 0;
+  cursor: nesw-resize;
+}
+
+.crop-handle-se {
+  right: 0;
+  bottom: 0;
+}
+
+.crop-busy .crop {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.scan-progress {
+  display: grid;
+  gap: 12px;
+}
+
+.scan-progress-text {
+  margin: 0;
+  font-weight: 600;
+}
+
+.scan-progress .progress {
+  margin: 0;
+}
+
+.progress-indeterminate {
+  width: 35%;
+  animation: progress-slide 1.2s ease-in-out infinite;
+}
+
+@keyframes progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+.ocr-text {
+  margin-top: 12px;
+}
+
+.ocr-text summary {
+  min-height: var(--tap);
+  padding: 10px 0;
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ocr-text pre {
+  max-height: 320px;
+  margin: 8px 0 0;
+  padding: 10px;
+  overflow: auto;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+}
+
+.settings-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+.settings-status .icon {
+  margin-top: 2px;
+  color: var(--primary);
+}
