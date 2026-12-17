@@ -142,6 +142,8 @@ export interface FoodLogEntry extends Nutrients {
   productId?: number;
   productName: string;
   brand?: string;
+  /** The product's serving description when logged, e.g. "1 scoop", to show "2 × 1 scoop". */
+  servingLabel?: string;
   quantity: number;
   unit: QuantityUnit;
   createdAt: Timestamp;

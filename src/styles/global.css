@@ -1401,3 +1401,280 @@ textarea {
   margin-top: 2px;
   color: var(--primary);
 }
+
+/* ------------------------------------------------------------ Food log */
+
+.btn-lg {
+  min-height: 52px;
+  font-size: 1.05rem;
+}
+
+.log-food-button {
+  margin: 12px 0 4px;
+}
+
+/* A list row that is a button (product picker) looks like a link row. */
+button.list-row {
+  width: 100%;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.day-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: -6px 0 12px;
+}
+
+.day-nav .icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.day-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+}
+
+.day-picker input {
+  min-height: 38px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.day-summary {
+  margin-bottom: 4px;
+}
+
+.rings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.ring-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.ring-figure figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.ring-title {
+  font-weight: 700;
+}
+
+.ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.ring svg {
+  position: absolute;
+  inset: 0;
+}
+
+.ring-track {
+  stroke: var(--surface-3);
+}
+
+.ring-value {
+  stroke: var(--primary);
+  transition: stroke-dashoffset 0.4s ease;
+}
+
+.ring-over .ring-value {
+  stroke: var(--warning);
+}
+
+.ring-centre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.ring-number {
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.ring-unit {
+  max-width: 76px;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+.macro-line {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.summary-note {
+  margin: 12px 0 0;
+}
+
+.meals {
+  display: grid;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.meal-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px 4px;
+}
+
+.meal-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.meal-totals {
+  flex: 1;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-align: right;
+}
+
+.meal-add {
+  margin-left: auto;
+  color: var(--primary);
+}
+
+.meal-totals + .meal-add {
+  margin-left: 0;
+}
+
+.food-row-numbers {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.food-row-kcal {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Swipe a row left to reveal its actions. */
+.swipe-row {
+  position: relative;
+  overflow: hidden;
+}
+
+.swipe-actions {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+}
+
+.swipe-action {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 0;
+  background: var(--surface-3);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.swipe-action-danger {
+  background: var(--danger);
+  color: var(--on-danger);
+}
+
+.swipe-content {
+  position: relative;
+  background: var(--surface);
+  touch-action: pan-y;
+}
+
+.swipe-settle {
+  transition: transform 0.2s ease;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.chip {
+  min-height: 40px;
+  padding: 0 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--primary) 18%, var(--surface-2));
+  border-color: var(--primary);
+}
+
+.portion-preview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 12px;
+  background: var(--surface-2);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.portion-preview dt {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.portion-preview dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

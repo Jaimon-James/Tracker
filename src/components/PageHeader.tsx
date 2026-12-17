@@ -7,18 +7,20 @@ interface PageHeaderProps {
   subtitle?: ReactNode;
   /** Shows a back button; the value is where to go when there is no history to go back to. */
   backTo?: string;
+  /** Replaces the back button's default (going back in history), e.g. for a step within a screen. */
+  onBack?: () => void;
   actions?: ReactNode;
 }
 
-export function PageHeader({ title, subtitle, backTo, actions }: PageHeaderProps) {
+export function PageHeader({ title, subtitle, backTo, onBack, actions }: PageHeaderProps) {
   return (
     <header className="page-header">
-      {backTo && (
+      {(backTo || onBack) && (
         <button
           type="button"
           className="icon-btn"
           aria-label="Back"
-          onClick={() => goBack(backTo)}
+          onClick={() => (onBack ? onBack() : goBack(backTo))}
         >
           <Icon name="chevronLeft" size={24} />
         </button>

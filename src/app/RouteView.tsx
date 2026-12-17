@@ -1,6 +1,8 @@
 import { useEffect, type ReactNode } from 'react';
 import { EmptyState } from '../components/EmptyState';
 import { ErrorBoundary } from '../components/ErrorBoundary';
+import { FoodEntryPage } from '../features/food/FoodEntryPage';
+import { LogFoodPage } from '../features/food/LogFoodPage';
 import { InsightsPage } from '../features/insights/InsightsPage';
 import { ProductAddPage } from '../features/products/ProductAddPage';
 import { ProductDetailPage } from '../features/products/ProductDetailPage';
@@ -26,6 +28,8 @@ interface RouteDefinition {
  */
 const ROUTES: readonly RouteDefinition[] = [
   { pattern: '/today', render: () => <TodayPage /> },
+  { pattern: '/log', render: () => <LogFoodPage /> },
+  { pattern: '/food/:id', render: ({ id }) => <FoodEntryPage entryId={Number(id)} /> },
   { pattern: '/weight', render: () => <WeightLogPage /> },
   { pattern: '/weight/new', render: () => <WeightEntryPage /> },
   { pattern: '/weight/:id', render: ({ id }) => <WeightEntryPage entryId={Number(id)} /> },

@@ -63,7 +63,7 @@ Optional fields are marked with `?`.
 
 **Nutrients** (on `products` and `foodLog`): `kcal`, `proteinG`, `carbsG?`, `sugarsG?`, `fatG?`, `fibreG?`, `sodiumMg?`.
 
-**`foodLog`**: `id`, `date`, `meal` (`breakfast` | `lunch` | `snack` | `dinner` | `pre_workout` | `post_workout`), `productId?`, `productName`, `brand?`, `quantity`, `unit` (`g` | `ml` | `serving`), nutrients, `createdAt`, `updatedAt`. The nutrients are the totals for the logged quantity.
+**`foodLog`**: `id`, `date`, `meal` (`breakfast` | `lunch` | `snack` | `dinner` | `pre_workout` | `post_workout`), `productId?`, `productName`, `brand?`, `servingLabel?`, `quantity`, `unit` (`g` | `ml` | `serving`), nutrients, `createdAt`, `updatedAt`. The nutrients are the totals for the logged quantity, worked out when the entry is saved. Changing an entry's quantity scales those totals; changing its unit works them out again from the product. Logging a product also raises its `useCount` and sets `lastUsedAt`, which drive the recent and frequent lists.
 
 **`exercises`**: `id`, `name`, `bodyPart`, `legRegion?`, `primaryMuscle`, `secondaryMuscles[]`, `equipment`, `difficulty`, `type`, `tracking`, `purpose`, `formCues[]`, `commonMistakes[]`, `isCustom`, `createdAt`, `updatedAt`. The enumerated fields take these values:
 
