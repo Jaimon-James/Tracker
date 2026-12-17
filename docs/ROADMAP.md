@@ -15,12 +15,12 @@ Each milestone is built on its own `feature/…` branch. Before it is merged int
   - [x] First-launch setup: age, sex, height and weight (required); body fat %, activity level and target weight (optional)
   - [x] Profile editing in Settings; kg/lb units
   - [x] Body-weight log; the latest entry updates the profile
-- [ ] **3. Products**
-  - [ ] Add, edit, duplicate and delete (with confirmation); search and A–Z sorting; food, drink and supplement categories
-  - [ ] Warning when a product with the same name and brand already exists
-  - [ ] Label scan: camera or gallery, optional crop, on-device OCR (Tesseract.js)
-  - [ ] Label parser in its own module with unit tests: Indian and international layouts, kJ→kcal, per 100 g/ml and per serving, two-column tables
-  - [ ] Editable review form that highlights values that couldn't be read
+- [x] **3. Products** (`v0.3.0`)
+  - [x] Add, edit, duplicate and delete (with confirmation); search and A–Z sorting; food, drink and supplement categories
+  - [x] Warning when a product with the same name and brand already exists
+  - [x] Label scan: camera or gallery, optional crop, on-device OCR (Tesseract.js)
+  - [x] Label parser in its own module with unit tests: Indian and international layouts, kJ→kcal, per 100 g/ml and per serving, two-column tables
+  - [x] Editable review form that highlights values that couldn't be read
 - [ ] **4. Food logging and the Today screen**
   - [ ] Log in grams/ml or servings to Breakfast, Lunch, Snack, Dinner, Pre-workout or Post-workout
   - [ ] Calories and protein against the goal, with what is left; entries grouped by meal

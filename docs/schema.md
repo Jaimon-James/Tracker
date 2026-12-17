@@ -57,7 +57,9 @@ Optional fields are marked with `?`.
 **`products`**: `id`, `name`, `brand?`, `nameKey`, `category` (`food` | `drink` | `supplement`), `basisAmount`, `basisUnit` (`g` | `ml` | `serving`), nutrients, `servingSize?`, `servingUnit?` (`g` | `ml`), `servingLabel?` (e.g. "1 scoop"), `source` (`manual` | `scan`), `notes?`, `createdAt`, `updatedAt`, `lastUsedAt?`, `useCount`.
 
 - Nutrient values are per `basisAmount` `basisUnit`: per 100 g, per 100 ml or per 1 serving.
-- `nameKey` is the normalised "name|brand" with a unique index, so the same product can't be saved twice.
+- `nameKey` is "name|brand" in lower case without accents or extra spaces, with a unique index, so the same product can't be saved twice ("Whey Protein" by "Acme" → `whey protein|acme`).
+- `servingSize` and `servingUnit` are stored together; `servingLabel` can be stored alone, for values per serving such as "per 1 bar".
+- `source` stays `scan` when a scanned product's values are corrected by hand.
 
 **Nutrients** (on `products` and `foodLog`): `kcal`, `proteinG`, `carbsG?`, `sugarsG?`, `fatG?`, `fibreG?`, `sodiumMg?`.
 
