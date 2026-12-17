@@ -66,5 +66,14 @@ export class TrackerDB extends Dexie {
   }
 }
 
+/**
+ * Tables with an auto-incremented `id?: number` report the key of a written row as
+ * `number | undefined`. A written row always has one; this narrows the type.
+ */
+export function requireKey(key: number | undefined): number {
+  if (key === undefined) throw new Error('The database did not return a key for the saved row.');
+  return key;
+}
+
 /** The app's database. Tests create their own `TrackerDB` with a unique name. */
 export const db = new TrackerDB();

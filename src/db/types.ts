@@ -42,6 +42,7 @@ export interface BodyWeightEntry {
   weightKg: number;
   note?: string;
   createdAt: Timestamp;
+  updatedAt: Timestamp;
 }
 
 /* -------------------------------------------------------------- Goal plans */

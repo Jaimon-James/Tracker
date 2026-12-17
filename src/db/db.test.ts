@@ -1,23 +1,11 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import { SCHEMA_V1, TrackerDB } from './db';
+import { describe, expect, it } from 'vitest';
+import { setupTestDatabases } from '../test/databases';
+import { SCHEMA_V1 } from './db';
 import { ensureSeedData, getSeedVersion, SEED_VERSION } from './seed';
 import { DEFAULT_SETTINGS, getSettings, updateSettings } from './settings';
 import type { Product } from './types';
 
-const openDatabases: TrackerDB[] = [];
-let counter = 0;
-
-/** A fresh, empty database for each test. */
-function freshDb(): TrackerDB {
-  counter += 1;
-  const database = new TrackerDB(`tracker-test-${counter}`);
-  openDatabases.push(database);
-  return database;
-}
-
-afterEach(async () => {
-  await Promise.all(openDatabases.splice(0).map((database) => database.delete()));
-});
+const freshDb = setupTestDatabases();
 
 const sampleProduct: Product = {
   name: 'Whey Protein',
@@ -64,9 +52,9 @@ describe('TrackerDB schema', () => {
 
   it('keeps one body-weight entry per day', async () => {
     const database = freshDb();
-    await database.bodyWeights.add({ date: '2026-12-17', weightKg: 80, createdAt: 0 });
+    await database.bodyWeights.add({ date: '2026-12-17', weightKg: 80, createdAt: 0, updatedAt: 0 });
     await expect(
-      database.bodyWeights.add({ date: '2026-12-17', weightKg: 81, createdAt: 0 }),
+      database.bodyWeights.add({ date: '2026-12-17', weightKg: 81, createdAt: 0, updatedAt: 0 }),
     ).rejects.toMatchObject({ name: 'ConstraintError' });
   });
 
