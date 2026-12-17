@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  convertQuantity,
   defaultPortion,
   loggableUnits,
   mealForTime,
@@ -78,6 +79,20 @@ describe('defaultPortion', () => {
     expect(defaultPortion(OATS)).toEqual({ quantity: 1, unit: 'serving' });
     expect(defaultPortion(MILK)).toEqual({ quantity: 100, unit: 'ml' });
     expect(defaultPortion(MILK, { quantity: 2, unit: 'serving' })).toEqual({ quantity: 100, unit: 'ml' });
+  });
+});
+
+describe('convertQuantity', () => {
+  it('converts between servings and the serving unit', () => {
+    expect(convertQuantity(OATS, 1.5, 'serving', 'g')).toBe(60);
+    expect(convertQuantity(OATS, 50, 'g', 'serving')).toBe(1.25);
+    expect(convertQuantity(WHEY, 2, 'serving', 'g')).toBe(66);
+    expect(convertQuantity(OATS, 50, 'g', 'g')).toBe(50);
+  });
+
+  it('cannot convert without a serving size in that unit', () => {
+    expect(convertQuantity(MILK, 200, 'ml', 'serving')).toBeUndefined();
+    expect(convertQuantity(OATS, 1, 'serving', 'ml')).toBeUndefined();
   });
 });
 

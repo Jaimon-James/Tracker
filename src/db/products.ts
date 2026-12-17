@@ -66,6 +66,10 @@ export class ProductNotFoundError extends Error {
   }
 }
 
+export function getProduct(id: number, database: TrackerDB = appDb): Promise<Product | undefined> {
+  return database.products.get(id);
+}
+
 /** Another product with the same name and brand, if there is one. */
 export async function findDuplicateProduct(
   name: string,

@@ -101,6 +101,22 @@ export function nutrientsForPortion(
   return factor === undefined ? undefined : scaleNutrients(product, factor);
 }
 
+/**
+ * The same portion in another unit, e.g. 1 serving of a 40 g cup → 40 g. Returns
+ * undefined when the units can't be converted.
+ */
+export function convertQuantity(
+  product: PortionProduct,
+  quantity: number,
+  from: QuantityUnit,
+  to: QuantityUnit,
+): number | undefined {
+  if (from === to) return quantity;
+  const size = product.servingSize;
+  if (size === undefined || (product.servingUnit ?? 'g') !== (from === 'serving' ? to : from)) return undefined;
+  return from === 'serving' ? round(quantity * size, 1) : round(quantity / size, 2);
+}
+
 export interface Portion {
   quantity: number;
   unit: QuantityUnit;

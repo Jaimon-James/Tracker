@@ -6,8 +6,9 @@ import { Link } from '../../components/Link';
 import { PageHeader } from '../../components/PageHeader';
 import { deleteProduct, useProduct } from '../../db/products';
 import type { Product } from '../../db/types';
-import { formatLongDate, toISODate } from '../../lib/dates';
+import { formatLongDate, toISODate, todayISO } from '../../lib/dates';
 import type { NutrientKey } from '../scan/labelParser';
+import { logPath } from '../today/day';
 import { ProductNotFound } from './ProductEditorPages';
 import { NUTRIENT_FIELDS } from './productForm';
 import {
@@ -89,7 +90,11 @@ export function ProductDetailPage({ productId }: { productId: number }) {
       )}
 
       <div className="stack">
-        <Link to={`/products/${productId}/edit`} className="btn btn-primary btn-block">
+        <Link to={logPath(todayISO(), todayISO(), { product: productId })} className="btn btn-primary btn-block">
+          <Icon name="plus" size={18} />
+          Log this food
+        </Link>
+        <Link to={`/products/${productId}/edit`} className="btn btn-block">
           <Icon name="edit" size={18} />
           Edit
         </Link>

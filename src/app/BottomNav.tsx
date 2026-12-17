@@ -10,7 +10,7 @@ interface Tab {
 }
 
 const TABS: readonly Tab[] = [
-  { path: '/today', label: 'Today', icon: 'utensils', sections: ['/weight'] },
+  { path: '/today', label: 'Today', icon: 'utensils', sections: ['/weight', '/log', '/food'] },
   { path: '/products', label: 'Products', icon: 'package' },
   { path: '/workout', label: 'Workout', icon: 'dumbbell' },
   { path: '/insights', label: 'Insights', icon: 'chart' },
