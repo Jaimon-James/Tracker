@@ -103,7 +103,9 @@ The original spec asked for Flutter. [ADR 0001](docs/adr/0001-pwa-instead-of-flu
 
 ### Deployment
 
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs the type-check, lint, unit tests and build on every push. A push to `main` also deploys `dist/` to GitHub Pages. That requires **Settings → Pages → Build and deployment → Source: GitHub Actions**, which is already set for this repository.
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs the type-check, lint, unit tests and build on every push. A push to `main` also deploys `dist/` to GitHub Pages.
+
+One-time repository setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**. If a deploy ran before this was set, open the failed run under **Actions** and choose **Re-run failed jobs**.
 
 ### Workflow and change tracking
 
