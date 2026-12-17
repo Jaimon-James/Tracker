@@ -6,7 +6,11 @@
 export type ParsedNumber =
   | { kind: 'empty' }
   | { kind: 'invalid' }
+  /** A well-formed number with a minus sign; never valid here, but worth its own message. */
+  | { kind: 'negative' }
   | { kind: 'number'; value: number };
+
+const DECIMAL_RE = /^(\d+(\.\d*)?|\.\d+)$/;
 
 /**
  * Parses a non-negative decimal. Accepts "72.5", "72,5" (comma as decimal separator)
@@ -15,7 +19,8 @@ export type ParsedNumber =
 export function parseDecimal(input: string): ParsedNumber {
   const text = input.trim().replace(',', '.');
   if (text === '') return { kind: 'empty' };
-  if (!/^(\d+(\.\d*)?|\.\d+)$/.test(text)) return { kind: 'invalid' };
+  if (text.startsWith('-') && DECIMAL_RE.test(text.slice(1).trim())) return { kind: 'negative' };
+  if (!DECIMAL_RE.test(text)) return { kind: 'invalid' };
   return { kind: 'number', value: Number(text) };
 }
 
@@ -31,7 +36,9 @@ export interface NumberRule {
 }
 
 /** `value` is undefined when an optional field is left empty. */
-export type NumberCheck = { value: number | undefined; error?: undefined } | { error: string };
+export type NumberCheck =
+  | { value: number | undefined; error?: undefined }
+  | { value?: undefined; error: string };
 
 const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
@@ -39,6 +46,9 @@ export function checkNumber(input: string, rule: NumberRule): NumberCheck {
   const parsed = parseDecimal(input);
   if (parsed.kind === 'empty') {
     return rule.required ? { error: `Enter your ${rule.name}.` } : { value: undefined };
+  }
+  if (parsed.kind === 'negative') {
+    return { error: `${capitalise(rule.name)} can't be negative.` };
   }
   if (parsed.kind === 'invalid' || (rule.integer && !Number.isInteger(parsed.value))) {
     return { error: rule.integer ? 'Enter a whole number, like 30.' : 'Enter a number, like 72.5.' };

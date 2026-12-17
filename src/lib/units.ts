@@ -24,7 +24,8 @@ export function fromKg(kg: number, unit: WeightUnit): number {
   return unit === 'kg' ? kg : kg / KG_PER_LB;
 }
 
-function formatNumber(value: number, locale?: string): string {
+/** A number with at most one decimal, in the device's locale: "165.5" or "165,5". */
+export function formatDecimal(value: number, locale?: string): string {
   return new Intl.NumberFormat(locale, { maximumFractionDigits: 1, useGrouping: false }).format(
     value,
   );
@@ -37,12 +38,12 @@ export function weightToInput(kg: number | undefined, unit: WeightUnit): string 
 
 /** e.g. "80.5 kg" or "177.5 lb". */
 export function formatWeight(kg: number, unit: WeightUnit, locale?: string): string {
-  return `${formatNumber(roundTo(fromKg(kg, unit), 1), locale)} ${unit}`;
+  return `${formatDecimal(roundTo(fromKg(kg, unit), 1), locale)} ${unit}`;
 }
 
 /** A change in weight with its sign: "+0.4 kg", "−0.6 kg" (true minus sign), or "0 kg". */
 export function formatWeightChange(deltaKg: number, unit: WeightUnit, locale?: string): string {
   const size = roundTo(fromKg(Math.abs(deltaKg), unit), 1);
   if (size === 0) return `0 ${unit}`;
-  return `${deltaKg > 0 ? '+' : '−'}${formatNumber(size, locale)} ${unit}`;
+  return `${deltaKg > 0 ? '+' : '−'}${formatDecimal(size, locale)} ${unit}`;
 }

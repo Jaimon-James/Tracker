@@ -37,6 +37,7 @@
   --primary-hover: #6ee7b7;
   --on-primary: #04281a;
   --danger: #f87171;
+  --on-danger: #3b0a0a;
   --warning: #fbbf24;
   --shadow: 0 8px 24px rgb(0 0 0 / 0.4);
 }
@@ -54,6 +55,7 @@
   --primary-hover: #065f46;
   --on-primary: #ffffff;
   --danger: #c62828;
+  --on-danger: #ffffff;
   --warning: #a15c07;
   --shadow: 0 8px 24px rgb(15 23 42 / 0.12);
 }
@@ -334,6 +336,17 @@ textarea {
   color: var(--danger);
 }
 
+.btn-danger-solid {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: var(--on-danger);
+}
+
+.btn-danger-solid:hover {
+  background: color-mix(in srgb, var(--danger) 85%, var(--text));
+  border-color: transparent;
+}
+
 .btn-sm {
   min-height: 36px;
   padding: 0 12px;
@@ -397,12 +410,232 @@ textarea {
 
 /* -------------------------------------------------------------- Forms */
 
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.field {
+  min-width: 0;
+}
+
 .field-label {
   display: block;
   margin: 0 0 8px;
+  color: var(--text);
+  font-size: 0.925rem;
+  font-weight: 600;
+}
+
+.field-optional {
+  margin-left: 8px;
   color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  /* 16px or more stops iOS from zooming in on focus. */
+  font-size: 1.05rem;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+.input:focus {
+  border-color: var(--primary);
+  outline: 2px solid color-mix(in srgb, var(--primary) 35%, transparent);
+  outline-offset: 1px;
+}
+
+.input-wrap:has(.input-suffix) .input {
+  padding-right: 64px;
+}
+
+.input-suffix {
+  position: absolute;
+  right: 14px;
+  color: var(--text-muted);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.field-invalid .input {
+  border-color: var(--danger);
+}
+
+.field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 6px 0 0;
+  color: var(--danger);
   font-size: 0.875rem;
   font-weight: 600;
+}
+
+.field-error .icon {
+  margin-top: 2px;
+}
+
+.field-hint {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.radio-field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.radio-field > legend {
+  padding: 0;
+}
+
+.radio-cards {
+  display: grid;
+  gap: 8px;
+}
+
+.radio-cards-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.radio-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 52px;
+  padding: 12px 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.radio-card:has(input:checked) {
+  background: color-mix(in srgb, var(--primary) 14%, var(--surface-2));
+  border-color: var(--primary);
+}
+
+.radio-card:has(input:focus-visible) {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.radio-card input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--primary);
+}
+
+.radio-card input:focus-visible {
+  outline: none; /* the card shows the focus ring */
+}
+
+.field-invalid .radio-card {
+  border-color: var(--danger);
+}
+
+.radio-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.radio-card-label {
+  font-weight: 600;
+}
+
+.radio-card-description {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.field-clear {
+  margin-top: 6px;
+  padding: 0 4px;
+}
+
+/* An informational message inside a form. */
+.notice {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+}
+
+.notice .icon {
+  margin-top: 1px;
+  color: var(--primary);
+}
+
+/* A failure that isn't about one field, e.g. a save that didn't work. */
+.form-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-sm);
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* Action buttons that stay in view at the bottom of a long form. */
+.sticky-actions {
+  position: sticky;
+  bottom: calc(var(--nav-height) + var(--safe-bottom));
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 12px 0;
+  background: linear-gradient(to bottom, transparent, var(--bg) 24px);
+}
+
+.sticky-actions .btn {
+  flex: 1;
+  min-height: 50px;
+}
+
+.sticky-actions .btn-primary {
+  flex: 2;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ------------------------------------- Label/value rows (definition list) */
@@ -488,6 +721,11 @@ textarea {
   transform: translateX(-50%);
 }
 
+/* No navigation bar during setup: sit above the setup buttons instead. */
+.app:has(.onboarding) .toast {
+  bottom: calc(var(--safe-bottom) + 100px);
+}
+
 .toast-text {
   flex: 1;
   font-size: 0.925rem;
@@ -507,4 +745,263 @@ textarea {
   font-size: 0.8rem;
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+/* ------------------------------------------------------------- Dialog */
+
+.dialog {
+  width: min(calc(100% - 32px), 420px);
+  max-width: none;
+  padding: 0;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.dialog::backdrop {
+  background: rgb(2 6 23 / 0.6);
+}
+
+.dialog-body {
+  padding: 20px;
+}
+
+.dialog-title {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.dialog-message {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.dialog-actions .btn {
+  flex: 1;
+}
+
+/* --------------------------------------------------------- Onboarding */
+
+.onboarding {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: calc(var(--safe-top) + 16px) var(--page-gutter) 0;
+}
+
+.onboarding-progress p {
+  margin: 0;
+}
+
+.progress {
+  height: 6px;
+  margin-top: 6px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-radius: var(--radius-pill);
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--primary);
+  border-radius: inherit;
+  transition: width 0.25s ease;
+}
+
+.onboarding-form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.onboarding-logo {
+  display: block;
+  margin: 32px 0 12px;
+}
+
+.onboarding h1 {
+  margin: 20px 0 4px;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* The heading takes focus on each step for screen readers; no ring is needed. */
+.onboarding h1:focus {
+  outline: none;
+}
+
+.onboarding-intro {
+  margin: 0 0 24px;
+  color: var(--text-muted);
+}
+
+.onboarding .sticky-actions {
+  bottom: 0;
+  margin-top: auto;
+  padding: 20px 0 calc(var(--safe-bottom) + 16px);
+}
+
+.feature-list {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.feature-list .icon {
+  margin-top: 2px;
+  color: var(--primary);
+}
+
+/* ------------------------------------------------------ Stats and lists */
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.card-head .card-title {
+  margin: 0;
+}
+
+.weight-card {
+  min-height: 176px;
+  margin-bottom: 12px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 16px;
+}
+
+.stat p {
+  margin: 0;
+}
+
+.stat-label {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.stat-value {
+  margin: 2px 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-value-lg {
+  margin: 8px 0 2px;
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+
+.stat-note {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.target-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-weight: 600;
+}
+
+.target-line .icon {
+  color: var(--primary);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+
+.list.card {
+  padding: 0;
+}
+
+.list > li + li {
+  border-top: 1px solid var(--border);
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 12px 10px 16px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.list-row:hover,
+.list-row:active {
+  background: var(--surface-2);
+}
+
+.list-row-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.list-row-title {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.list-row-sub {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-row-meta {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.list-row-chevron {
+  color: var(--text-muted);
 }

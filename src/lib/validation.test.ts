@@ -18,8 +18,12 @@ describe('parseDecimal', () => {
     expect(parseDecimal(input)).toEqual({ kind: 'empty' });
   });
 
-  it.each(['-5', 'abc', '1e3', '1.2.3', '7 2', '+5', '72kg'])('rejects %j', (input) => {
+  it.each(['abc', '1e3', '1.2.3', '7 2', '+5', '72kg', '-', '--5', '-abc'])('rejects %j', (input) => {
     expect(parseDecimal(input)).toEqual({ kind: 'invalid' });
+  });
+
+  it.each(['-5', '-72,5', ' - 3 '])('recognises %j as negative', (input) => {
+    expect(parseDecimal(input)).toEqual({ kind: 'negative' });
   });
 });
 
@@ -49,7 +53,7 @@ describe('checkNumber', () => {
   });
 
   it('rejects negative and non-numeric input', () => {
-    expect(checkNumber('-12', bodyFat)).toEqual({ error: 'Enter a number, like 72.5.' });
+    expect(checkNumber('-12', bodyFat)).toEqual({ error: "Body fat can't be negative." });
     expect(checkNumber('abc', bodyFat)).toEqual({ error: 'Enter a number, like 72.5.' });
   });
 });

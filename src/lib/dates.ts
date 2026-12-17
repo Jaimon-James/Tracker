@@ -47,3 +47,21 @@ export function formatLongDate(value: ISODate, locale?: string): string {
     year: 'numeric',
   }).format(parseISODate(value));
 }
+
+/** e.g. "Tue, 15 Dec", with the year added when it isn't the current one. */
+export function formatShortDate(value: ISODate, today: ISODate = todayISO(), locale?: string): string {
+  const sameYear = value.slice(0, 4) === today.slice(0, 4);
+  return new Intl.DateTimeFormat(locale, {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    ...(sameYear ? {} : { year: 'numeric' }),
+  }).format(parseISODate(value));
+}
+
+/** "today", "yesterday", or a short date such as "Tue, 15 Dec". */
+export function describeDay(value: ISODate, today: ISODate = todayISO(), locale?: string): string {
+  if (value === today) return 'today';
+  if (value === addDays(today, -1)) return 'yesterday';
+  return formatShortDate(value, today, locale);
+}
