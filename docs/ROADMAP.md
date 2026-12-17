@@ -1,0 +1,51 @@
+# Roadmap
+
+The ten milestones from [`PROJECT_PROMPT.md`](../PROJECT_PROMPT.md), adapted for an installable web app (PWA) instead of a Flutter APK. That change was decided on 2026-12-17; see [ADR 0001](adr/0001-pwa-instead-of-flutter.md).
+
+Each milestone is built on its own `feature/…` branch. Before it is merged into `main`, type-check, lint, unit tests and the production build must pass. After the merge it is deployed, gets a `CHANGELOG.md` entry and a version tag, and its items are ticked here.
+
+- [x] **1. Setup** (`v0.1.0`)
+  - [x] Vite + React + TypeScript project and folder structure
+  - [x] IndexedDB database (Dexie): full data model, versioned schema, versioned seed data
+  - [x] App shell: bottom navigation (Today · Products · Workout · Insights · Settings), light/dark/system theme, crash screen
+  - [x] Installable PWA: manifest, icons, offline cache, "new version" prompt, persistent-storage request
+  - [x] CI on every push (type-check, lint, unit tests, build); `main` deploys to GitHub Pages
+  - [x] Git repository, README, CHANGELOG, ROADMAP, schema docs, ADR 0001
+- [ ] **2. Onboarding, profile and body-weight log**
+  - [ ] First-launch setup: age, sex, height and weight (required); body fat %, activity level and target weight (optional)
+  - [ ] Profile editing in Settings; kg/lb units
+  - [ ] Body-weight log; the latest entry updates the profile
+- [ ] **3. Products**
+  - [ ] Add, edit, duplicate and delete (with confirmation); search and A–Z sorting; food, drink and supplement categories
+  - [ ] Warning when a product with the same name and brand already exists
+  - [ ] Label scan: camera or gallery, optional crop, on-device OCR (Tesseract.js)
+  - [ ] Label parser in its own module with unit tests: Indian and international layouts, kJ→kcal, per 100 g/ml and per serving, two-column tables
+  - [ ] Editable review form that highlights values that couldn't be read
+- [ ] **4. Food logging and the Today screen**
+  - [ ] Log in grams/ml or servings to Breakfast, Lunch, Snack, Dinner, Pre-workout or Post-workout
+  - [ ] Calories and protein against the goal, with what is left; entries grouped by meal
+  - [ ] Swipe to edit or delete; recent and frequent products; logging for past dates
+- [ ] **5. Goal plans**
+  - [ ] BMR (Mifflin-St Jeor; Katch-McArdle when body fat % is known) and TDEE
+  - [ ] Six plans from aggressive cut to bulk, each with an explanation screen
+  - [ ] Protein target of 1.6–2.2 g/kg; warnings for goals below BMR and for losing more than ~1% of body weight a week; "not medical advice" note
+  - [ ] Recalculate when the profile or weight changes, and ask before applying
+- [ ] **6. Exercise library**
+  - [ ] Built-in library: 10–15 exercises per major body part, across beginner, intermediate and advanced
+  - [ ] Exercise detail screen: purpose, muscles worked, form cues, common mistakes
+  - [ ] Custom exercises: add, edit, delete
+- [ ] **7. Workout logging**
+  - [ ] Multi-select body parts; split templates (Push/Pull/Legs, Bro split, Upper/Lower, custom)
+  - [ ] Exercise picker filtered by body part, equipment and difficulty
+  - [ ] Sets with weight, reps, set type, optional RPE and note; copy previous set; last session's numbers
+  - [ ] Warm-up section: cardio, mobility and warm-up sets
+  - [ ] Optional exercise timer (off by default), rest timer, total workout duration
+- [ ] **8. Insights**
+  - [ ] Daily, weekly and monthly nutrition: averages, days on target, highest and lowest days, adherence calendar
+  - [ ] Body-weight trend against average calorie intake
+  - [ ] Exercise progress (best set, estimated 1RM, volume) and personal records
+  - [ ] Monthly workout summary: sessions, body-part frequency, total volume
+- [ ] **9. Backup**
+  - [ ] Export and import a full JSON backup; CSV export per table
+- [ ] **10. Release `v1.0.0`**
+  - [ ] Final install guide for Android and iPhone with screenshots; tag `v1.0.0`
