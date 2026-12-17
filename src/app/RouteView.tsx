@@ -3,8 +3,11 @@ import { EmptyState } from '../components/EmptyState';
 import { ErrorBoundary } from '../components/ErrorBoundary';
 import { InsightsPage } from '../features/insights/InsightsPage';
 import { ProductsPage } from '../features/products/ProductsPage';
+import { ProfileEditPage } from '../features/profile/ProfileEditPage';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { TodayPage } from '../features/today/TodayPage';
+import { WeightEntryPage } from '../features/weight/WeightEntryPage';
+import { WeightLogPage } from '../features/weight/WeightLogPage';
 import { WorkoutPage } from '../features/workout/WorkoutPage';
 import { matchPath, navigate, useRoute } from './router';
 
@@ -13,13 +16,20 @@ interface RouteDefinition {
   render: (params: Record<string, string>, query: URLSearchParams) => ReactNode;
 }
 
-/** Every screen of the app. Patterns may contain parameters such as "/products/:id". */
+/**
+ * Every screen of the app, matched in order. Patterns may contain parameters such as
+ * "/products/:id"; list fixed paths ("/weight/new") before parameters ("/weight/:id").
+ */
 const ROUTES: readonly RouteDefinition[] = [
   { pattern: '/today', render: () => <TodayPage /> },
+  { pattern: '/weight', render: () => <WeightLogPage /> },
+  { pattern: '/weight/new', render: () => <WeightEntryPage /> },
+  { pattern: '/weight/:id', render: ({ id }) => <WeightEntryPage entryId={Number(id)} /> },
   { pattern: '/products', render: () => <ProductsPage /> },
   { pattern: '/workout', render: () => <WorkoutPage /> },
   { pattern: '/insights', render: () => <InsightsPage /> },
   { pattern: '/settings', render: () => <SettingsPage /> },
+  { pattern: '/settings/profile', render: () => <ProfileEditPage /> },
 ];
 
 const HOME = '/today';

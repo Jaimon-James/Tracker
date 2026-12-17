@@ -48,8 +48,3 @@ export function useSettingsQuery(): { settings: AppSettings; loaded: boolean } {
     [result],
   );
 }
-
-/** Current settings, updated live. Defaults are returned while the database loads. */
-export function useSettings(): AppSettings {
-  return useSettingsQuery().settings;
-}
