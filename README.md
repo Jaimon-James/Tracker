@@ -8,7 +8,7 @@ A personal app for tracking **daily food intake** (calories and protein) and **g
 
 **Open the app:** https://jaimon-james.github.io/Tracker/
 
-> **Status:** milestones 1–3 of 10 are done. The app installs and works offline, sets up your profile on first launch, keeps a body-weight log, and has a product database you can fill by scanning nutrition labels. The other screens show what each upcoming milestone adds. See [docs/ROADMAP.md](docs/ROADMAP.md) for progress and [CHANGELOG.md](CHANGELOG.md) for what each release changed.
+> **Status:** milestones 1–4 of 10 are done. The app installs and works offline, sets up your profile on first launch, keeps a body-weight log, has a product database you can fill by scanning nutrition labels, and logs what you eat on the Today screen. The other screens show what each upcoming milestone adds. See [docs/ROADMAP.md](docs/ROADMAP.md) for progress and [CHANGELOG.md](CHANGELOG.md) for what each release changed.
 
 ## What it does
 
@@ -20,8 +20,10 @@ A personal app for tracking **daily food intake** (calories and protein) and **g
   - Scan a product's nutrition label with the camera; the text is read on the phone, and you check the values before saving.
   - Or type the values in. Foods, drinks and supplements, per 100 g, per 100 ml or per serving.
   - A product is saved once and reused, with search, filters and sorting.
-- **Nutrition** *(milestones 4–5)*:
-  - Log meals in grams, ml or servings.
+- **Food diary** *(ready)*:
+  - Log food from your products in grams, ml or servings, by meal, in a few taps; recent and frequent products come first.
+  - The Today screen shows the day's calories and protein by meal; swipe an entry to edit or delete it. Past days can be viewed and logged too.
+- **Goals** *(milestone 5)*:
   - See calories and protein against a goal from a cut, maintenance or bulk plan.
 - **Workouts** *(milestones 6–7)*:
   - Choose the day's body parts (for example Chest + Triceps).
@@ -86,9 +88,9 @@ src/
   components/   Shared UI components
   db/           Database: schema and migrations (Dexie), types, seed data, and one
                 module per area (settings, profile, body weights)
-  features/     One folder per area: onboarding, profile, weight, today, products,
-                scan (label reader and parser), workout, insights, settings
-  lib/          Plain helper functions (dates, units, validation, storage)
+  features/     One folder per area: onboarding, profile, weight, today, food,
+                products, scan (label reader and parser), workout, insights, settings
+  lib/          Plain helper functions (dates, units, portions, validation, storage)
   styles/       Global CSS and design tokens
   test/         Test setup and helpers
 docs/

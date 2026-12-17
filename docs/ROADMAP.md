@@ -21,10 +21,10 @@ Each milestone is built on its own `feature/…` branch. Before it is merged int
   - [x] Label scan: camera or gallery, optional crop, on-device OCR (Tesseract.js)
   - [x] Label parser in its own module with unit tests: Indian and international layouts, kJ→kcal, per 100 g/ml and per serving, two-column tables
   - [x] Editable review form that highlights values that couldn't be read
-- [ ] **4. Food logging and the Today screen**
-  - [ ] Log in grams/ml or servings to Breakfast, Lunch, Snack, Dinner, Pre-workout or Post-workout
-  - [ ] Calories and protein against the goal, with what is left; entries grouped by meal
-  - [ ] Swipe to edit or delete; recent and frequent products; logging for past dates
+- [x] **4. Food logging and the Today screen** (`v0.4.0`)
+  - [x] Log in grams/ml or servings to Breakfast, Lunch, Snack, Dinner, Pre-workout or Post-workout
+  - [x] Calories and protein against the goal, with what is left; entries grouped by meal
+  - [x] Swipe to edit or delete; recent and frequent products; logging for past dates
 - [ ] **5. Goal plans**
   - [ ] BMR (Mifflin-St Jeor; Katch-McArdle when body fat % is known) and TDEE
   - [ ] Six plans from aggressive cut to bulk, each with an explanation screen

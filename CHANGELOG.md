@@ -6,6 +6,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-17
+
+Milestone 4: food logging and the Today screen.
+
+### Added
+
+- **Log food:** search your products, or pick a recent or frequent one, then enter how much.
+  - Amounts in grams, millilitres or servings, whichever the product's values allow. Switching unit keeps the same portion.
+  - Suggests the portion logged last time (else one serving, else 100 g/ml), with quick amounts and a live preview of energy, protein, carbs and fat.
+  - Meals: Breakfast, Lunch, Snack, Dinner, Pre-workout and Post-workout, preset by the time of day or by the meal you tapped.
+  - Logging for past days; a product's screen has **Log this food**.
+- **Today screen:** the day's food grouped by meal, with meal subtotals and a quick add per meal.
+  - Totals of calories and protein (plus carbs, fat, fibre and sugars). Once a goal plan exists (milestone 5) they show as rings with what is left.
+  - Swipe an entry left to edit or delete it, or tap it to edit. Deleting asks "Are you sure?".
+  - Move between days, or pick a date.
+- Logged food keeps its own copy of the values, so editing or deleting a product never changes your history.
+
+### Fixed
+
+- The label reader's download is about 5 MB (GitHub Pages compresses it), not 7 MB as the app said.
+- The one-off "ready to work offline" notice closes by itself after 8 seconds instead of covering a form's Save button.
+
 ## [0.3.0] - 2026-12-17
 
 Milestone 3: products and nutrition-label scanning.
@@ -77,7 +99,8 @@ Milestone 1: setup.
 - **CI:** a GitHub Actions workflow that type-checks, lints, tests and builds on every push, and deploys `main` to GitHub Pages.
 - **Documentation:** README, roadmap, database schema, and ADR 0001 (a PWA instead of a Flutter APK).
 
-[Unreleased]: https://github.com/Jaimon-James/Tracker/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/Jaimon-James/Tracker/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/Jaimon-James/Tracker/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/Jaimon-James/Tracker/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Jaimon-James/Tracker/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Jaimon-James/Tracker/releases/tag/v0.1.0
