@@ -83,7 +83,7 @@ describe('addProduct', () => {
     expect(await database.products.count()).toBe(3);
   });
 
-  it('stores no serving fields without a serving size', async () => {
+  it('stores no serving unit without a serving size, but keeps the description', async () => {
     const database = freshDb();
     const id = await addProduct(
       { ...WHEY, servingSize: undefined, servingLabel: '1 scoop' },
@@ -91,8 +91,9 @@ describe('addProduct', () => {
       NOW,
     );
     const product = await database.products.get(id);
+    expect(product).not.toHaveProperty('servingSize');
     expect(product).not.toHaveProperty('servingUnit');
-    expect(product).not.toHaveProperty('servingLabel');
+    expect(product?.servingLabel).toBe('1 scoop');
   });
 });
 

@@ -39,6 +39,10 @@ describe('checkNumber', () => {
     expect(checkNumber('', age)).toEqual({ error: 'Enter your age.' });
   });
 
+  it('uses a custom message for a missing value', () => {
+    expect(checkNumber('', { ...age, requiredMessage: 'Enter the age.' })).toEqual({ error: 'Enter the age.' });
+  });
+
   it('allows an optional value to be empty', () => {
     expect(checkNumber('', bodyFat)).toEqual({ value: undefined });
   });

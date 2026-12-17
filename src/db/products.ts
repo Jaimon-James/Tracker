@@ -98,12 +98,10 @@ function productFields(input: ProductInput) {
     basisAmount: input.basisAmount,
     basisUnit: input.basisUnit,
     ...(input.servingSize !== undefined
-      ? {
-          servingSize: input.servingSize,
-          servingUnit: input.servingUnit ?? 'g',
-          ...(servingLabel ? { servingLabel } : {}),
-        }
+      ? { servingSize: input.servingSize, servingUnit: input.servingUnit ?? 'g' }
       : {}),
+    // Kept without a size too: "per 1 bar" is useful when values are per serving.
+    ...(servingLabel ? { servingLabel } : {}),
     kcal: input.kcal,
     proteinG: input.proteinG,
     ...Object.fromEntries(Object.entries(optional).filter(([, value]) => value !== undefined)),
