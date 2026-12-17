@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { OCR_CACHE_NAME, ocrAssetsPlugin, ocrAssetsVersion } from './ocr-assets.ts';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as {
   version: string;
@@ -26,14 +27,20 @@ const BASE_PATH = process.env.BASE_PATH ?? '/Tracker/';
 // Theme colour used by the browser UI and the installed app's splash screen.
 const THEME_COLOR = '#0f172a';
 
+// Where the label reader's files are served, relative to BASE_PATH (see ocr-assets.ts).
+const OCR_ASSETS_PATH = `tesseract/${ocrAssetsVersion()}/`;
+
 export default defineConfig(() => ({
   base: BASE_PATH,
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
     __COMMIT_HASH__: JSON.stringify(commitHash()),
     __BUILD_DATE__: JSON.stringify(new Date().toISOString()),
+    __OCR_ASSETS_PATH__: JSON.stringify(OCR_ASSETS_PATH),
+    __OCR_CACHE_NAME__: JSON.stringify(OCR_CACHE_NAME),
   },
   plugins: [
+    ocrAssetsPlugin(),
     react(),
     VitePWA({
       // Ask the user before switching to a new version, so a half-filled form is never lost.
@@ -66,11 +73,26 @@ export default defineConfig(() => ({
         ],
       },
       workbox: {
-        // Precache the app shell so it opens offline. The OCR engine (added in
-        // milestone 3) is large and cached on first use instead.
+        // Precache the app shell so it opens offline. The label reader (about 7 MB) is
+        // cached the first time it is used, or from Settings → Label reader.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
         globIgnores: ['tesseract/**'],
         cleanupOutdatedCaches: true,
+        // Control the page from the first visit, so the label reader is cached even if a
+        // label is scanned before the app is reloaded. Updates still wait for "Update".
+        clientsClaim: true,
+        runtimeCaching: [
+          {
+            urlPattern: new RegExp(`${BASE_PATH}tesseract/`),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: OCR_CACHE_NAME,
+              // Worker, core and language data, with room for one older version.
+              expiration: { maxEntries: 10 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+        ],
       },
     }),
   ],

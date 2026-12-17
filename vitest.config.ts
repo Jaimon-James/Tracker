@@ -5,6 +5,8 @@ export default defineConfig({
     __APP_VERSION__: JSON.stringify('0.0.0-test'),
     __COMMIT_HASH__: JSON.stringify('test'),
     __BUILD_DATE__: JSON.stringify('1970-01-01T00:00:00.000Z'),
+    __OCR_ASSETS_PATH__: JSON.stringify('tesseract/test/'),
+    __OCR_CACHE_NAME__: JSON.stringify('tracker-ocr'),
   },
   test: {
     environment: 'node',
