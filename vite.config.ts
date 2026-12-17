@@ -73,7 +73,7 @@ export default defineConfig(() => ({
         ],
       },
       workbox: {
-        // Precache the app shell so it opens offline. The label reader (about 7 MB) is
+        // Precache the app shell so it opens offline. The label reader (about 5 MB) is
         // cached the first time it is used, or from Settings → Label reader.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
         globIgnores: ['tesseract/**'],

@@ -55,7 +55,7 @@ When a new version is published, the app shows *"A new version of Tracker is rea
 Everything is stored on your phone, in the app's browser storage (IndexedDB). Nothing is uploaded.
 
 - Uninstalling the app, or clearing Chrome's site data for this page, deletes your data. Milestone 9 adds backups.
-- Label photos are read on the phone and are never saved or uploaded. The label reader (about 7 MB) downloads from this app's own site the first time you scan; after that it works offline. **Settings → Label reader** shows its status.
+- Label photos are read on the phone and are never saved or uploaded. The label reader (about 5 MB) downloads from this app's own site the first time you scan; after that it works offline. **Settings → Label reader** shows its status.
 - **Settings → Data and storage** shows whether the phone has protected the data from automatic cleanup. Installed apps usually get this protection automatically.
 
 ## Development

@@ -19,8 +19,11 @@ export interface ScanResult {
   label: ParsedLabel;
 }
 
-/** About how much is downloaded the first time (worker, engine and English data). */
-export const OCR_DOWNLOAD_MB = 7;
+/**
+ * About how much is downloaded the first time: worker, engine and English data, as
+ * GitHub Pages sends them compressed (measured at 4.5 MB for Tesseract.js 7).
+ */
+export const OCR_DOWNLOAD_MB = 5;
 
 /** Absolute URL of the folder holding the label reader's files. */
 export function ocrAssetsUrl(): string {

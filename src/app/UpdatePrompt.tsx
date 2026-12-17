@@ -1,7 +1,10 @@
+import { useEffect } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { setServiceWorkerRegistration } from './serviceWorker';
 
 const ONE_HOUR = 60 * 60 * 1000;
+/** The "ready to work offline" notice is only information, so it closes itself. */
+const OFFLINE_NOTICE_MS = 8000;
 
 /**
  * Registers the service worker and shows a small prompt when a new version has been
@@ -9,7 +12,8 @@ const ONE_HOUR = 60 * 60 * 1000;
  * they are typing is lost.
  *
  * `holdOfflineNotice` keeps the one-off "ready to work offline" message back, e.g.
- * during first-launch setup, where it would cover the form; it shows afterwards.
+ * during first-launch setup, where it would cover the form; it shows afterwards, for
+ * a few seconds.
  */
 export function UpdatePrompt({ holdOfflineNotice = false }: { holdOfflineNotice?: boolean }) {
   const {
@@ -30,7 +34,14 @@ export function UpdatePrompt({ holdOfflineNotice = false }: { holdOfflineNotice?
     },
   });
 
-  if (!needRefresh && (!offlineReady || holdOfflineNotice)) return null;
+  const showingOfflineNotice = offlineReady && !holdOfflineNotice && !needRefresh;
+  useEffect(() => {
+    if (!showingOfflineNotice) return;
+    const timer = window.setTimeout(() => setOfflineReady(false), OFFLINE_NOTICE_MS);
+    return () => window.clearTimeout(timer);
+  }, [showingOfflineNotice, setOfflineReady]);
+
+  if (!needRefresh && !showingOfflineNotice) return null;
 
   const close = () => {
     setNeedRefresh(false);
