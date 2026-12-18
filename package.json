@@ -1,6 +1,6 @@
 {
   "name": "tracker",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "description": "Offline-first installable web app (PWA) for tracking calories, protein and gym workouts.",
   "type": "module",
@@ -13,8 +13,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "lint": "eslint .",
-    "test": "vitest run",
-    "test:watch": "vitest",
+    "test": "node scripts/vitest.mjs run",
+    "test:watch": "node scripts/vitest.mjs",
     "check": "npm run typecheck && npm run lint && npm run test",
     "icons": "pwa-assets-generator"
   },

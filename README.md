@@ -8,7 +8,7 @@ A personal app for tracking **daily food intake** (calories and protein) and **g
 
 **Open the app:** https://jaimon-james.github.io/Tracker/
 
-> **Status:** milestones 1–8 of 10 are done. The app installs and works offline, sets up your profile on first launch, keeps a body-weight log, has a product database you can fill by scanning nutrition labels, logs what you eat on the Today screen, sets daily calorie and protein goals from a cut, maintenance or bulk plan, has an exercise library with form guidance, logs workouts set by set, and shows nutrition and workout insights. The other screens show what each upcoming milestone adds. See [docs/ROADMAP.md](docs/ROADMAP.md) for progress and [CHANGELOG.md](CHANGELOG.md) for what each release changed.
+> **Status:** milestones 1–9 of 10 are done. The app installs and works offline, sets up your profile on first launch, keeps a body-weight log, has a product database you can fill by scanning nutrition labels, logs what you eat on the Today screen, sets daily calorie and protein goals from a cut, maintenance or bulk plan, has an exercise library with form guidance, logs workouts set by set, shows nutrition and workout insights, and backs up and restores your data. Milestone 10 is the 1.0 release. See [docs/ROADMAP.md](docs/ROADMAP.md) for progress and [CHANGELOG.md](CHANGELOG.md) for what each release changed.
 
 ## What it does
 
@@ -38,7 +38,9 @@ A personal app for tracking **daily food intake** (calories and protein) and **g
   - Calories and protein by day, week or month: averages, days on target, highest and lowest days, a calendar coloured by goal adherence, and day-by-day charts against the goal.
   - The day's macro split, and weekly body weight shown alongside average calories.
   - Workouts by month (count, volume, time, body parts trained), and each exercise's progress and personal records, including estimated 1RM.
-- **Backup** *(milestone 9)*: export and import as JSON, or CSV for Excel and Power BI.
+- **Backup** *(ready)*:
+  - Save everything in one backup file, and restore it on this phone or a new one (the first screen of a new install offers to restore).
+  - Export any table, or all of them in a .zip, as CSV for Excel, Google Sheets or Power BI.
 
 ## Install on your phone
 
@@ -61,9 +63,17 @@ When a new version is published, the app shows *"A new version of Tracker is rea
 
 Everything is stored on your phone, in the app's browser storage (IndexedDB). Nothing is uploaded.
 
-- Uninstalling the app, or clearing Chrome's site data for this page, deletes your data. Milestone 9 adds backups.
+- Uninstalling the app, or clearing Chrome's site data for this page, deletes your data. **Back up now and then:** a backup is the only way to get your data back if the phone is lost or its data is cleared.
 - Label photos are read on the phone and are never saved or uploaded. The label reader (about 5 MB) downloads from this app's own site the first time you scan; after that it works offline. **Settings → Label reader** shows its status.
-- **Settings → Data and storage** shows whether the phone has protected the data from automatic cleanup. Installed apps usually get this protection automatically.
+- **Settings → Data and storage** shows whether the phone has protected the data from automatic cleanup (installed apps usually get this protection automatically) and when you last backed up.
+
+### Back up and restore
+
+**Settings → Backup and restore**:
+
+- **Download backup** saves a file such as `tracker-backup-2026-12-18.json` to the phone's Downloads (Files on iPhone). Copy it somewhere off the phone, such as your computer or cloud drive. Where the phone can share the file, **Share…** sends it straight to another app.
+- **Choose a backup file** shows when the backup was made and what it holds, then replaces everything in the app with it once you confirm. On a new phone, install the app and tap **Restore from a backup** on the first screen instead of setting up.
+- **Export for spreadsheets** saves CSV files, one per table or all together in a .zip. They are for looking at your data in Excel, Google Sheets or Power BI; to move data between phones, use a backup.
 
 ## Development
 
@@ -98,7 +108,7 @@ src/
                 settings
   data/         Built-in data: the exercise library (JSON, one file per body part)
   lib/          Plain helper functions (dates, units, portions, goal plans, insights,
-                validation, storage)
+                validation, storage, CSV and zip files, downloads)
   styles/       Global CSS and design tokens
   test/         Test setup and helpers
 docs/
@@ -106,6 +116,7 @@ docs/
   schema.md     Database tables, fields and the migration policy
   adr/          Architecture decision records
 public/         Icons and other static files; public/tesseract/ is generated (see ocr-assets.ts)
+scripts/        vitest.mjs: starts the unit tests (works around a Vitest bug on Windows)
 ocr-assets.ts   Copies the label reader's files from node_modules when the app is built
 ```
 

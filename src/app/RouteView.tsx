@@ -15,6 +15,7 @@ import { ProductDetailPage } from '../features/products/ProductDetailPage';
 import { ProductEditPage, ProductNewPage } from '../features/products/ProductEditorPages';
 import { ProductsPage } from '../features/products/ProductsPage';
 import { ProfileEditPage } from '../features/profile/ProfileEditPage';
+import { BackupPage } from '../features/settings/BackupPage';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { TodayPage } from '../features/today/TodayPage';
 import { ScanPage } from '../features/scan/ScanPage';
@@ -70,6 +71,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { pattern: '/goals', render: () => <GoalPlansPage /> },
   { pattern: '/goals/:planId', render: ({ planId }) => <GoalPlanPage planId={planId} /> },
   { pattern: '/settings/profile', render: () => <ProfileEditPage /> },
+  { pattern: '/settings/backup', render: () => <BackupPage /> },
 ];
 
 const HOME = '/today';

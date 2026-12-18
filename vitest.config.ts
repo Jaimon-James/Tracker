@@ -13,5 +13,9 @@ export default defineConfig({
     include: ['src/**/*.test.{ts,tsx}'],
     // Provides an in-memory IndexedDB so the Dexie database can be tested in Node.
     setupFiles: ['src/test/setup.ts'],
+    // No on-disk module cache: the suite is small, and it is one less thing that can
+    // differ between runs. (The failures once blamed on it came from the drive
+    // letter's case on Windows: see scripts/vitest.mjs.)
+    fsModuleCache: false,
   },
 });
