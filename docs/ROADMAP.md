@@ -34,12 +34,12 @@ Each milestone is built on its own `feature/…` branch. Before it is merged int
   - [x] Built-in library: 10–15 exercises per major body part, across beginner, intermediate and advanced
   - [x] Exercise detail screen: purpose, muscles worked, form cues, common mistakes
   - [x] Custom exercises: add, edit, delete
-- [ ] **7. Workout logging**
-  - [ ] Multi-select body parts; split templates (Push/Pull/Legs, Bro split, Upper/Lower, custom)
-  - [ ] Exercise picker filtered by body part, equipment and difficulty
-  - [ ] Sets with weight, reps, set type, optional RPE and note; copy previous set; last session's numbers
-  - [ ] Warm-up section: cardio, mobility and warm-up sets
-  - [ ] Optional exercise timer (off by default), rest timer, total workout duration
+- [x] **7. Workout logging** (`v0.7.0`)
+  - [x] Multi-select body parts; split templates (Push/Pull/Legs, Bro split, Upper/Lower, custom)
+  - [x] Exercise picker filtered by body part, equipment and difficulty
+  - [x] Sets with weight, reps, set type, optional RPE and note; copy previous set; last session's numbers
+  - [x] Warm-up section: cardio, mobility and warm-up sets
+  - [x] Optional exercise timer (off by default), rest timer, total workout duration
 - [ ] **8. Insights**
   - [ ] Daily, weekly and monthly nutrition: averages, days on target, highest and lowest days, adherence calendar
   - [ ] Body-weight trend against average calorie intake

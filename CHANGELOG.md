@@ -6,6 +6,35 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-18
+
+Milestone 7: workout logging.
+
+### Added
+
+- **Start a workout:** pick one or more body parts (for example Chest + Triceps), or a split template.
+  - Built-in templates: Push/Pull/Legs, Bro split, Upper/Lower, classic pairs (Chest + Triceps, Back + Biceps + Shoulders, Legs + Abs) and Full body.
+  - Save your own combinations as templates, and delete them.
+  - Past workouts can be logged by choosing their day.
+- **Exercise picker** filtered to the workout's body parts, with equipment and level filters and search.
+- **Sets:**
+  - Each set has a type (warm-up, working, drop set, failure), with weight and reps (or reps, time, or distance and time, depending on the exercise), and an optional RPE and note.
+  - "Copy previous set" fills in the last set; tap a set to edit or delete it.
+  - Working sets are numbered 1, 2, 3…; the other types show a letter.
+- **Last time:** each exercise shows the sets from your previous session of it, to beat.
+- **Volume** (weight × reps) per exercise and per workout, leaving out warm-up sets.
+- **Warm-up section:** cardio (activity, time, optional distance and kcal) and mobility drills from the library (time or reps). Warm-up sets for lifts are marked in each exercise.
+- **Optional timers** (Settings → Workout):
+  - The exercise timer (off by default): Start and Finish each exercise, with a running workout clock.
+  - The rest timer: a configurable length, +30 s, Skip, and a beep or vibration when it ends.
+  - Timers are worked out from stored timestamps, so they keep time while the screen is locked or the app is in the background.
+- **Finish a workout:** a summary (exercises, sets, volume, warm-up), the measured or typed duration, and notes.
+- **Workout tab:** workouts in progress, history with each workout's totals, and the exercise library.
+
+### Fixed
+
+- Lists that update live (such as the Workout tab) could briefly keep showing old data after a change. The database's optimistic query cache is now off, so they always re-read the data.
+
 ## [0.6.0] - 2026-12-18
 
 Milestone 6: the exercise library.
@@ -135,7 +164,8 @@ Milestone 1: setup.
 - **CI:** a GitHub Actions workflow that type-checks, lints, tests and builds on every push, and deploys `main` to GitHub Pages.
 - **Documentation:** README, roadmap, database schema, and ADR 0001 (a PWA instead of a Flutter APK).
 
-[Unreleased]: https://github.com/Jaimon-James/Tracker/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/Jaimon-James/Tracker/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/Jaimon-James/Tracker/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/Jaimon-James/Tracker/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/Jaimon-James/Tracker/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/Jaimon-James/Tracker/compare/v0.3.0...v0.4.0
