@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-18
+
+Milestone 9: backup.
+
+### Added
+
+- **Back up** (new screen: Settings → Backup and restore): saves everything in the app as one file, `tracker-backup-<date>.json`. Download it, or share it to another app where the phone can share the file. The screen says when the last backup was made, and so does Settings → Data and storage.
+- **Restore:** choose a backup file to see when it was made, which version made it and what it holds (foods logged, products, workouts, sets, weigh-ins and goal plans), then confirm to replace the data in the app.
+  - The whole file is checked before anything changes. A file that isn't a Tracker backup, comes from a newer version, or is damaged is refused with a message that says what is wrong and where.
+  - The restore happens in one step: if it fails, the data stays as it was.
+- **Restore on a new phone:** the welcome screen of a new install offers "Restore from a backup" instead of setting up.
+- **Export for spreadsheets:** any table as CSV, or all tables together in a .zip, for Excel, Google Sheets or Power BI.
+  - Dates and times are written so spreadsheets read them as dates, and accented letters show correctly in Excel.
+  - Text that a spreadsheet would run as a formula stays text.
+
+### Fixed
+
+- Unit tests on Windows no longer fail at random with "Cannot read properties of undefined (reading 'config')". This happened when the terminal's folder had a lower-case drive letter (`d:\…`), which made Vitest load itself twice. `npm test` now starts Vitest through `scripts/vitest.mjs`.
+
 ## [0.8.0] - 2026-12-18
 
 Milestone 8: insights.
@@ -185,7 +204,8 @@ Milestone 1: setup.
 - **CI:** a GitHub Actions workflow that type-checks, lints, tests and builds on every push, and deploys `main` to GitHub Pages.
 - **Documentation:** README, roadmap, database schema, and ADR 0001 (a PWA instead of a Flutter APK).
 
-[Unreleased]: https://github.com/Jaimon-James/Tracker/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/Jaimon-James/Tracker/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/Jaimon-James/Tracker/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/Jaimon-James/Tracker/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/Jaimon-James/Tracker/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/Jaimon-James/Tracker/compare/v0.5.0...v0.6.0

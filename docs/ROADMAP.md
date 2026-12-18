@@ -45,7 +45,7 @@ Each milestone is built on its own `feature/…` branch. Before it is merged int
   - [x] Body-weight trend against average calorie intake
   - [x] Exercise progress (best set, estimated 1RM, volume) and personal records
   - [x] Monthly workout summary: sessions, body-part frequency, total volume
-- [ ] **9. Backup**
-  - [ ] Export and import a full JSON backup; CSV export per table
+- [x] **9. Backup** (`v0.9.0`)
+  - [x] Export and import a full JSON backup; CSV export per table
 - [ ] **10. Release `v1.0.0`**
   - [ ] Final install guide for Android and iPhone with screenshots; tag `v1.0.0`

@@ -113,6 +113,7 @@ Rules for changing the schema:
 2. **List only what changes.** A new version lists only the tables whose key or indexes change; the rest keep their definition. Setting a table to `null` deletes it.
 3. **Upgrade existing rows** with `.upgrade(…)` when they need new or changed fields.
 4. **Test the migration.** Open a database at the old version, add sample rows, reopen it with the new code, and check the rows.
+5. **Keep old backups restorable.** `restoreBackup` writes a backup's rows as they are, so apply the same upgrade to the rows of a backup whose `schemaVersion` is older, and test restoring one (see "Backups").
 
 Example: adding a barcode index to products and filling in a default category.
 
@@ -143,4 +144,32 @@ When a release adds built-in data, it bumps `SEED_VERSION` and adds a step. Each
 
 ## Backups
 
-Milestone 9 adds a full JSON backup and restore of every table, and a CSV export per table.
+**Settings → Backup and restore** writes a full backup as one JSON file (`src/db/backup.ts`, `src/db/backupFormat.ts`):
+
+```json
+{
+  "app": "tracker",
+  "format": 1,
+  "schemaVersion": 1,
+  "appVersion": "0.9.0",
+  "exportedAt": "2026-12-18T09:30:00.000Z",
+  "tables": { "profile": [ … ], "foodLog": [ … ], … }
+}
+```
+
+- **`tables`** holds every row of every table above, exactly as stored, keys included. `settings` in the file records `lastBackupAt` as the time the backup was made.
+- **`format`** is the layout of the file; **`schemaVersion`** is the database version the rows follow. A newer app can read older backups; an older app refuses a backup with a higher `format` or `schemaVersion` and asks for an update.
+
+**Restoring** checks the whole file first and refuses it, saying what is wrong and where, if it isn't a Tracker backup, is from a newer version, or has a damaged row: a missing or duplicate key, a missing required field, an invalid date or number, two rows with the same unique value (`bodyWeights.date`, `products.nameKey`), or no settings (or no profile once setup is done). A table missing from the file counts as empty.
+
+It then clears and refills every table in one transaction, so a failure leaves the data as it was. Auto-increment counters are never lowered, so rows added after a restore get new ids. Finally the seed steps run, adding any built-in data newer than the backup.
+
+Backups made before a schema change hold rows in the old shape, so the release that adds a schema version must also upgrade those rows when restoring them (rule 5 under "Migrations").
+
+**CSV export** writes one file per table except `meta` (`food_log.csv`, `sets.csv`, …; `src/db/backupTables.ts` lists them), alone or together in a .zip:
+
+- UTF-8 with a byte-order mark, comma-separated, CRLF line ends, and fields quoted when they contain a comma, quote or line break (RFC 4180).
+- Columns follow the field lists above; fields a row has beyond them come last. Internal fields (`products.nameKey`, `workoutSessions.restTimerEndsAt`, `settings.dismissedGoalReview`) are left out.
+- Timestamps are written as local date and time (`2026-12-18 14:05:09`), lists are joined with `; `, and text starting with `=`, `+`, `-` or `@` gets a leading `'` so spreadsheets don't run it as a formula.
+
+CSV is for analysis only; it can't be restored.
