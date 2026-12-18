@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-18
+
+Milestone 6: the exercise library.
+
+### Added
+
+- **Built-in exercise library:** 136 exercises, installed on first run and on update.
+  - By body part: chest 14, back 15, shoulders 14, biceps 13, triceps 13, forearms 7, legs 26 (quads, hamstrings, glutes and calves), abs and core 13, cardio 10, full body 11 (including warm-up mobility drills).
+  - Every major body part has beginner, intermediate and advanced exercises.
+  - Each exercise lists its purpose, the main and other muscles worked, equipment, level, type, how sets are logged, form cues and common mistakes.
+- **Library screen** (Workout → Browse exercises): search by name or muscle, and filter by body part, equipment and level.
+- **Exercise screen:** what it's for, the muscles worked, how to do it step by step, and common mistakes.
+- **Custom exercises:** add, edit and delete your own. A name already in the library is pointed out; built-in exercises stay read-only.
+- The library works offline.
+
 ## [0.5.0] - 2026-12-18
 
 Milestone 5: goal plans.
@@ -120,7 +135,8 @@ Milestone 1: setup.
 - **CI:** a GitHub Actions workflow that type-checks, lints, tests and builds on every push, and deploys `main` to GitHub Pages.
 - **Documentation:** README, roadmap, database schema, and ADR 0001 (a PWA instead of a Flutter APK).
 
-[Unreleased]: https://github.com/Jaimon-James/Tracker/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/Jaimon-James/Tracker/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/Jaimon-James/Tracker/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/Jaimon-James/Tracker/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/Jaimon-James/Tracker/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/Jaimon-James/Tracker/compare/v0.2.0...v0.3.0
