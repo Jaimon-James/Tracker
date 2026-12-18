@@ -1,0 +1,311 @@
+[
+  {
+    "id": "dumbbell-shoulder-press",
+    "name": "Dumbbell shoulder press",
+    "bodyPart": "shoulders",
+    "primaryMuscle": "Front shoulders",
+    "secondaryMuscles": ["Side shoulders", "Triceps", "Upper chest"],
+    "equipment": "dumbbell",
+    "difficulty": "beginner",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "Builds shoulder size and overhead pressing strength; seated with back support is easiest to learn.",
+    "formCues": [
+      "Sit with the back against an upright bench",
+      "Start with the dumbbells at shoulder height, palms forward",
+      "Press up until the arms are straight",
+      "Lower to about ear level with control"
+    ],
+    "commonMistakes": [
+      "Arching the lower back off the bench",
+      "Lowering only a few centimetres"
+    ]
+  },
+  {
+    "id": "machine-shoulder-press",
+    "name": "Machine shoulder press",
+    "bodyPart": "shoulders",
+    "primaryMuscle": "Front shoulders",
+    "secondaryMuscles": ["Side shoulders", "Triceps"],
+    "equipment": "machine",
+    "difficulty": "beginner",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "A guided overhead press that is safe to take close to failure.",
+    "formCues": [
+      "Set the seat so the handles start at shoulder height",
+      "Keep the back against the pad",
+      "Press up without locking out hard",
+      "Lower slowly"
+    ],
+    "commonMistakes": [
+      "Seat too low, which strains the shoulders at the bottom",
+      "Pushing the head forward"
+    ]
+  },
+  {
+    "id": "dumbbell-lateral-raise",
+    "name": "Dumbbell lateral raise",
+    "bodyPart": "shoulders",
+    "primaryMuscle": "Side shoulders",
+    "secondaryMuscles": ["Traps"],
+    "equipment": "dumbbell",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "Builds the side of the shoulders, which makes the shoulders look wider.",
+    "formCues": [
+      "Stand tall, slight bend in the elbows",
+      "Raise the arms out to the sides to shoulder height",
+      "Lead with the elbows, little fingers level with the thumbs",
+      "Lower slowly"
+    ],
+    "commonMistakes": [
+      "Swinging the body to lift heavier",
+      "Shrugging the weight up with the traps",
+      "Raising far above shoulder height"
+    ]
+  },
+  {
+    "id": "dumbbell-front-raise",
+    "name": "Dumbbell front raise",
+    "bodyPart": "shoulders",
+    "primaryMuscle": "Front shoulders",
+    "secondaryMuscles": ["Upper chest"],
+    "equipment": "dumbbell",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "Isolates the front of the shoulders; usually only needed if pressing doesn't already work them enough.",
+    "formCues": [
+      "Stand tall with the dumbbells in front of the thighs",
+      "Raise the arms forward to shoulder height",
+      "Keep a slight bend in the elbows",
+      "Lower slowly"
+    ],
+    "commonMistakes": [
+      "Leaning back to swing the weight",
+      "Going too heavy for a small muscle"
+    ]
+  },
+  {
+    "id": "reverse-pec-deck",
+    "name": "Reverse pec deck",
+    "bodyPart": "shoulders",
+    "primaryMuscle": "Rear shoulders",
+    "secondaryMuscles": ["Upper back"],
+    "equipment": "machine",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "Works the rear shoulders, which balance out pressing and help posture.",
+    "formCues": [
+      "Face the pad, handles at shoulder height",
+      "Slight bend in the elbows",
+      "Sweep the arms back in a wide arc",
+      "Return slowly without letting the stack rest"
+    ],
+    "commonMistakes": [
+      "Squeezing the shoulder blades hard so the back takes over",
+      "Using momentum"
+    ]
+  },
+  {
+    "id": "face-pull",
+    "name": "Face pull",
+    "bodyPart": "shoulders",
+    "primaryMuscle": "Rear shoulders",
+    "secondaryMuscles": ["Upper back", "Rotator cuff", "Traps"],
+    "equipment": "cable",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "Strengthens the rear shoulders and rotator cuff; a good counter to lots of pressing.",
+    "formCues": [
+      "Rope at upper-chest to face height",
+      "Pull the rope toward the face, hands apart",
+      "Finish with the elbows high and the hands beside the ears",
+      "Control the return"
+    ],
+    "commonMistakes": [
+      "Going heavy and leaning back",
+      "Pulling to the chest with low elbows"
+    ]
+  },
+  {
+    "id": "band-pull-apart",
+    "name": "Band pull-apart",
+    "bodyPart": "shoulders",
+    "primaryMuscle": "Rear shoulders",
+    "secondaryMuscles": ["Upper back"],
+    "equipment": "band",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "reps",
+    "purpose": "A light rear-shoulder and upper-back exercise, ideal as a warm-up before pressing.",
+    "formCues": [
+      "Hold a band at shoulder height, arms straight",
+      "Pull the band apart until it touches the chest",
+      "Keep the shoulders down",
+      "Return slowly"
+    ],
+    "commonMistakes": [
+      "Bending the elbows",
+      "Arching the lower back"
+    ]
+  },
+  {
+    "id": "overhead-press",
+    "name": "Overhead press",
+    "bodyPart": "shoulders",
+    "primaryMuscle": "Front shoulders",
+    "secondaryMuscles": ["Side shoulders", "Triceps", "Upper chest", "Core"],
+    "equipment": "barbell",
+    "difficulty": "intermediate",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "The standing barbell press; builds strong shoulders and a stable core.",
+    "formCues": [
+      "Bar on the front of the shoulders, grip just outside them",
+      "Squeeze the glutes and brace the abs",
+      "Press straight up, moving the head back out of the way",
+      "Finish with the bar over the middle of the foot"
+    ],
+    "commonMistakes": [
+      "Leaning back into a standing incline press",
+      "Pressing the bar forward around the face"
+    ]
+  },
+  {
+    "id": "arnold-press",
+    "name": "Arnold press",
+    "bodyPart": "shoulders",
+    "primaryMuscle": "Front shoulders",
+    "secondaryMuscles": ["Side shoulders", "Triceps"],
+    "equipment": "dumbbell",
+    "difficulty": "intermediate",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "A rotating dumbbell press that works the front and side shoulders through a long range.",
+    "formCues": [
+      "Start with the dumbbells in front of the face, palms toward you",
+      "Rotate the palms forward as you press up",
+      "Reverse the rotation on the way down",
+      "Move smoothly"
+    ],
+    "commonMistakes": [
+      "Rushing the rotation",
+      "Going heavier than you can control"
+    ]
+  },
+  {
+    "id": "cable-lateral-raise",
+    "name": "Cable lateral raise",
+    "bodyPart": "shoulders",
+    "primaryMuscle": "Side shoulders",
+    "secondaryMuscles": ["Traps"],
+    "equipment": "cable",
+    "difficulty": "intermediate",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "A lateral raise with tension at the bottom of the movement, where dumbbells feel light.",
+    "formCues": [
+      "Stand side-on to a low pulley, handle in the far hand",
+      "Raise the arm out to shoulder height",
+      "Keep a slight bend in the elbow",
+      "Lower slowly across the body"
+    ],
+    "commonMistakes": [
+      "Leaning away to lift the weight",
+      "Shrugging"
+    ]
+  },
+  {
+    "id": "bent-over-rear-delt-fly",
+    "name": "Bent-over rear delt fly",
+    "bodyPart": "shoulders",
+    "primaryMuscle": "Rear shoulders",
+    "secondaryMuscles": ["Upper back"],
+    "equipment": "dumbbell",
+    "difficulty": "intermediate",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "Works the rear shoulders with dumbbells, bent forward at the hips.",
+    "formCues": [
+      "Hinge forward with a flat back, dumbbells under the chest",
+      "Raise the arms out to the sides",
+      "Lead with the back of the hands",
+      "Lower under control"
+    ],
+    "commonMistakes": [
+      "Standing up as you lift",
+      "Rowing the weight with bent arms"
+    ]
+  },
+  {
+    "id": "landmine-press",
+    "name": "Landmine press",
+    "bodyPart": "shoulders",
+    "primaryMuscle": "Front shoulders",
+    "secondaryMuscles": ["Upper chest", "Triceps", "Core"],
+    "equipment": "barbell",
+    "difficulty": "intermediate",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "An angled press with the bar anchored at one end; often comfortable for sore shoulders.",
+    "formCues": [
+      "Hold the end of the bar at the shoulder, staggered stance",
+      "Press up and forward along the bar's arc",
+      "Keep the ribs down and the core braced",
+      "Lower back to the shoulder"
+    ],
+    "commonMistakes": [
+      "Leaning back",
+      "Letting the elbow flare out wide"
+    ]
+  },
+  {
+    "id": "push-press",
+    "name": "Push press",
+    "bodyPart": "shoulders",
+    "primaryMuscle": "Front shoulders",
+    "secondaryMuscles": ["Triceps", "Quads", "Glutes", "Core"],
+    "equipment": "barbell",
+    "difficulty": "advanced",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "An overhead press driven by a quick leg dip; moves more weight and builds power.",
+    "formCues": [
+      "Bar on the front of the shoulders",
+      "Dip a few centimetres by bending the knees, torso upright",
+      "Drive up hard through the legs and press the bar overhead",
+      "Lock out and control the bar back down"
+    ],
+    "commonMistakes": [
+      "Dipping too deep or leaning forward",
+      "Pressing before the legs finish driving"
+    ]
+  },
+  {
+    "id": "handstand-push-up",
+    "name": "Handstand push-up",
+    "bodyPart": "shoulders",
+    "primaryMuscle": "Front shoulders",
+    "secondaryMuscles": ["Triceps", "Traps", "Core"],
+    "equipment": "bodyweight",
+    "difficulty": "advanced",
+    "type": "compound",
+    "tracking": "reps",
+    "purpose": "A bodyweight overhead press done upside down against a wall.",
+    "formCues": [
+      "Kick up to a handstand facing away from a wall",
+      "Hands slightly wider than the shoulders",
+      "Lower the head to the floor with control",
+      "Press back up to straight arms"
+    ],
+    "commonMistakes": [
+      "Dropping onto the head",
+      "Arching the back too much"
+    ]
+  }
+]

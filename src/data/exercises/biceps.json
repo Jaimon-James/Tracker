@@ -1,0 +1,276 @@
+[
+  {
+    "id": "dumbbell-curl",
+    "name": "Dumbbell curl",
+    "bodyPart": "biceps",
+    "primaryMuscle": "Biceps",
+    "secondaryMuscles": ["Brachialis", "Forearms"],
+    "equipment": "dumbbell",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "The basic biceps builder; each arm works on its own.",
+    "formCues": [
+      "Stand tall, elbows by your sides",
+      "Curl the dumbbells up, turning the palms to face you",
+      "Squeeze at the top without moving the elbows forward",
+      "Lower all the way down slowly"
+    ],
+    "commonMistakes": [
+      "Swinging the body to lift the weight",
+      "Stopping before the arms straighten"
+    ]
+  },
+  {
+    "id": "hammer-curl",
+    "name": "Hammer curl",
+    "bodyPart": "biceps",
+    "primaryMuscle": "Brachialis",
+    "secondaryMuscles": ["Biceps", "Forearms"],
+    "equipment": "dumbbell",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "A curl with palms facing each other; builds the brachialis and forearms for thicker arms.",
+    "formCues": [
+      "Palms facing each other throughout",
+      "Elbows fixed by your sides",
+      "Curl to the shoulder and lower slowly"
+    ],
+    "commonMistakes": [
+      "Letting the elbows drift forward",
+      "Rushing the lowering phase"
+    ]
+  },
+  {
+    "id": "ez-bar-curl",
+    "name": "EZ-bar curl",
+    "bodyPart": "biceps",
+    "primaryMuscle": "Biceps",
+    "secondaryMuscles": ["Brachialis", "Forearms"],
+    "equipment": "barbell",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "A curl with an angled bar that is easier on the wrists than a straight bar.",
+    "formCues": [
+      "Grip the angled parts of the bar, shoulder-width",
+      "Keep the elbows by your sides",
+      "Curl up, then lower to straight arms"
+    ],
+    "commonMistakes": [
+      "Leaning back to swing the bar up",
+      "Lifting the elbows at the top"
+    ]
+  },
+  {
+    "id": "cable-curl",
+    "name": "Cable curl",
+    "bodyPart": "biceps",
+    "primaryMuscle": "Biceps",
+    "secondaryMuscles": ["Brachialis"],
+    "equipment": "cable",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "Keeps constant tension on the biceps through the whole curl.",
+    "formCues": [
+      "Stand facing a low pulley with a bar or rope",
+      "Elbows pinned to the sides",
+      "Curl up and squeeze, then lower slowly"
+    ],
+    "commonMistakes": [
+      "Standing too close so the cable rubs the legs",
+      "Rocking the body"
+    ]
+  },
+  {
+    "id": "machine-preacher-curl",
+    "name": "Machine preacher curl",
+    "bodyPart": "biceps",
+    "primaryMuscle": "Biceps",
+    "secondaryMuscles": ["Brachialis"],
+    "equipment": "machine",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "A supported curl that stops cheating and is easy to take to failure.",
+    "formCues": [
+      "Set the seat so the armpits sit at the top of the pad",
+      "Curl up fully",
+      "Lower slowly until the arms are almost straight"
+    ],
+    "commonMistakes": [
+      "Lifting the elbows off the pad",
+      "Letting the weight drop at the bottom"
+    ]
+  },
+  {
+    "id": "band-curl",
+    "name": "Band curl",
+    "bodyPart": "biceps",
+    "primaryMuscle": "Biceps",
+    "secondaryMuscles": ["Forearms"],
+    "equipment": "band",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "reps",
+    "purpose": "A curl with a resistance band, for home workouts or travel.",
+    "formCues": [
+      "Stand on the band, ends in your hands",
+      "Elbows by your sides",
+      "Curl up against the tension and lower slowly"
+    ],
+    "commonMistakes": [
+      "Letting the band snap the arms down",
+      "Using a band so light that reps are endless"
+    ]
+  },
+  {
+    "id": "barbell-curl",
+    "name": "Barbell curl",
+    "bodyPart": "biceps",
+    "primaryMuscle": "Biceps",
+    "secondaryMuscles": ["Brachialis", "Forearms"],
+    "equipment": "barbell",
+    "difficulty": "intermediate",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "The heaviest standard curl; good for building biceps strength.",
+    "formCues": [
+      "Underhand grip at shoulder width",
+      "Brace the core and keep the elbows still",
+      "Curl to the shoulders, then lower fully"
+    ],
+    "commonMistakes": [
+      "Heaving the weight with the hips",
+      "Wrists bending back under load"
+    ]
+  },
+  {
+    "id": "incline-dumbbell-curl",
+    "name": "Incline dumbbell curl",
+    "bodyPart": "biceps",
+    "primaryMuscle": "Biceps (long head)",
+    "secondaryMuscles": ["Brachialis"],
+    "equipment": "dumbbell",
+    "difficulty": "intermediate",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "A curl lying back on an incline bench, which stretches the biceps for a hard contraction.",
+    "formCues": [
+      "Bench at about 45–60°, arms hanging straight down",
+      "Keep the upper arms still",
+      "Curl up, then lower slowly into the stretch"
+    ],
+    "commonMistakes": [
+      "Swinging the arms forward",
+      "Going too heavy for the stretched position"
+    ]
+  },
+  {
+    "id": "preacher-curl",
+    "name": "Preacher curl",
+    "bodyPart": "biceps",
+    "primaryMuscle": "Biceps",
+    "secondaryMuscles": ["Brachialis"],
+    "equipment": "barbell",
+    "difficulty": "intermediate",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "A strict curl over an angled pad that removes swinging.",
+    "formCues": [
+      "Armpits snug at the top of the pad",
+      "Lower until the arms are almost straight",
+      "Curl up without lifting off the pad"
+    ],
+    "commonMistakes": [
+      "Dropping fast to the bottom, which strains the elbows",
+      "Lifting the elbows"
+    ]
+  },
+  {
+    "id": "concentration-curl",
+    "name": "Concentration curl",
+    "bodyPart": "biceps",
+    "primaryMuscle": "Biceps",
+    "secondaryMuscles": ["Brachialis"],
+    "equipment": "dumbbell",
+    "difficulty": "intermediate",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "A seated one-arm curl with the elbow braced on the thigh, for a strong squeeze.",
+    "formCues": [
+      "Sit, elbow against the inner thigh",
+      "Curl the dumbbell toward the shoulder",
+      "Squeeze, then lower to a straight arm"
+    ],
+    "commonMistakes": [
+      "Moving the shoulder to help",
+      "Short reps"
+    ]
+  },
+  {
+    "id": "behind-body-cable-curl",
+    "name": "Behind-the-body cable curl",
+    "bodyPart": "biceps",
+    "primaryMuscle": "Biceps (long head)",
+    "secondaryMuscles": ["Brachialis"],
+    "equipment": "cable",
+    "difficulty": "intermediate",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "A one-arm cable curl with the arm behind the body, loading the biceps in a long stretch.",
+    "formCues": [
+      "Stand facing away from a low pulley, arm slightly behind you",
+      "Curl forward and up, keeping the elbow back",
+      "Lower slowly to the stretch"
+    ],
+    "commonMistakes": [
+      "Letting the elbow swing forward",
+      "Leaning forward to cheat"
+    ]
+  },
+  {
+    "id": "spider-curl",
+    "name": "Spider curl",
+    "bodyPart": "biceps",
+    "primaryMuscle": "Biceps",
+    "secondaryMuscles": ["Brachialis"],
+    "equipment": "dumbbell",
+    "difficulty": "advanced",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "A curl lying face down on an incline bench, hardest at the top of the movement.",
+    "formCues": [
+      "Chest on an incline bench, arms hanging straight down",
+      "Curl up and squeeze hard at the top",
+      "Lower without letting the arms swing"
+    ],
+    "commonMistakes": [
+      "Lifting the chest off the bench",
+      "Using momentum"
+    ]
+  },
+  {
+    "id": "drag-curl",
+    "name": "Drag curl",
+    "bodyPart": "biceps",
+    "primaryMuscle": "Biceps",
+    "secondaryMuscles": ["Forearms"],
+    "equipment": "barbell",
+    "difficulty": "advanced",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "A barbell curl that drags the bar up the body with the elbows moving back, taking the front shoulders out.",
+    "formCues": [
+      "Hold the bar against the thighs",
+      "Pull the elbows back and drag the bar up the torso",
+      "Stop at the lower chest, then lower along the same path"
+    ],
+    "commonMistakes": [
+      "Letting the bar drift away from the body",
+      "Shrugging the shoulders"
+    ]
+  }
+]

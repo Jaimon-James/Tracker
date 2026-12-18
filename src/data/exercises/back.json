@@ -1,0 +1,336 @@
+[
+  {
+    "id": "lat-pulldown",
+    "name": "Lat pulldown",
+    "bodyPart": "back",
+    "primaryMuscle": "Lats",
+    "secondaryMuscles": ["Biceps", "Rear shoulders", "Upper back"],
+    "equipment": "cable",
+    "difficulty": "beginner",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "Builds back width and pulling strength; the stepping stone to pull-ups.",
+    "formCues": [
+      "Thighs locked under the pads, grip a little wider than the shoulders",
+      "Lean back slightly with the chest up",
+      "Pull the bar to the upper chest, driving the elbows down",
+      "Let the bar rise under control until the arms are straight"
+    ],
+    "commonMistakes": [
+      "Leaning far back and rowing the weight down",
+      "Pulling the bar behind the neck",
+      "Letting the weight yank the arms up"
+    ]
+  },
+  {
+    "id": "seated-cable-row",
+    "name": "Seated cable row",
+    "bodyPart": "back",
+    "primaryMuscle": "Upper back",
+    "secondaryMuscles": ["Lats", "Biceps", "Rear shoulders"],
+    "equipment": "cable",
+    "difficulty": "beginner",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "Builds thickness in the middle of the back and teaches pulling the shoulder blades together.",
+    "formCues": [
+      "Sit tall with a slight bend in the knees",
+      "Pull the handle to the lower ribs",
+      "Squeeze the shoulder blades together at the end",
+      "Reach forward slowly without rounding the lower back"
+    ],
+    "commonMistakes": [
+      "Rocking the torso back and forth for momentum",
+      "Shrugging the shoulders up"
+    ]
+  },
+  {
+    "id": "chest-supported-dumbbell-row",
+    "name": "Chest-supported dumbbell row",
+    "bodyPart": "back",
+    "primaryMuscle": "Upper back",
+    "secondaryMuscles": ["Lats", "Rear shoulders", "Biceps"],
+    "equipment": "dumbbell",
+    "difficulty": "beginner",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "A row with the chest on an incline bench, so the lower back rests and the upper back does the work.",
+    "formCues": [
+      "Lie face down on a bench set to about 30°",
+      "Let the dumbbells hang straight down",
+      "Row the elbows back past the torso",
+      "Pause, then lower fully"
+    ],
+    "commonMistakes": [
+      "Lifting the chest off the bench to heave the weight",
+      "Short reps that skip the stretch at the bottom"
+    ]
+  },
+  {
+    "id": "machine-row",
+    "name": "Machine row",
+    "bodyPart": "back",
+    "primaryMuscle": "Upper back",
+    "secondaryMuscles": ["Lats", "Biceps"],
+    "equipment": "machine",
+    "difficulty": "beginner",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "A stable row that is easy to learn and to push close to failure safely.",
+    "formCues": [
+      "Set the chest pad so you can just reach the handles",
+      "Keep the chest against the pad",
+      "Drive the elbows back and squeeze",
+      "Return slowly"
+    ],
+    "commonMistakes": [
+      "Pulling with the hands and wrists instead of the elbows",
+      "Letting the weight stack crash"
+    ]
+  },
+  {
+    "id": "inverted-row",
+    "name": "Inverted row",
+    "bodyPart": "back",
+    "primaryMuscle": "Upper back",
+    "secondaryMuscles": ["Lats", "Biceps", "Core"],
+    "equipment": "bodyweight",
+    "difficulty": "beginner",
+    "type": "compound",
+    "tracking": "reps",
+    "purpose": "A bodyweight row under a bar or rings. Builds pulling strength toward pull-ups.",
+    "formCues": [
+      "Hang under a bar at waist height, body straight, heels on the floor",
+      "Pull the chest to the bar",
+      "Keep the hips up in line with the body",
+      "Make it harder by walking the feet forward"
+    ],
+    "commonMistakes": [
+      "Letting the hips sag",
+      "Reaching the chin to the bar instead of the chest"
+    ]
+  },
+  {
+    "id": "one-arm-dumbbell-row",
+    "name": "One-arm dumbbell row",
+    "bodyPart": "back",
+    "primaryMuscle": "Lats",
+    "secondaryMuscles": ["Upper back", "Biceps", "Rear shoulders"],
+    "equipment": "dumbbell",
+    "difficulty": "beginner",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "A classic row that trains one side at a time with a big range of motion.",
+    "formCues": [
+      "One hand and knee on a bench, back flat",
+      "Let the dumbbell hang under the shoulder",
+      "Pull the dumbbell toward the hip, elbow close to the body",
+      "Lower until the arm is straight"
+    ],
+    "commonMistakes": [
+      "Twisting the torso open to lift more",
+      "Rounding the back"
+    ]
+  },
+  {
+    "id": "back-extension",
+    "name": "Back extension (45°)",
+    "bodyPart": "back",
+    "primaryMuscle": "Lower back",
+    "secondaryMuscles": ["Glutes", "Hamstrings"],
+    "equipment": "bodyweight",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "reps",
+    "purpose": "Strengthens the lower back and glutes, which support heavy squats and deadlifts.",
+    "formCues": [
+      "Set the pad just below the hip bones",
+      "Lower the torso with a neutral spine",
+      "Rise until the body is in a straight line",
+      "Hold a plate to the chest to add weight"
+    ],
+    "commonMistakes": [
+      "Swinging up and over-arching at the top",
+      "Pad set too high, which blocks the hips from bending"
+    ]
+  },
+  {
+    "id": "straight-arm-pulldown",
+    "name": "Straight-arm pulldown",
+    "bodyPart": "back",
+    "primaryMuscle": "Lats",
+    "secondaryMuscles": ["Rear shoulders", "Triceps (long head)"],
+    "equipment": "cable",
+    "difficulty": "intermediate",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "Isolates the lats without the biceps helping; good for learning to feel the lats work.",
+    "formCues": [
+      "Stand facing a high pulley, slight hip hinge",
+      "Arms almost straight, hands on a bar or rope",
+      "Sweep the hands down to the thighs",
+      "Return slowly until the arms are overhead"
+    ],
+    "commonMistakes": [
+      "Bending the elbows into a pushdown",
+      "Rounding the back to move the weight"
+    ]
+  },
+  {
+    "id": "barbell-row",
+    "name": "Barbell row",
+    "bodyPart": "back",
+    "primaryMuscle": "Upper back",
+    "secondaryMuscles": ["Lats", "Lower back", "Biceps"],
+    "equipment": "barbell",
+    "difficulty": "intermediate",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "A heavy row for overall back thickness and strength.",
+    "formCues": [
+      "Hinge at the hips until the torso is about 45° or lower",
+      "Back flat, bar hanging under the shoulders",
+      "Pull the bar to the lower ribs",
+      "Lower under control without standing up"
+    ],
+    "commonMistakes": [
+      "Standing more upright as the set goes on",
+      "Rounding the lower back",
+      "Jerking the weight with the hips"
+    ]
+  },
+  {
+    "id": "pull-up",
+    "name": "Pull-up",
+    "bodyPart": "back",
+    "primaryMuscle": "Lats",
+    "secondaryMuscles": ["Biceps", "Upper back", "Core"],
+    "equipment": "bodyweight",
+    "difficulty": "intermediate",
+    "type": "compound",
+    "tracking": "reps",
+    "purpose": "The classic test of upper-body pulling strength; builds a wide back.",
+    "formCues": [
+      "Overhand grip a little wider than the shoulders",
+      "Start from a dead hang with the shoulders engaged",
+      "Pull until the chin clears the bar, elbows driving down",
+      "Lower all the way with control"
+    ],
+    "commonMistakes": [
+      "Kipping or swinging for momentum",
+      "Half reps that never reach straight arms"
+    ]
+  },
+  {
+    "id": "chin-up",
+    "name": "Chin-up",
+    "bodyPart": "back",
+    "primaryMuscle": "Lats",
+    "secondaryMuscles": ["Biceps", "Upper back"],
+    "equipment": "bodyweight",
+    "difficulty": "intermediate",
+    "type": "compound",
+    "tracking": "reps",
+    "purpose": "An underhand pull-up that works the biceps harder; usually a little easier than a pull-up.",
+    "formCues": [
+      "Underhand grip about shoulder-width",
+      "Start from straight arms",
+      "Pull the chest toward the bar",
+      "Lower slowly to a full hang"
+    ],
+    "commonMistakes": [
+      "Craning the neck to get the chin over",
+      "Swinging the legs"
+    ]
+  },
+  {
+    "id": "t-bar-row",
+    "name": "T-bar row",
+    "bodyPart": "back",
+    "primaryMuscle": "Upper back",
+    "secondaryMuscles": ["Lats", "Biceps", "Lower back"],
+    "equipment": "barbell",
+    "difficulty": "intermediate",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "A row with the bar anchored at one end (landmine), allowing heavy loads with a neutral grip.",
+    "formCues": [
+      "Straddle the bar, hinge with a flat back",
+      "Use a close-grip handle under the plates",
+      "Pull the handle to the chest",
+      "Keep the torso angle fixed"
+    ],
+    "commonMistakes": [
+      "Using so much weight that the range is tiny",
+      "Rounding the back"
+    ]
+  },
+  {
+    "id": "deadlift",
+    "name": "Deadlift",
+    "bodyPart": "back",
+    "primaryMuscle": "Lower back",
+    "secondaryMuscles": ["Glutes", "Hamstrings", "Upper back", "Forearms"],
+    "equipment": "barbell",
+    "difficulty": "advanced",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "Lifts the most weight of any exercise; builds the whole back of the body and grip.",
+    "formCues": [
+      "Bar over the middle of the foot, shins close to the bar",
+      "Hinge down and grip just outside the knees",
+      "Chest up, back flat, take the slack out of the bar",
+      "Push the floor away and stand up tall with the bar close",
+      "Lower by pushing the hips back first"
+    ],
+    "commonMistakes": [
+      "Rounding the lower back",
+      "Letting the bar drift away from the legs",
+      "Jerking the bar off the floor"
+    ]
+  },
+  {
+    "id": "pendlay-row",
+    "name": "Pendlay row",
+    "bodyPart": "back",
+    "primaryMuscle": "Upper back",
+    "secondaryMuscles": ["Lats", "Lower back", "Biceps"],
+    "equipment": "barbell",
+    "difficulty": "advanced",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "A strict, explosive row from the floor with the torso parallel to the ground; builds pulling power.",
+    "formCues": [
+      "Torso about parallel to the floor, back flat",
+      "Start each rep with the bar resting on the floor",
+      "Pull explosively to the lower chest",
+      "Return the bar to the floor each rep"
+    ],
+    "commonMistakes": [
+      "Lifting the torso to help the pull",
+      "Letting the back round as you tire"
+    ]
+  },
+  {
+    "id": "weighted-pull-up",
+    "name": "Weighted pull-up",
+    "bodyPart": "back",
+    "primaryMuscle": "Lats",
+    "secondaryMuscles": ["Biceps", "Upper back", "Core"],
+    "equipment": "other",
+    "difficulty": "advanced",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "Adds weight with a belt or vest once bodyweight pull-ups are easy for 10 or more reps.",
+    "formCues": [
+      "Attach the weight to a dip belt or wear a vest",
+      "Start from a dead hang without swinging",
+      "Pull the chin over the bar",
+      "Lower slowly; log the added weight only"
+    ],
+    "commonMistakes": [
+      "Adding weight before strict bodyweight reps are solid",
+      "Letting the weight swing between the legs"
+    ]
+  }
+]

@@ -1,0 +1,283 @@
+[
+  {
+    "id": "plank",
+    "name": "Plank",
+    "bodyPart": "abs",
+    "primaryMuscle": "Abs",
+    "secondaryMuscles": ["Obliques", "Shoulders", "Glutes"],
+    "equipment": "bodyweight",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "time",
+    "purpose": "Holding a straight body on the forearms; builds core stability.",
+    "formCues": [
+      "Forearms under the shoulders, body straight from head to heels",
+      "Squeeze the glutes and brace the abs",
+      "Breathe steadily",
+      "Stop when the hips start to sag"
+    ],
+    "commonMistakes": [
+      "Hips sagging or piking high",
+      "Holding the breath"
+    ]
+  },
+  {
+    "id": "crunch",
+    "name": "Crunch",
+    "bodyPart": "abs",
+    "primaryMuscle": "Abs",
+    "secondaryMuscles": [],
+    "equipment": "bodyweight",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "reps",
+    "purpose": "Curling the upper back off the floor; the basic exercise for the front abs.",
+    "formCues": [
+      "Lie on your back, knees bent, hands by the head",
+      "Curl the shoulders off the floor by shortening the abs",
+      "Pause, then lower slowly"
+    ],
+    "commonMistakes": [
+      "Pulling on the neck with the hands",
+      "Sitting all the way up with the hip flexors"
+    ]
+  },
+  {
+    "id": "dead-bug",
+    "name": "Dead bug",
+    "bodyPart": "abs",
+    "primaryMuscle": "Abs",
+    "secondaryMuscles": ["Hip flexors", "Obliques"],
+    "equipment": "bodyweight",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "reps",
+    "purpose": "Moving opposite arm and leg while keeping the lower back down; teaches core control.",
+    "formCues": [
+      "Lie on your back, arms up, knees bent at 90° over the hips",
+      "Press the lower back into the floor",
+      "Lower one arm and the opposite leg toward the floor",
+      "Return and switch sides"
+    ],
+    "commonMistakes": [
+      "Lower back lifting off the floor",
+      "Moving too fast"
+    ]
+  },
+  {
+    "id": "bird-dog",
+    "name": "Bird dog",
+    "bodyPart": "abs",
+    "primaryMuscle": "Core",
+    "secondaryMuscles": ["Glutes", "Lower back", "Shoulders"],
+    "equipment": "bodyweight",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "reps",
+    "purpose": "Reaching opposite arm and leg from all fours; builds back-friendly core stability.",
+    "formCues": [
+      "Hands under the shoulders, knees under the hips",
+      "Reach one arm forward and the opposite leg back",
+      "Keep the hips level and the back flat",
+      "Pause, return and switch sides"
+    ],
+    "commonMistakes": [
+      "Twisting the hips open",
+      "Arching the back to lift the leg higher"
+    ]
+  },
+  {
+    "id": "side-plank",
+    "name": "Side plank",
+    "bodyPart": "abs",
+    "primaryMuscle": "Obliques",
+    "secondaryMuscles": ["Side glutes", "Shoulders"],
+    "equipment": "bodyweight",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "time",
+    "purpose": "Holding the body sideways on one forearm; trains the obliques and side of the trunk.",
+    "formCues": [
+      "Elbow under the shoulder, feet stacked",
+      "Lift the hips so the body is in a straight line",
+      "Hold, then switch sides"
+    ],
+    "commonMistakes": [
+      "Hips dropping toward the floor",
+      "Rolling the chest forward"
+    ]
+  },
+  {
+    "id": "reverse-crunch",
+    "name": "Reverse crunch",
+    "bodyPart": "abs",
+    "primaryMuscle": "Lower abs",
+    "secondaryMuscles": ["Hip flexors"],
+    "equipment": "bodyweight",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "reps",
+    "purpose": "Curling the hips off the floor toward the chest; works the lower part of the abs.",
+    "formCues": [
+      "Lie on your back, knees bent and lifted",
+      "Curl the hips up off the floor",
+      "Lower slowly without the feet touching down"
+    ],
+    "commonMistakes": [
+      "Swinging the legs for momentum",
+      "Only moving the legs, not the hips"
+    ]
+  },
+  {
+    "id": "cable-crunch",
+    "name": "Cable crunch",
+    "bodyPart": "abs",
+    "primaryMuscle": "Abs",
+    "secondaryMuscles": ["Obliques"],
+    "equipment": "cable",
+    "difficulty": "intermediate",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "A kneeling crunch against a cable; lets you load the abs and track progress.",
+    "formCues": [
+      "Kneel facing a high pulley, rope by the head",
+      "Keep the hips still",
+      "Curl the torso down, bringing the elbows toward the knees",
+      "Return slowly"
+    ],
+    "commonMistakes": [
+      "Sitting back on the heels to pull with bodyweight",
+      "Pulling with the arms"
+    ]
+  },
+  {
+    "id": "hanging-knee-raise",
+    "name": "Hanging knee raise",
+    "bodyPart": "abs",
+    "primaryMuscle": "Lower abs",
+    "secondaryMuscles": ["Hip flexors", "Grip"],
+    "equipment": "bodyweight",
+    "difficulty": "intermediate",
+    "type": "isolation",
+    "tracking": "reps",
+    "purpose": "Lifting the knees while hanging from a bar; a step up from floor exercises.",
+    "formCues": [
+      "Hang from a bar, shoulders engaged",
+      "Raise the knees and curl the hips up",
+      "Lower slowly without swinging"
+    ],
+    "commonMistakes": [
+      "Swinging the whole body",
+      "Only lifting the knees to hip height"
+    ]
+  },
+  {
+    "id": "russian-twist",
+    "name": "Russian twist",
+    "bodyPart": "abs",
+    "primaryMuscle": "Obliques",
+    "secondaryMuscles": ["Abs"],
+    "equipment": "bodyweight",
+    "difficulty": "intermediate",
+    "type": "isolation",
+    "tracking": "reps",
+    "purpose": "A seated twisting exercise for the obliques; hold a weight to make it harder.",
+    "formCues": [
+      "Sit leaning back slightly, knees bent",
+      "Rotate the chest from side to side",
+      "Move the shoulders, not just the arms"
+    ],
+    "commonMistakes": [
+      "Rounding the back",
+      "Swinging only the arms"
+    ]
+  },
+  {
+    "id": "pallof-press",
+    "name": "Pallof press",
+    "bodyPart": "abs",
+    "primaryMuscle": "Obliques",
+    "secondaryMuscles": ["Abs", "Glutes"],
+    "equipment": "cable",
+    "difficulty": "intermediate",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "Pressing a cable out in front while resisting the pull to the side; trains the core to stop rotation.",
+    "formCues": [
+      "Stand side-on to a cable at chest height",
+      "Hold the handle at the chest with both hands",
+      "Press straight out and hold for a second",
+      "Don't let the torso turn"
+    ],
+    "commonMistakes": [
+      "Standing too close so there is no tension",
+      "Rotating toward the cable"
+    ]
+  },
+  {
+    "id": "ab-wheel-rollout",
+    "name": "Ab wheel rollout",
+    "bodyPart": "abs",
+    "primaryMuscle": "Abs",
+    "secondaryMuscles": ["Lats", "Shoulders", "Hip flexors"],
+    "equipment": "other",
+    "difficulty": "advanced",
+    "type": "isolation",
+    "tracking": "reps",
+    "purpose": "Rolling a wheel forward from the knees; very hard work for the abs.",
+    "formCues": [
+      "Kneel holding the wheel under the shoulders",
+      "Brace the abs and tuck the pelvis slightly",
+      "Roll forward as far as you can keep a flat back",
+      "Pull back with the abs"
+    ],
+    "commonMistakes": [
+      "Lower back sagging at the far end",
+      "Rolling out further than you can control"
+    ]
+  },
+  {
+    "id": "hanging-leg-raise",
+    "name": "Hanging leg raise",
+    "bodyPart": "abs",
+    "primaryMuscle": "Lower abs",
+    "secondaryMuscles": ["Hip flexors", "Obliques", "Grip"],
+    "equipment": "bodyweight",
+    "difficulty": "advanced",
+    "type": "isolation",
+    "tracking": "reps",
+    "purpose": "Raising straight legs while hanging; one of the hardest abs exercises.",
+    "formCues": [
+      "Hang with straight arms and engaged shoulders",
+      "Raise straight legs to hip height or higher",
+      "Curl the pelvis up at the top",
+      "Lower slowly without swinging"
+    ],
+    "commonMistakes": [
+      "Swinging",
+      "Bending the knees to make it easier without noting it"
+    ]
+  },
+  {
+    "id": "dragon-flag",
+    "name": "Dragon flag",
+    "bodyPart": "abs",
+    "primaryMuscle": "Abs",
+    "secondaryMuscles": ["Obliques", "Lats", "Hip flexors"],
+    "equipment": "bodyweight",
+    "difficulty": "advanced",
+    "type": "isolation",
+    "tracking": "reps",
+    "purpose": "Lowering a straight body from the shoulders while lying on a bench; an advanced strength move.",
+    "formCues": [
+      "Lie on a bench and grip it behind the head",
+      "Lift the body up so only the upper back touches",
+      "Lower the straight body slowly toward the bench",
+      "Start with only the lowering part"
+    ],
+    "commonMistakes": [
+      "Bending at the hips",
+      "Arching the lower back"
+    ]
+  }
+]

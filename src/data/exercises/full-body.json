@@ -1,0 +1,241 @@
+[
+  {
+    "id": "burpee",
+    "name": "Burpee",
+    "bodyPart": "full_body",
+    "primaryMuscle": "Whole body",
+    "secondaryMuscles": ["Chest", "Quads", "Heart and lungs"],
+    "equipment": "bodyweight",
+    "difficulty": "intermediate",
+    "type": "compound",
+    "tracking": "reps",
+    "purpose": "A squat, push-up and jump in one; tough conditioning with no equipment.",
+    "formCues": [
+      "Squat down and place the hands on the floor",
+      "Jump the feet back to a push-up position",
+      "Do a push-up, jump the feet in",
+      "Jump up with the arms overhead"
+    ],
+    "commonMistakes": [
+      "Sagging hips in the push-up",
+      "Landing stiff-legged"
+    ]
+  },
+  {
+    "id": "mountain-climber",
+    "name": "Mountain climber",
+    "bodyPart": "full_body",
+    "primaryMuscle": "Core",
+    "secondaryMuscles": ["Shoulders", "Hip flexors", "Heart and lungs"],
+    "equipment": "bodyweight",
+    "difficulty": "beginner",
+    "type": "compound",
+    "tracking": "time",
+    "purpose": "Driving the knees toward the chest from a push-up position; conditioning and core work.",
+    "formCues": [
+      "Start in a high plank, hands under the shoulders",
+      "Drive one knee toward the chest, then switch quickly",
+      "Keep the hips level"
+    ],
+    "commonMistakes": [
+      "Hips bouncing up and down",
+      "Hands drifting forward of the shoulders"
+    ]
+  },
+  {
+    "id": "kettlebell-swing",
+    "name": "Kettlebell swing",
+    "bodyPart": "full_body",
+    "primaryMuscle": "Glutes",
+    "secondaryMuscles": ["Hamstrings", "Lower back", "Core", "Shoulders"],
+    "equipment": "kettlebell",
+    "difficulty": "intermediate",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "An explosive hip hinge; builds power and conditioning.",
+    "formCues": [
+      "Hinge back and hike the bell between the legs",
+      "Snap the hips forward to float the bell to chest height",
+      "Let the bell fall and hinge again; the arms just guide it",
+      "Keep the back flat"
+    ],
+    "commonMistakes": [
+      "Squatting instead of hinging",
+      "Lifting the bell with the arms"
+    ]
+  },
+  {
+    "id": "dumbbell-thruster",
+    "name": "Dumbbell thruster",
+    "bodyPart": "full_body",
+    "primaryMuscle": "Quads",
+    "secondaryMuscles": ["Shoulders", "Glutes", "Triceps", "Core"],
+    "equipment": "dumbbell",
+    "difficulty": "intermediate",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "A squat straight into an overhead press; works the whole body hard.",
+    "formCues": [
+      "Dumbbells at the shoulders",
+      "Squat down with the chest up",
+      "Drive up and use that momentum to press overhead",
+      "Lower the weights to the shoulders as you squat again"
+    ],
+    "commonMistakes": [
+      "Pausing between the squat and the press",
+      "Letting the elbows drop in the squat"
+    ]
+  },
+  {
+    "id": "clean-and-press",
+    "name": "Clean and press",
+    "bodyPart": "full_body",
+    "primaryMuscle": "Whole body",
+    "secondaryMuscles": ["Glutes", "Hamstrings", "Upper back", "Shoulders", "Triceps"],
+    "equipment": "barbell",
+    "difficulty": "advanced",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "Pulling the bar from the floor to the shoulders, then pressing it overhead; full-body strength and power.",
+    "formCues": [
+      "Start as for a deadlift",
+      "Pull explosively, then drop under the bar to catch it on the shoulders",
+      "Stand up, brace and press overhead",
+      "Lower to the shoulders, then to the floor with control"
+    ],
+    "commonMistakes": [
+      "Pulling with the arms instead of the hips",
+      "Catching the bar with bent wrists and low elbows"
+    ]
+  },
+  {
+    "id": "power-clean",
+    "name": "Power clean",
+    "bodyPart": "full_body",
+    "primaryMuscle": "Glutes",
+    "secondaryMuscles": ["Hamstrings", "Quads", "Traps", "Upper back"],
+    "equipment": "barbell",
+    "difficulty": "advanced",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "An explosive pull from the floor to the shoulders; builds speed and power. Learn it with a coach if you can.",
+    "formCues": [
+      "Start as for a deadlift, bar over the middle of the foot",
+      "Pull smoothly past the knees, then jump the hips through",
+      "Shrug and pull yourself under the bar",
+      "Catch it on the shoulders with elbows high, in a quarter squat"
+    ],
+    "commonMistakes": [
+      "Bending the arms early",
+      "Letting the bar swing away from the body"
+    ]
+  },
+  {
+    "id": "turkish-get-up",
+    "name": "Turkish get-up",
+    "bodyPart": "full_body",
+    "primaryMuscle": "Core",
+    "secondaryMuscles": ["Shoulders", "Glutes", "Hips"],
+    "equipment": "kettlebell",
+    "difficulty": "advanced",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "Standing up from lying down with a weight held overhead; builds shoulder stability and whole-body control.",
+    "formCues": [
+      "Lie down holding the bell up with a straight arm",
+      "Roll to the elbow, then the hand, and lift the hips",
+      "Sweep the leg under, kneel, then stand",
+      "Keep the eyes on the bell; reverse the steps to lie down"
+    ],
+    "commonMistakes": [
+      "Bending the arm holding the weight",
+      "Rushing through the steps"
+    ]
+  },
+  {
+    "id": "arm-circles",
+    "name": "Arm circles",
+    "bodyPart": "full_body",
+    "primaryMuscle": "Shoulders",
+    "secondaryMuscles": ["Upper back"],
+    "equipment": "bodyweight",
+    "difficulty": "beginner",
+    "type": "mobility",
+    "tracking": "reps",
+    "purpose": "A warm-up that loosens the shoulders before upper-body training.",
+    "formCues": [
+      "Arms out to the sides",
+      "Make small circles, slowly growing larger",
+      "Do both directions"
+    ],
+    "commonMistakes": [
+      "Shrugging the shoulders",
+      "Rushing"
+    ]
+  },
+  {
+    "id": "leg-swings",
+    "name": "Leg swings",
+    "bodyPart": "full_body",
+    "primaryMuscle": "Hips",
+    "secondaryMuscles": ["Hamstrings", "Hip flexors", "Adductors"],
+    "equipment": "bodyweight",
+    "difficulty": "beginner",
+    "type": "mobility",
+    "tracking": "reps",
+    "purpose": "A warm-up that loosens the hips before squats, deadlifts or running.",
+    "formCues": [
+      "Hold a wall or rack for balance",
+      "Swing one leg forward and back, then side to side",
+      "Let the range grow gradually"
+    ],
+    "commonMistakes": [
+      "Swinging wildly from the first rep",
+      "Arching the lower back"
+    ]
+  },
+  {
+    "id": "cat-cow",
+    "name": "Cat-cow",
+    "bodyPart": "full_body",
+    "primaryMuscle": "Spine",
+    "secondaryMuscles": ["Core", "Upper back"],
+    "equipment": "bodyweight",
+    "difficulty": "beginner",
+    "type": "mobility",
+    "tracking": "reps",
+    "purpose": "Gently rounding and arching the back on all fours to warm up the spine.",
+    "formCues": [
+      "Hands under the shoulders, knees under the hips",
+      "Round the back up, tucking the chin",
+      "Then let the belly drop and lift the chest",
+      "Move slowly with the breath"
+    ],
+    "commonMistakes": [
+      "Moving only the neck",
+      "Going fast"
+    ]
+  },
+  {
+    "id": "worlds-greatest-stretch",
+    "name": "World's greatest stretch",
+    "bodyPart": "full_body",
+    "primaryMuscle": "Hips",
+    "secondaryMuscles": ["Hip flexors", "Hamstrings", "Upper back"],
+    "equipment": "bodyweight",
+    "difficulty": "beginner",
+    "type": "mobility",
+    "tracking": "reps",
+    "purpose": "A lunge with a twist and reach that warms up the hips, hamstrings and upper back at once.",
+    "formCues": [
+      "Step into a long lunge, back knee off the floor",
+      "Place the same-side hand inside the front foot",
+      "Rotate and reach the other arm to the ceiling",
+      "Then straighten the front leg to stretch the hamstring; switch sides"
+    ],
+    "commonMistakes": [
+      "Short lunge with no hip stretch",
+      "Rushing the rotation"
+    ]
+  }
+]

@@ -1,0 +1,315 @@
+[
+  {
+    "id": "push-up",
+    "name": "Push-up",
+    "bodyPart": "chest",
+    "primaryMuscle": "Chest",
+    "secondaryMuscles": ["Front shoulders", "Triceps", "Core"],
+    "equipment": "bodyweight",
+    "difficulty": "beginner",
+    "type": "compound",
+    "tracking": "reps",
+    "purpose": "The basic bodyweight press. Builds chest, shoulder and triceps strength anywhere, with no equipment.",
+    "formCues": [
+      "Hands slightly wider than your shoulders, fingers pointing forward",
+      "Keep a straight line from head to heels; squeeze your glutes",
+      "Lower until your chest is a fist's width from the floor",
+      "Keep elbows about 45° from your body, not flared straight out",
+      "Push the floor away and finish with straight arms"
+    ],
+    "commonMistakes": [
+      "Hips sagging or piking up",
+      "Half reps that stop well above the floor",
+      "Elbows flared out to 90°, which strains the shoulders"
+    ]
+  },
+  {
+    "id": "incline-push-up",
+    "name": "Incline push-up",
+    "bodyPart": "chest",
+    "primaryMuscle": "Chest",
+    "secondaryMuscles": ["Front shoulders", "Triceps"],
+    "equipment": "bodyweight",
+    "difficulty": "beginner",
+    "type": "compound",
+    "tracking": "reps",
+    "purpose": "An easier push-up with the hands raised on a bench or box. Builds up to full push-ups.",
+    "formCues": [
+      "Hands on a sturdy bench, box or bar, shoulder-width or a little wider",
+      "Body straight from head to heels",
+      "Lower your chest to the edge with control",
+      "Lower the hand height over time as you get stronger"
+    ],
+    "commonMistakes": [
+      "Letting the hips drop",
+      "Using a surface that can slide or tip"
+    ]
+  },
+  {
+    "id": "machine-chest-press",
+    "name": "Machine chest press",
+    "bodyPart": "chest",
+    "primaryMuscle": "Chest",
+    "secondaryMuscles": ["Front shoulders", "Triceps"],
+    "equipment": "machine",
+    "difficulty": "beginner",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "A guided press that is easy to learn and safe to push hard without a spotter.",
+    "formCues": [
+      "Set the seat so the handles line up with the middle of your chest",
+      "Shoulder blades back and down against the pad",
+      "Press out without locking the elbows hard",
+      "Return slowly until you feel a stretch across the chest"
+    ],
+    "commonMistakes": [
+      "Seat too low or high, putting load on the shoulders",
+      "Shoulders rolling forward off the pad at the end of the press"
+    ]
+  },
+  {
+    "id": "pec-deck-fly",
+    "name": "Pec deck fly",
+    "bodyPart": "chest",
+    "primaryMuscle": "Chest",
+    "secondaryMuscles": ["Front shoulders"],
+    "equipment": "machine",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "Isolates the chest through a hugging motion, without the triceps limiting the set.",
+    "formCues": [
+      "Handles at chest height, a slight bend in the elbows",
+      "Keep your chest up and back against the pad",
+      "Bring the handles together in a wide arc and squeeze",
+      "Open slowly until you feel a stretch, not pain, in the shoulders"
+    ],
+    "commonMistakes": [
+      "Opening the arms too far behind the body",
+      "Turning it into a press by bending the elbows more and more"
+    ]
+  },
+  {
+    "id": "dumbbell-bench-press",
+    "name": "Dumbbell bench press",
+    "bodyPart": "chest",
+    "primaryMuscle": "Chest",
+    "secondaryMuscles": ["Front shoulders", "Triceps"],
+    "equipment": "dumbbell",
+    "difficulty": "beginner",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "A free-weight press with a longer range than the barbell; each arm works on its own, which evens out imbalances.",
+    "formCues": [
+      "Feet flat, shoulder blades pulled together and down",
+      "Start with the dumbbells over your chest, palms facing forward",
+      "Lower to the sides of the chest with elbows about 45° out",
+      "Press up and slightly together, without clanking the weights"
+    ],
+    "commonMistakes": [
+      "Dropping the dumbbells to the floor while still lying down",
+      "Bouncing out of the bottom",
+      "Flaring the elbows straight out"
+    ]
+  },
+  {
+    "id": "barbell-bench-press",
+    "name": "Barbell bench press",
+    "bodyPart": "chest",
+    "primaryMuscle": "Chest",
+    "secondaryMuscles": ["Front shoulders", "Triceps"],
+    "equipment": "barbell",
+    "difficulty": "intermediate",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "The main strength builder for the upper body. Lets you load heavy and track progress easily.",
+    "formCues": [
+      "Eyes under the bar, feet planted, slight arch in the upper back",
+      "Grip a little wider than shoulder width, wrists stacked over elbows",
+      "Lower the bar to the lower chest with control",
+      "Drive the bar up and slightly back over the shoulders",
+      "Use safety pins or a spotter for heavy sets"
+    ],
+    "commonMistakes": [
+      "Bouncing the bar off the chest",
+      "Lifting the hips off the bench",
+      "Wrists bent back under the load"
+    ]
+  },
+  {
+    "id": "incline-dumbbell-press",
+    "name": "Incline dumbbell press",
+    "bodyPart": "chest",
+    "primaryMuscle": "Upper chest",
+    "secondaryMuscles": ["Front shoulders", "Triceps"],
+    "equipment": "dumbbell",
+    "difficulty": "intermediate",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "Upper-chest emphasis. Builds pressing strength at an angle between the bench and overhead press.",
+    "formCues": [
+      "Bench at 30–45°; a lower angle keeps more work on the chest",
+      "Shoulder blades back and down",
+      "Lower the dumbbells to the upper chest",
+      "Press up over the shoulders"
+    ],
+    "commonMistakes": [
+      "Bench too steep, which turns it into a shoulder press",
+      "Arching so much that the chest goes flat"
+    ]
+  },
+  {
+    "id": "incline-barbell-bench-press",
+    "name": "Incline barbell bench press",
+    "bodyPart": "chest",
+    "primaryMuscle": "Upper chest",
+    "secondaryMuscles": ["Front shoulders", "Triceps"],
+    "equipment": "barbell",
+    "difficulty": "intermediate",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "A heavy press for the upper chest and front shoulders.",
+    "formCues": [
+      "Bench at about 30°, eyes under the bar",
+      "Lower the bar to just below the collarbones",
+      "Keep the elbows slightly in front of the bar",
+      "Press straight up"
+    ],
+    "commonMistakes": [
+      "Lowering the bar too low on the stomach",
+      "Losing upper-back tightness and shrugging"
+    ]
+  },
+  {
+    "id": "decline-bench-press",
+    "name": "Decline bench press",
+    "bodyPart": "chest",
+    "primaryMuscle": "Lower chest",
+    "secondaryMuscles": ["Triceps", "Front shoulders"],
+    "equipment": "barbell",
+    "difficulty": "intermediate",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "A press with the head lower than the hips, putting more work on the lower chest with less shoulder strain.",
+    "formCues": [
+      "Hook your legs securely under the pads",
+      "Lower the bar to the lower chest",
+      "Keep the shoulder blades pinned",
+      "Always use a spotter or a machine version when going heavy"
+    ],
+    "commonMistakes": [
+      "Getting in and out of the bench carelessly with a loaded bar",
+      "Rushing the lowering phase"
+    ]
+  },
+  {
+    "id": "dumbbell-fly",
+    "name": "Dumbbell fly",
+    "bodyPart": "chest",
+    "primaryMuscle": "Chest",
+    "secondaryMuscles": ["Front shoulders"],
+    "equipment": "dumbbell",
+    "difficulty": "intermediate",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "Stretches and isolates the chest. Best done light and controlled after pressing.",
+    "formCues": [
+      "Start with the dumbbells over the chest, palms facing each other",
+      "Keep a fixed, slight bend in the elbows",
+      "Lower in a wide arc until you feel a stretch",
+      "Bring the weights back up as if hugging a large tree"
+    ],
+    "commonMistakes": [
+      "Going too heavy and pressing the weight instead",
+      "Lowering too deep with straight arms"
+    ]
+  },
+  {
+    "id": "cable-crossover",
+    "name": "Cable crossover",
+    "bodyPart": "chest",
+    "primaryMuscle": "Chest",
+    "secondaryMuscles": ["Front shoulders"],
+    "equipment": "cable",
+    "difficulty": "intermediate",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "Keeps tension on the chest through the whole movement, especially where the hands come together.",
+    "formCues": [
+      "Pulleys high, one foot forward, slight lean",
+      "Slight bend in the elbows, kept fixed",
+      "Bring the handles down and together in front of the hips",
+      "Let the arms open slowly until the chest stretches"
+    ],
+    "commonMistakes": [
+      "Using the body to swing the weight",
+      "Bending the elbows into a press"
+    ]
+  },
+  {
+    "id": "low-to-high-cable-fly",
+    "name": "Low-to-high cable fly",
+    "bodyPart": "chest",
+    "primaryMuscle": "Upper chest",
+    "secondaryMuscles": ["Front shoulders"],
+    "equipment": "cable",
+    "difficulty": "intermediate",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "A fly that sweeps upward to target the upper chest.",
+    "formCues": [
+      "Pulleys at the lowest setting, step forward",
+      "Palms facing forward, slight bend in the elbows",
+      "Sweep the hands up and together to chin height",
+      "Lower slowly back to the start"
+    ],
+    "commonMistakes": [
+      "Shrugging the shoulders up to the ears",
+      "Leaning back to lift the weight"
+    ]
+  },
+  {
+    "id": "chest-dip",
+    "name": "Chest dip",
+    "bodyPart": "chest",
+    "primaryMuscle": "Lower chest",
+    "secondaryMuscles": ["Triceps", "Front shoulders"],
+    "equipment": "bodyweight",
+    "difficulty": "advanced",
+    "type": "compound",
+    "tracking": "reps",
+    "purpose": "A demanding bodyweight press for the lower chest and triceps.",
+    "formCues": [
+      "Lean the torso forward and let the elbows flare slightly",
+      "Lower until the upper arms are about parallel to the floor",
+      "Keep the shoulders down, away from the ears",
+      "Press back up without swinging"
+    ],
+    "commonMistakes": [
+      "Dropping too deep when shoulder mobility is limited",
+      "Kicking the legs to finish reps"
+    ]
+  },
+  {
+    "id": "archer-push-up",
+    "name": "Archer push-up",
+    "bodyPart": "chest",
+    "primaryMuscle": "Chest",
+    "secondaryMuscles": ["Triceps", "Front shoulders", "Core"],
+    "equipment": "bodyweight",
+    "difficulty": "advanced",
+    "type": "compound",
+    "tracking": "reps",
+    "purpose": "A one-sided push-up that loads one arm far more than the other. A step toward one-arm push-ups.",
+    "formCues": [
+      "Hands very wide, fingers turned slightly out",
+      "Shift your weight to one side and lower toward that hand",
+      "Keep the other arm almost straight as a support",
+      "Keep the body straight and press back to the centre"
+    ],
+    "commonMistakes": [
+      "Twisting the hips toward the floor",
+      "Bending the support arm so both arms share the work"
+    ]
+  }
+]

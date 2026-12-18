@@ -1,0 +1,599 @@
+[
+  {
+    "id": "bodyweight-squat",
+    "name": "Bodyweight squat",
+    "bodyPart": "legs",
+    "legRegion": "quads",
+    "primaryMuscle": "Quads",
+    "secondaryMuscles": ["Glutes", "Adductors"],
+    "equipment": "bodyweight",
+    "difficulty": "beginner",
+    "type": "compound",
+    "tracking": "reps",
+    "purpose": "Learns the squat pattern and builds basic leg strength with no equipment.",
+    "formCues": [
+      "Feet about shoulder-width, toes turned out slightly",
+      "Sit the hips back and down, knees following the toes",
+      "Go as deep as you can with a flat back",
+      "Stand up by pushing through the whole foot"
+    ],
+    "commonMistakes": [
+      "Knees caving inward",
+      "Heels lifting off the floor"
+    ]
+  },
+  {
+    "id": "goblet-squat",
+    "name": "Goblet squat",
+    "bodyPart": "legs",
+    "legRegion": "quads",
+    "primaryMuscle": "Quads",
+    "secondaryMuscles": ["Glutes", "Core", "Upper back"],
+    "equipment": "dumbbell",
+    "difficulty": "beginner",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "A squat holding a weight at the chest; the easiest loaded squat to learn.",
+    "formCues": [
+      "Hold one dumbbell upright against the chest",
+      "Elbows inside the knees at the bottom",
+      "Keep the chest up",
+      "Drive up through the middle of the foot"
+    ],
+    "commonMistakes": [
+      "Letting the chest drop forward",
+      "Rising onto the toes"
+    ]
+  },
+  {
+    "id": "leg-press",
+    "name": "Leg press",
+    "bodyPart": "legs",
+    "legRegion": "quads",
+    "primaryMuscle": "Quads",
+    "secondaryMuscles": ["Glutes", "Adductors", "Hamstrings"],
+    "equipment": "machine",
+    "difficulty": "beginner",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "Loads the legs heavily without needing to balance a bar on the back.",
+    "formCues": [
+      "Feet shoulder-width in the middle of the platform",
+      "Lower until the knees reach about 90° without the lower back lifting",
+      "Press through the whole foot",
+      "Stop just short of locking the knees"
+    ],
+    "commonMistakes": [
+      "Lowering so far that the hips curl off the seat",
+      "Snapping the knees straight at the top"
+    ]
+  },
+  {
+    "id": "leg-extension",
+    "name": "Leg extension",
+    "bodyPart": "legs",
+    "legRegion": "quads",
+    "primaryMuscle": "Quads",
+    "secondaryMuscles": [],
+    "equipment": "machine",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "Isolates the quads; useful after squats or presses.",
+    "formCues": [
+      "Line the knee up with the machine's pivot",
+      "Pad just above the ankles",
+      "Straighten the legs and squeeze",
+      "Lower slowly"
+    ],
+    "commonMistakes": [
+      "Kicking the weight up",
+      "Lifting the hips off the seat"
+    ]
+  },
+  {
+    "id": "step-up",
+    "name": "Step-up",
+    "bodyPart": "legs",
+    "legRegion": "quads",
+    "primaryMuscle": "Quads",
+    "secondaryMuscles": ["Glutes", "Hamstrings"],
+    "equipment": "dumbbell",
+    "difficulty": "beginner",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "A one-leg exercise onto a box or bench that builds balance and leg strength.",
+    "formCues": [
+      "Whole foot on a box about knee height",
+      "Push through the top foot to stand up",
+      "Don't push off with the back foot",
+      "Lower slowly with control"
+    ],
+    "commonMistakes": [
+      "Bouncing off the bottom foot",
+      "Knee caving inward"
+    ]
+  },
+  {
+    "id": "walking-lunge",
+    "name": "Walking lunge",
+    "bodyPart": "legs",
+    "legRegion": "quads",
+    "primaryMuscle": "Quads",
+    "secondaryMuscles": ["Glutes", "Adductors"],
+    "equipment": "dumbbell",
+    "difficulty": "intermediate",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "Lunging forward step by step; builds legs one side at a time and improves balance.",
+    "formCues": [
+      "Take a long step forward",
+      "Lower until the back knee nearly touches the floor",
+      "Keep the torso upright",
+      "Push through the front foot into the next step"
+    ],
+    "commonMistakes": [
+      "Steps too short, so the front knee goes far past the toes",
+      "Wobbling side to side"
+    ]
+  },
+  {
+    "id": "bulgarian-split-squat",
+    "name": "Bulgarian split squat",
+    "bodyPart": "legs",
+    "legRegion": "quads",
+    "primaryMuscle": "Quads",
+    "secondaryMuscles": ["Glutes", "Adductors"],
+    "equipment": "dumbbell",
+    "difficulty": "intermediate",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "A split squat with the back foot on a bench; very effective for each leg on its own.",
+    "formCues": [
+      "Back foot laces-down on a bench",
+      "Front foot far enough forward to sink straight down",
+      "Lower until the front thigh is about parallel",
+      "Drive up through the front foot"
+    ],
+    "commonMistakes": [
+      "Front foot too close to the bench",
+      "Pushing off the back foot"
+    ]
+  },
+  {
+    "id": "back-squat",
+    "name": "Back squat",
+    "bodyPart": "legs",
+    "legRegion": "quads",
+    "primaryMuscle": "Quads",
+    "secondaryMuscles": ["Glutes", "Adductors", "Lower back", "Core"],
+    "equipment": "barbell",
+    "difficulty": "intermediate",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "The main lower-body strength lift; builds the whole leg and trunk.",
+    "formCues": [
+      "Bar on the upper back, hands just outside the shoulders",
+      "Brace the core with a big breath before each rep",
+      "Sit down between the hips, knees tracking over the toes",
+      "Reach at least parallel, then drive up keeping the chest up",
+      "Squat in a rack with safety bars set"
+    ],
+    "commonMistakes": [
+      "Knees caving inward on the way up",
+      "Hips shooting up first so it becomes a good morning",
+      "Cutting depth as the weight goes up"
+    ]
+  },
+  {
+    "id": "hack-squat",
+    "name": "Hack squat",
+    "bodyPart": "legs",
+    "legRegion": "quads",
+    "primaryMuscle": "Quads",
+    "secondaryMuscles": ["Glutes", "Adductors"],
+    "equipment": "machine",
+    "difficulty": "intermediate",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "A machine squat on an angled sled that puts heavy, stable load on the quads.",
+    "formCues": [
+      "Back flat against the pad, shoulders under the pads",
+      "Feet shoulder-width, mid-platform",
+      "Lower deep with control",
+      "Press up through the whole foot"
+    ],
+    "commonMistakes": [
+      "Heels lifting at the bottom",
+      "Locking the knees hard at the top"
+    ]
+  },
+  {
+    "id": "front-squat",
+    "name": "Front squat",
+    "bodyPart": "legs",
+    "legRegion": "quads",
+    "primaryMuscle": "Quads",
+    "secondaryMuscles": ["Glutes", "Upper back", "Core"],
+    "equipment": "barbell",
+    "difficulty": "advanced",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "A squat with the bar on the front of the shoulders; more upright, more quads and upper back.",
+    "formCues": [
+      "Bar resting on the front of the shoulders, elbows high",
+      "Fingertips under the bar or arms crossed",
+      "Squat straight down with an upright torso",
+      "Keep the elbows up as you stand"
+    ],
+    "commonMistakes": [
+      "Elbows dropping so the bar rolls forward",
+      "Rounding the upper back"
+    ]
+  },
+  {
+    "id": "pistol-squat",
+    "name": "Pistol squat",
+    "bodyPart": "legs",
+    "legRegion": "quads",
+    "primaryMuscle": "Quads",
+    "secondaryMuscles": ["Glutes", "Core", "Hip flexors"],
+    "equipment": "bodyweight",
+    "difficulty": "advanced",
+    "type": "compound",
+    "tracking": "reps",
+    "purpose": "A full one-leg squat; demands strength, balance and mobility.",
+    "formCues": [
+      "Stand on one leg, other leg straight in front",
+      "Reach the arms forward for balance",
+      "Squat all the way down on the standing leg",
+      "Stand back up without touching down"
+    ],
+    "commonMistakes": [
+      "Heel lifting off the floor",
+      "Collapsing at the bottom; practise to a box first"
+    ]
+  },
+  {
+    "id": "lying-leg-curl",
+    "name": "Lying leg curl",
+    "bodyPart": "legs",
+    "legRegion": "hamstrings",
+    "primaryMuscle": "Hamstrings",
+    "secondaryMuscles": ["Calves"],
+    "equipment": "machine",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "Isolates the hamstrings by bending the knee against resistance.",
+    "formCues": [
+      "Lie face down, knees just off the pad",
+      "Pad just above the heels",
+      "Curl the heels toward the glutes",
+      "Lower slowly to almost straight"
+    ],
+    "commonMistakes": [
+      "Hips lifting off the pad",
+      "Dropping the weight on the way down"
+    ]
+  },
+  {
+    "id": "seated-leg-curl",
+    "name": "Seated leg curl",
+    "bodyPart": "legs",
+    "legRegion": "hamstrings",
+    "primaryMuscle": "Hamstrings",
+    "secondaryMuscles": ["Calves"],
+    "equipment": "machine",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "A seated hamstring curl that trains the muscle in a stretched position.",
+    "formCues": [
+      "Knees in line with the pivot, thigh pad snug",
+      "Curl the heels down and back",
+      "Return slowly until the legs are nearly straight"
+    ],
+    "commonMistakes": [
+      "Thigh pad too loose",
+      "Rushing the reps"
+    ]
+  },
+  {
+    "id": "dumbbell-romanian-deadlift",
+    "name": "Dumbbell Romanian deadlift",
+    "bodyPart": "legs",
+    "legRegion": "hamstrings",
+    "primaryMuscle": "Hamstrings",
+    "secondaryMuscles": ["Glutes", "Lower back"],
+    "equipment": "dumbbell",
+    "difficulty": "beginner",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "Teaches the hip hinge and stretches the hamstrings under load.",
+    "formCues": [
+      "Stand with dumbbells in front of the thighs, knees soft",
+      "Push the hips back, sliding the weights down the legs",
+      "Stop when the hamstrings are stretched and the back is still flat",
+      "Squeeze the glutes to stand up"
+    ],
+    "commonMistakes": [
+      "Rounding the back to reach lower",
+      "Bending the knees into a squat"
+    ]
+  },
+  {
+    "id": "romanian-deadlift",
+    "name": "Romanian deadlift",
+    "bodyPart": "legs",
+    "legRegion": "hamstrings",
+    "primaryMuscle": "Hamstrings",
+    "secondaryMuscles": ["Glutes", "Lower back", "Forearms"],
+    "equipment": "barbell",
+    "difficulty": "intermediate",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "The main heavy hamstring builder; also strengthens the glutes and back.",
+    "formCues": [
+      "Start standing with the bar, knees slightly bent",
+      "Hinge the hips back, bar close to the legs",
+      "Lower to about mid-shin or until the back would round",
+      "Drive the hips forward to stand"
+    ],
+    "commonMistakes": [
+      "Letting the bar drift away from the body",
+      "Over-arching the back at the top"
+    ]
+  },
+  {
+    "id": "single-leg-romanian-deadlift",
+    "name": "Single-leg Romanian deadlift",
+    "bodyPart": "legs",
+    "legRegion": "hamstrings",
+    "primaryMuscle": "Hamstrings",
+    "secondaryMuscles": ["Glutes", "Core"],
+    "equipment": "dumbbell",
+    "difficulty": "intermediate",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "A one-leg hinge that builds hamstrings, glutes and balance.",
+    "formCues": [
+      "Stand on one leg, dumbbell in the opposite hand",
+      "Hinge forward as the free leg rises behind you",
+      "Keep the hips square to the floor",
+      "Return to standing"
+    ],
+    "commonMistakes": [
+      "Hips twisting open",
+      "Rounding the back"
+    ]
+  },
+  {
+    "id": "good-morning",
+    "name": "Good morning",
+    "bodyPart": "legs",
+    "legRegion": "hamstrings",
+    "primaryMuscle": "Hamstrings",
+    "secondaryMuscles": ["Lower back", "Glutes"],
+    "equipment": "barbell",
+    "difficulty": "advanced",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "A hip hinge with the bar on the back; strengthens the hamstrings and lower back.",
+    "formCues": [
+      "Bar on the upper back as for a squat",
+      "Knees soft, hinge the hips back",
+      "Lower the torso until the hamstrings are stretched, back flat",
+      "Drive the hips forward to stand; start light"
+    ],
+    "commonMistakes": [
+      "Rounding the back",
+      "Going heavy before the movement is solid"
+    ]
+  },
+  {
+    "id": "nordic-curl",
+    "name": "Nordic curl",
+    "bodyPart": "legs",
+    "legRegion": "hamstrings",
+    "primaryMuscle": "Hamstrings",
+    "secondaryMuscles": ["Calves", "Glutes"],
+    "equipment": "bodyweight",
+    "difficulty": "advanced",
+    "type": "isolation",
+    "tracking": "reps",
+    "purpose": "Lowering the body forward from the knees; very hard on the hamstrings and protective against strains.",
+    "formCues": [
+      "Kneel with the ankles held down by a partner or pad",
+      "Keep the hips straight, body in a line from knees to head",
+      "Lower forward as slowly as you can",
+      "Catch yourself with the hands and push back up"
+    ],
+    "commonMistakes": [
+      "Bending at the hips to shorten the lever",
+      "Dropping the last part fast"
+    ]
+  },
+  {
+    "id": "glute-bridge",
+    "name": "Glute bridge",
+    "bodyPart": "legs",
+    "legRegion": "glutes",
+    "primaryMuscle": "Glutes",
+    "secondaryMuscles": ["Hamstrings", "Core"],
+    "equipment": "bodyweight",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "reps",
+    "purpose": "Lifting the hips from the floor; wakes up and strengthens the glutes.",
+    "formCues": [
+      "Lie on your back, knees bent, feet flat",
+      "Push through the heels to lift the hips",
+      "Squeeze the glutes at the top; body straight from knees to shoulders",
+      "Lower slowly"
+    ],
+    "commonMistakes": [
+      "Arching the lower back instead of using the glutes",
+      "Feet too far from the hips"
+    ]
+  },
+  {
+    "id": "cable-kickback",
+    "name": "Cable glute kickback",
+    "bodyPart": "legs",
+    "legRegion": "glutes",
+    "primaryMuscle": "Glutes",
+    "secondaryMuscles": ["Hamstrings"],
+    "equipment": "cable",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "Kicking one leg back against a cable to isolate the glutes.",
+    "formCues": [
+      "Ankle strap on a low pulley, hold the frame",
+      "Slight forward lean, standing knee soft",
+      "Kick the leg back by squeezing the glute",
+      "Return slowly"
+    ],
+    "commonMistakes": [
+      "Arching the lower back to kick higher",
+      "Swinging the leg"
+    ]
+  },
+  {
+    "id": "hip-abduction-machine",
+    "name": "Hip abduction (machine)",
+    "bodyPart": "legs",
+    "legRegion": "glutes",
+    "primaryMuscle": "Side glutes",
+    "secondaryMuscles": [],
+    "equipment": "machine",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "Pushing the knees apart to train the side glutes, which keep the knees and hips stable.",
+    "formCues": [
+      "Sit tall, pads on the outside of the knees",
+      "Push the knees apart",
+      "Return slowly without letting the stack rest"
+    ],
+    "commonMistakes": [
+      "Bouncing the weight",
+      "Rocking the torso"
+    ]
+  },
+  {
+    "id": "hip-thrust",
+    "name": "Barbell hip thrust",
+    "bodyPart": "legs",
+    "legRegion": "glutes",
+    "primaryMuscle": "Glutes",
+    "secondaryMuscles": ["Hamstrings", "Quads"],
+    "equipment": "barbell",
+    "difficulty": "intermediate",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "The heaviest glute exercise; drives the hips up against a barbell.",
+    "formCues": [
+      "Upper back on a bench, bar over the hips with a pad",
+      "Feet flat, shins vertical at the top",
+      "Drive the hips up and squeeze the glutes",
+      "Keep the chin tucked and ribs down"
+    ],
+    "commonMistakes": [
+      "Over-arching the back at the top",
+      "Feet too far forward so the hamstrings take over"
+    ]
+  },
+  {
+    "id": "sumo-deadlift",
+    "name": "Sumo deadlift",
+    "bodyPart": "legs",
+    "legRegion": "glutes",
+    "primaryMuscle": "Glutes",
+    "secondaryMuscles": ["Adductors", "Quads", "Hamstrings", "Lower back"],
+    "equipment": "barbell",
+    "difficulty": "advanced",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "A wide-stance deadlift that puts more work on the hips and inner thighs and less on the lower back.",
+    "formCues": [
+      "Wide stance, toes turned out, shins close to the bar",
+      "Grip inside the knees, arms straight",
+      "Push the knees out and the floor away",
+      "Lock out with the hips"
+    ],
+    "commonMistakes": [
+      "Knees caving in",
+      "Hips rising too early"
+    ]
+  },
+  {
+    "id": "standing-calf-raise",
+    "name": "Standing calf raise",
+    "bodyPart": "legs",
+    "legRegion": "calves",
+    "primaryMuscle": "Calves",
+    "secondaryMuscles": [],
+    "equipment": "machine",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "Raising the heels with straight knees; works the main calf muscle.",
+    "formCues": [
+      "Balls of the feet on the edge of the platform",
+      "Lower the heels into a deep stretch",
+      "Rise as high as possible and pause",
+      "Keep the knees straight but not locked"
+    ],
+    "commonMistakes": [
+      "Bouncing at the bottom",
+      "Tiny range of motion"
+    ]
+  },
+  {
+    "id": "seated-calf-raise",
+    "name": "Seated calf raise",
+    "bodyPart": "legs",
+    "legRegion": "calves",
+    "primaryMuscle": "Calves (soleus)",
+    "secondaryMuscles": [],
+    "equipment": "machine",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "A calf raise with bent knees, which targets the deeper soleus muscle.",
+    "formCues": [
+      "Pad on the lower thighs, balls of the feet on the platform",
+      "Lower the heels fully",
+      "Push up as high as possible and pause"
+    ],
+    "commonMistakes": [
+      "Bouncing",
+      "Rushing the reps"
+    ]
+  },
+  {
+    "id": "single-leg-calf-raise",
+    "name": "Single-leg calf raise",
+    "bodyPart": "legs",
+    "legRegion": "calves",
+    "primaryMuscle": "Calves",
+    "secondaryMuscles": [],
+    "equipment": "bodyweight",
+    "difficulty": "intermediate",
+    "type": "isolation",
+    "tracking": "reps",
+    "purpose": "A calf raise on one foot on a step; hard work with no machine needed.",
+    "formCues": [
+      "Stand on one foot on a step, hold something for balance",
+      "Lower the heel below the step",
+      "Rise all the way up and pause",
+      "Hold a dumbbell to make it harder"
+    ],
+    "commonMistakes": [
+      "Bending the knee to help",
+      "Short, bouncy reps"
+    ]
+  }
+]

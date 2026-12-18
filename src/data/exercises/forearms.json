@@ -1,0 +1,152 @@
+[
+  {
+    "id": "wrist-curl",
+    "name": "Wrist curl",
+    "bodyPart": "forearms",
+    "primaryMuscle": "Forearm flexors",
+    "secondaryMuscles": [],
+    "equipment": "dumbbell",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "Strengthens the inner forearm and grip.",
+    "formCues": [
+      "Forearms on the thighs or a bench, palms up, wrists over the edge",
+      "Let the wrists bend down",
+      "Curl the wrists up as far as possible"
+    ],
+    "commonMistakes": [
+      "Lifting the forearms off the support",
+      "Bouncing the weight"
+    ]
+  },
+  {
+    "id": "reverse-wrist-curl",
+    "name": "Reverse wrist curl",
+    "bodyPart": "forearms",
+    "primaryMuscle": "Forearm extensors",
+    "secondaryMuscles": [],
+    "equipment": "dumbbell",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "Strengthens the top of the forearm, which balances grip work and helps the elbows.",
+    "formCues": [
+      "Forearms supported, palms down",
+      "Lower the hands, then lift the backs of the hands up",
+      "Use a light weight and move slowly"
+    ],
+    "commonMistakes": [
+      "Going too heavy",
+      "Moving the elbows"
+    ]
+  },
+  {
+    "id": "reverse-curl",
+    "name": "Reverse curl",
+    "bodyPart": "forearms",
+    "primaryMuscle": "Brachioradialis",
+    "secondaryMuscles": ["Brachialis", "Forearm extensors"],
+    "equipment": "barbell",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "An overhand curl that builds the top of the forearm.",
+    "formCues": [
+      "Overhand grip on an EZ bar, shoulder-width",
+      "Elbows by your sides",
+      "Curl up, keeping the wrists straight",
+      "Lower slowly"
+    ],
+    "commonMistakes": [
+      "Wrists bending down",
+      "Swinging"
+    ]
+  },
+  {
+    "id": "farmers-carry",
+    "name": "Farmer's carry",
+    "bodyPart": "forearms",
+    "primaryMuscle": "Grip and forearms",
+    "secondaryMuscles": ["Traps", "Core", "Glutes"],
+    "equipment": "dumbbell",
+    "difficulty": "beginner",
+    "type": "compound",
+    "tracking": "time",
+    "purpose": "Walking with heavy weights; builds grip, traps and core all at once.",
+    "formCues": [
+      "Pick up heavy dumbbells with a flat back",
+      "Stand tall, shoulders back",
+      "Walk with short, steady steps",
+      "Set the weights down with a flat back"
+    ],
+    "commonMistakes": [
+      "Leaning to one side",
+      "Rounding the back when picking up"
+    ]
+  },
+  {
+    "id": "dead-hang",
+    "name": "Dead hang",
+    "bodyPart": "forearms",
+    "primaryMuscle": "Grip and forearms",
+    "secondaryMuscles": ["Lats", "Shoulders"],
+    "equipment": "bodyweight",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "time",
+    "purpose": "Hanging from a bar for time; builds grip and stretches the shoulders.",
+    "formCues": [
+      "Overhand grip, shoulder-width",
+      "Hang with straight arms, shoulders gently engaged",
+      "Breathe steadily and hold"
+    ],
+    "commonMistakes": [
+      "Swinging",
+      "Letting go suddenly instead of stepping down"
+    ]
+  },
+  {
+    "id": "plate-pinch",
+    "name": "Plate pinch",
+    "bodyPart": "forearms",
+    "primaryMuscle": "Grip (fingers and thumb)",
+    "secondaryMuscles": ["Forearm flexors"],
+    "equipment": "other",
+    "difficulty": "intermediate",
+    "type": "isolation",
+    "tracking": "time",
+    "purpose": "Pinching weight plates together; builds thumb and finger strength.",
+    "formCues": [
+      "Hold two smooth plates together, smooth sides out",
+      "Pinch with the fingers and thumb, arm hanging",
+      "Hold for time"
+    ],
+    "commonMistakes": [
+      "Dropping plates on the feet",
+      "Bending the wrist"
+    ]
+  },
+  {
+    "id": "wrist-roller",
+    "name": "Wrist roller",
+    "bodyPart": "forearms",
+    "primaryMuscle": "Forearm flexors and extensors",
+    "secondaryMuscles": ["Front shoulders"],
+    "equipment": "other",
+    "difficulty": "intermediate",
+    "type": "isolation",
+    "tracking": "reps",
+    "purpose": "Rolling a weight up on a rope; a hard burn for the whole forearm.",
+    "formCues": [
+      "Hold the roller at shoulder height, arms straight",
+      "Roll the weight up with alternating wrist turns",
+      "Roll it back down slowly",
+      "Count one rep per full up and down"
+    ],
+    "commonMistakes": [
+      "Dropping the arms as the forearms tire",
+      "Letting the weight unwind freely"
+    ]
+  }
+]
