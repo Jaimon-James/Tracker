@@ -56,7 +56,10 @@ export class TrackerDB extends Dexie {
   meta!: Table<MetaEntry, string>;
 
   constructor(name: string = DB_NAME) {
-    super(name);
+    // No optimistic query cache: live queries always re-read from IndexedDB. The cache
+    // could keep serving a stale result for a sorted, limited query after a change to a
+    // field that isn't indexed (a finished workout kept showing as "in progress").
+    super(name, { cache: 'disabled' });
 
     // Schema history. Never edit a version that has been released: add a new
     // version below it instead, with an .upgrade() step when existing rows must

@@ -8,7 +8,7 @@ A personal app for tracking **daily food intake** (calories and protein) and **g
 
 **Open the app:** https://jaimon-james.github.io/Tracker/
 
-> **Status:** milestones 1–6 of 10 are done. The app installs and works offline, sets up your profile on first launch, keeps a body-weight log, has a product database you can fill by scanning nutrition labels, logs what you eat on the Today screen, sets daily calorie and protein goals from a cut, maintenance or bulk plan, and has an exercise library with form guidance. The other screens show what each upcoming milestone adds. See [docs/ROADMAP.md](docs/ROADMAP.md) for progress and [CHANGELOG.md](CHANGELOG.md) for what each release changed.
+> **Status:** milestones 1–7 of 10 are done. The app installs and works offline, sets up your profile on first launch, keeps a body-weight log, has a product database you can fill by scanning nutrition labels, logs what you eat on the Today screen, sets daily calorie and protein goals from a cut, maintenance or bulk plan, has an exercise library with form guidance, and logs workouts set by set. The other screens show what each upcoming milestone adds. See [docs/ROADMAP.md](docs/ROADMAP.md) for progress and [CHANGELOG.md](CHANGELOG.md) for what each release changed.
 
 ## What it does
 
@@ -30,9 +30,10 @@ A personal app for tracking **daily food intake** (calories and protein) and **g
 - **Exercise library** *(ready)*:
   - 136 exercises for every body part, from beginner to advanced, each with its purpose, the muscles it works, form cues and common mistakes.
   - Search and filter by body part, equipment and level; add your own exercises.
-- **Workouts** *(milestone 7)*:
-  - Choose the day's body parts (for example Chest + Triceps) and pick exercises from the library.
-  - Log weight, reps and set type for every set, plus warm-ups and optional timers.
+- **Workouts** *(ready)*:
+  - Choose the day's body parts (for example Chest + Triceps) or a split template, and pick exercises from the library.
+  - Log weight, reps and set type for every set, with last time's numbers to beat, plus a warm-up section.
+  - Optional exercise and rest timers that keep time with the screen locked.
 - **Insights** *(milestone 8)*:
   - Daily, weekly and monthly trends.
   - Body-weight trend against calorie intake.
