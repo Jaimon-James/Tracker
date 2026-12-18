@@ -40,11 +40,11 @@ Each milestone is built on its own `feature/…` branch. Before it is merged int
   - [x] Sets with weight, reps, set type, optional RPE and note; copy previous set; last session's numbers
   - [x] Warm-up section: cardio, mobility and warm-up sets
   - [x] Optional exercise timer (off by default), rest timer, total workout duration
-- [ ] **8. Insights**
-  - [ ] Daily, weekly and monthly nutrition: averages, days on target, highest and lowest days, adherence calendar
-  - [ ] Body-weight trend against average calorie intake
-  - [ ] Exercise progress (best set, estimated 1RM, volume) and personal records
-  - [ ] Monthly workout summary: sessions, body-part frequency, total volume
+- [x] **8. Insights** (`v0.8.0`)
+  - [x] Daily, weekly and monthly nutrition: averages, days on target, highest and lowest days, adherence calendar
+  - [x] Body-weight trend against average calorie intake
+  - [x] Exercise progress (best set, estimated 1RM, volume) and personal records
+  - [x] Monthly workout summary: sessions, body-part frequency, total volume
 - [ ] **9. Backup**
   - [ ] Export and import a full JSON backup; CSV export per table
 - [ ] **10. Release `v1.0.0`**

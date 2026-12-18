@@ -8,7 +8,7 @@ A personal app for tracking **daily food intake** (calories and protein) and **g
 
 **Open the app:** https://jaimon-james.github.io/Tracker/
 
-> **Status:** milestones 1–7 of 10 are done. The app installs and works offline, sets up your profile on first launch, keeps a body-weight log, has a product database you can fill by scanning nutrition labels, logs what you eat on the Today screen, sets daily calorie and protein goals from a cut, maintenance or bulk plan, has an exercise library with form guidance, and logs workouts set by set. The other screens show what each upcoming milestone adds. See [docs/ROADMAP.md](docs/ROADMAP.md) for progress and [CHANGELOG.md](CHANGELOG.md) for what each release changed.
+> **Status:** milestones 1–8 of 10 are done. The app installs and works offline, sets up your profile on first launch, keeps a body-weight log, has a product database you can fill by scanning nutrition labels, logs what you eat on the Today screen, sets daily calorie and protein goals from a cut, maintenance or bulk plan, has an exercise library with form guidance, logs workouts set by set, and shows nutrition and workout insights. The other screens show what each upcoming milestone adds. See [docs/ROADMAP.md](docs/ROADMAP.md) for progress and [CHANGELOG.md](CHANGELOG.md) for what each release changed.
 
 ## What it does
 
@@ -34,10 +34,10 @@ A personal app for tracking **daily food intake** (calories and protein) and **g
   - Choose the day's body parts (for example Chest + Triceps) or a split template, and pick exercises from the library.
   - Log weight, reps and set type for every set, with last time's numbers to beat, plus a warm-up section.
   - Optional exercise and rest timers that keep time with the screen locked.
-- **Insights** *(milestone 8)*:
-  - Daily, weekly and monthly trends.
-  - Body-weight trend against calorie intake.
-  - Exercise progress and personal records.
+- **Insights** *(ready)*:
+  - Calories and protein by day, week or month: averages, days on target, highest and lowest days, a calendar coloured by goal adherence, and day-by-day charts against the goal.
+  - The day's macro split, and weekly body weight shown alongside average calories.
+  - Workouts by month (count, volume, time, body parts trained), and each exercise's progress and personal records, including estimated 1RM.
 - **Backup** *(milestone 9)*: export and import as JSON, or CSV for Excel and Power BI.
 
 ## Install on your phone
@@ -90,15 +90,15 @@ Installing and offline mode need HTTPS, so they only work from the GitHub Pages 
 ```text
 src/
   app/          App shell: router, bottom navigation, theme, update prompt
-  components/   Shared UI components
+  components/   Shared UI components, including the SVG charts
   db/           Database: schema and migrations (Dexie), types, seed data, and one
                 module per area (settings, profile, body weights)
   features/     One folder per area: onboarding, profile, weight, today, food, goals,
                 products, scan (label reader and parser), exercises, workout, insights,
                 settings
   data/         Built-in data: the exercise library (JSON, one file per body part)
-  lib/          Plain helper functions (dates, units, portions, goal plans, validation,
-                storage)
+  lib/          Plain helper functions (dates, units, portions, goal plans, insights,
+                validation, storage)
   styles/       Global CSS and design tokens
   test/         Test setup and helpers
 docs/
@@ -118,6 +118,7 @@ ocr-assets.ts   Copies the label reader's files from node_modules when the app i
 | Offline and install | vite-plugin-pwa (Workbox) |
 | Quality checks | Vitest for unit tests, ESLint |
 | Label scanning | Tesseract.js 7 (Apache-2.0) with its English model, running on the phone |
+| Charts | Small SVG charts written for the app (no chart library) |
 
 The original spec asked for Flutter. [ADR 0001](docs/adr/0001-pwa-instead-of-flutter.md) explains why this is a web app instead.
 

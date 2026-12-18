@@ -6,6 +6,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-18
+
+Milestone 8: insights.
+
+### Added
+
+- **Insights tab** with Nutrition and Workouts. The period shown is kept in the link, so Back and reloads keep it.
+- **Nutrition by day, week or month**, with arrows, a date picker and a month picker:
+  - **Day:** calories and protein against the day's goal, how far off each is, whether the day was on target, and the macro split (the share of energy from protein, carbs and fat).
+  - **Week and month:** average calories and protein a day, days on target, days logged, and the highest and lowest days.
+  - **Goal adherence calendar:** each day coloured by how close it came to the goal. On target means calories within 10% of the goal and at least 90% of the protein goal; close means within 20% and 75%. Tap a day for its totals and a link to its food diary.
+  - **Day-by-day charts** of calories and protein, with the goal as a dashed line.
+- **Body weight and calories:** weekly average weight and calories for the last 12 weeks, in two charts on the same weeks, with the weight change and average intake over that time.
+- **Workouts by month:** finished workouts, total volume, time trained and working sets; how often each body part was trained; and workouts or volume for the last 12 months.
+- **Exercise progress:** every exercise you have trained, with its best result. Each one opens:
+  - **Personal records:** heaviest set, best estimated 1RM (Epley: weight × (1 + reps ÷ 30)), most volume in a session and most reps in a set, or the records that fit reps, time or distance exercises.
+  - **Charts** of estimated 1RM and heaviest set, volume, reps, time or distance over your sessions.
+  - **Every session**, linking to the workout.
+  - The exercise screen links to its progress once you have logged it.
+- **Charts** are drawn on the phone as SVG, in colours checked for colour-blind readers in both themes. Hover, tap or use the arrow keys to read values; every chart also has a "Show as a table" view.
+
 ## [0.7.0] - 2026-12-18
 
 Milestone 7: workout logging.
@@ -164,7 +185,8 @@ Milestone 1: setup.
 - **CI:** a GitHub Actions workflow that type-checks, lints, tests and builds on every push, and deploys `main` to GitHub Pages.
 - **Documentation:** README, roadmap, database schema, and ADR 0001 (a PWA instead of a Flutter APK).
 
-[Unreleased]: https://github.com/Jaimon-James/Tracker/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/Jaimon-James/Tracker/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/Jaimon-James/Tracker/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/Jaimon-James/Tracker/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/Jaimon-James/Tracker/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/Jaimon-James/Tracker/compare/v0.4.0...v0.5.0
