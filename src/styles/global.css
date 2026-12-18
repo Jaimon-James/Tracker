@@ -1866,3 +1866,368 @@ button.list-row {
   margin-top: 3px;
   color: var(--danger);
 }
+
+/* ------------------------------------------------------------- Workout */
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.switch-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.switch-label {
+  font-weight: 600;
+}
+
+.switch-description {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 52px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.switch[aria-checked='true'] {
+  background: var(--primary);
+}
+
+.switch-thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  transition: transform 0.15s;
+}
+
+.switch[aria-checked='true'] .switch-thumb {
+  transform: translateX(20px);
+}
+
+.switch-disabled {
+  opacity: 0.55;
+}
+
+.tag-quiet {
+  background: var(--surface-3);
+  color: var(--text-muted);
+}
+
+.template-group + .template-group {
+  margin-top: -4px;
+}
+
+.template-group .chips {
+  margin-top: 0;
+}
+
+.custom-templates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.custom-templates li {
+  display: flex;
+  align-items: center;
+}
+
+.save-template {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: end;
+}
+
+.session-clock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -6px 0 12px;
+  color: var(--text-muted);
+}
+
+.session-clock strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.session-notes {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.warmup-total {
+  margin-left: auto;
+  font-weight: 500;
+}
+
+.warmup-list {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.warmup-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.warmup-form {
+  margin-top: 8px;
+  gap: 14px;
+}
+
+.add-hint {
+  margin: 8px 0 12px;
+}
+
+.exercise-card {
+  margin-top: 12px;
+}
+
+.exercise-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.exercise-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.exercise-title a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.exercise-position {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--primary);
+  font-size: 0.85rem;
+}
+
+.last-time {
+  min-height: 1.2em;
+  margin: 2px 0 8px;
+  color: var(--text-muted);
+}
+
+.exercise-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.timer-button {
+  margin-bottom: 8px;
+}
+
+.timer-running {
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.set-list {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.set-list > li {
+  border-bottom: 1px solid var(--border);
+}
+
+.set-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.set-number {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-weight: 700;
+}
+
+.set-warmup {
+  background: color-mix(in srgb, var(--warning) 22%, var(--surface-2));
+}
+
+.set-drop,
+.set-failure {
+  background: color-mix(in srgb, var(--danger) 22%, var(--surface-2));
+}
+
+.set-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.set-type {
+  display: inline;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.set-note {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.set-editing {
+  padding: 10px 0;
+}
+
+.set-form {
+  display: grid;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.set-form .chips {
+  margin-top: 0;
+}
+
+.set-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+
+.set-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.set-tools .btn-ghost {
+  padding: 0 4px;
+}
+
+.set-copy {
+  margin-left: auto;
+}
+
+.form > p.muted {
+  margin: -8px 0 0;
+}
+
+.set-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.set-actions .btn {
+  flex: 1;
+}
+
+.exercise-volume {
+  margin: 8px 0 0;
+}
+
+.add-exercise {
+  margin: 12px 0;
+}
+
+.delete-workout {
+  margin-top: 24px;
+}
+
+.history-empty {
+  margin: 0 4px;
+}
+
+/* The rest countdown sits above the bottom navigation. */
+.rest-bar {
+  position: sticky;
+  bottom: calc(var(--nav-height) + var(--safe-bottom) + 8px);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 8px 8px 8px 14px;
+  background: var(--surface-3);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.rest-over {
+  border-color: var(--warning);
+}
+
+.rest-text {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.rest-text strong {
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}

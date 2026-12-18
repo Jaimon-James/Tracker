@@ -19,6 +19,10 @@ import { TodayPage } from '../features/today/TodayPage';
 import { ScanPage } from '../features/scan/ScanPage';
 import { WeightEntryPage } from '../features/weight/WeightEntryPage';
 import { WeightLogPage } from '../features/weight/WeightLogPage';
+import { ExercisePickerPage } from '../features/workout/ExercisePickerPage';
+import { FinishWorkoutPage } from '../features/workout/FinishWorkoutPage';
+import { NewWorkoutPage } from '../features/workout/NewWorkoutPage';
+import { SessionPage } from '../features/workout/SessionPage';
 import { WorkoutPage } from '../features/workout/WorkoutPage';
 import { matchPath, navigate, useRoute } from './router';
 
@@ -51,6 +55,10 @@ const ROUTES: readonly RouteDefinition[] = [
   { pattern: '/products/:id', render: ({ id }) => <ProductDetailPage productId={Number(id)} /> },
   { pattern: '/products/:id/edit', render: ({ id }) => <ProductEditPage productId={Number(id)} /> },
   { pattern: '/workout', render: () => <WorkoutPage /> },
+  { pattern: '/workout/new', render: () => <NewWorkoutPage /> },
+  { pattern: '/workout/:id', render: ({ id }) => <SessionPage sessionId={Number(id)} /> },
+  { pattern: '/workout/:id/add', render: ({ id }) => <ExercisePickerPage sessionId={Number(id)} /> },
+  { pattern: '/workout/:id/finish', render: ({ id }) => <FinishWorkoutPage sessionId={Number(id)} /> },
   { pattern: '/exercises', render: () => <ExerciseLibraryPage /> },
   { pattern: '/exercises/new', render: () => <ExerciseNewPage /> },
   { pattern: '/exercises/:id', render: ({ id }) => <ExerciseDetailPage exerciseId={id} /> },

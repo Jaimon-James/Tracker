@@ -1,4 +1,12 @@
-import type { BodyPart, ExerciseSet, SetType, TrackingMode, WeightUnit } from '../db/types';
+import type {
+  BodyPart,
+  ExerciseSet,
+  SetType,
+  TrackingMode,
+  WarmupEntry,
+  WeightUnit,
+  WorkoutSession,
+} from '../db/types';
 import { bodyPartLabel } from './exercises';
 import { formatDecimal, fromKg, roundTo, toKg } from './units';
 import { checkNumber } from './validation';
@@ -219,4 +227,41 @@ export function volumeKg(sets: readonly Pick<ExerciseSet, 'setType' | 'weightKg'
 /** "4,320 kg" in the display unit, without decimals. */
 export function formatVolume(kg: number, unit: WeightUnit, locale?: string): string {
   return `${new Intl.NumberFormat(locale).format(Math.round(fromKg(kg, unit)))} ${unit}`;
+}
+
+/* ------------------------------------------------------------- Summary */
+
+export interface SessionSummary {
+  /** Typed or measured duration; while in progress, measured so far. Undefined if unknown. */
+  durationSec?: number;
+  volumeKg: number;
+  workingSets: number;
+  warmupSets: number;
+  exerciseCount: number;
+  warmupActivities: number;
+  warmupMinutes: number;
+}
+
+export function summarizeSession(
+  data: {
+    session: Pick<WorkoutSession, 'startedAt' | 'endedAt' | 'durationSec'>;
+    exerciseCount: number;
+    sets: readonly Pick<ExerciseSet, 'setType' | 'weightKg' | 'reps'>[];
+    warmups: readonly Pick<WarmupEntry, 'durationMin'>[];
+  },
+  now: number,
+): SessionSummary {
+  const { session, sets, warmups } = data;
+  const durationSec =
+    session.durationSec ??
+    (session.startedAt !== undefined ? secondsBetween(session.startedAt, session.endedAt ?? now) : undefined);
+  return {
+    ...(durationSec !== undefined ? { durationSec } : {}),
+    volumeKg: volumeKg(sets),
+    workingSets: workingSets(sets).length,
+    warmupSets: sets.length - workingSets(sets).length,
+    exerciseCount: data.exerciseCount,
+    warmupActivities: warmups.length,
+    warmupMinutes: warmups.reduce((total, warmup) => total + (warmup.durationMin ?? 0), 0),
+  };
 }

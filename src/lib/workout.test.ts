@@ -9,6 +9,7 @@ import {
   restRemaining,
   secondsBetween,
   sessionTitle,
+  summarizeSession,
   setToFormValues,
   validateSet,
   volumeKg,
@@ -121,5 +122,31 @@ describe('volume', () => {
   it('names a session after its body parts', () => {
     expect(sessionTitle(['chest', 'triceps'])).toBe('Chest + Triceps');
     expect(sessionTitle([])).toBe('Workout');
+  });
+});
+
+describe('summarizeSession', () => {
+  const sets = [
+    { setType: 'warmup' as const, weightKg: 40, reps: 10 },
+    { setType: 'working' as const, weightKg: 60, reps: 8 },
+    { setType: 'working' as const, weightKg: 60, reps: 8 },
+  ];
+  const warmups = [{ durationMin: 5 }, {}, { durationMin: 3 }];
+
+  it('measures a timed session, live while in progress', () => {
+    expect(summarizeSession({ session: { startedAt: 0 }, exerciseCount: 1, sets, warmups }, 1_500_000)).toEqual({
+      durationSec: 1500,
+      volumeKg: 960,
+      workingSets: 2,
+      warmupSets: 1,
+      exerciseCount: 1,
+      warmupActivities: 3,
+      warmupMinutes: 8,
+    });
+  });
+
+  it('prefers a stored duration, and has none when nothing was timed', () => {
+    expect(summarizeSession({ session: { startedAt: 0, endedAt: 60_000, durationSec: 3300 }, exerciseCount: 0, sets: [], warmups: [] }, 0).durationSec).toBe(3300);
+    expect(summarizeSession({ session: {}, exerciseCount: 0, sets: [], warmups: [] }, 0)).not.toHaveProperty('durationSec');
   });
 });
