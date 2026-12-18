@@ -13,10 +13,9 @@ export default defineConfig({
     include: ['src/**/*.test.{ts,tsx}'],
     // Provides an in-memory IndexedDB so the Dexie database can be tested in Node.
     setupFiles: ['src/test/setup.ts'],
-    // Vitest 5 caches transformed modules on disk by default. On Windows that cache
-    // sometimes gave a newly added test file a second copy of Vitest, so every test
-    // in it failed with "Cannot read properties of undefined (reading 'config')"
-    // until the cache was cleared. The suite is small, so it runs without it.
+    // No on-disk module cache: the suite is small, and it is one less thing that can
+    // differ between runs. (The failures once blamed on it came from the drive
+    // letter's case on Windows: see scripts/vitest.mjs.)
     fsModuleCache: false,
   },
 });
