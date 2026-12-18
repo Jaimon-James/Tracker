@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-18
+
+Milestone 10: release. Everything from milestones 1–9 (profile and body weight, products and label scanning, the food diary, goal plans, the exercise library, workout logging, insights and backups) is now version 1.0.
+
+The database (schema version 1) and the backup file (format 1) are stable: later versions will keep opening this data and restoring these backups.
+
+### Added
+
+- **Install guide** for Android and iPhone in [docs/INSTALL.md](docs/INSTALL.md): installing, the first launch, updates, keeping your data, moving to a new phone, uninstalling and troubleshooting.
+- **Screenshots** of the app in the README and the install guide. Chrome on Android also shows them when you install the app.
+
+### Changed
+
+- The README describes the finished app and links to the install guide, and lists the open-source projects the app ships with.
+
 ## [0.9.0] - 2026-12-18
 
 Milestone 9: backup.
@@ -204,7 +219,8 @@ Milestone 1: setup.
 - **CI:** a GitHub Actions workflow that type-checks, lints, tests and builds on every push, and deploys `main` to GitHub Pages.
 - **Documentation:** README, roadmap, database schema, and ADR 0001 (a PWA instead of a Flutter APK).
 
-[Unreleased]: https://github.com/Jaimon-James/Tracker/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/Jaimon-James/Tracker/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Jaimon-James/Tracker/compare/v0.9.0...v1.0.0
 [0.9.0]: https://github.com/Jaimon-James/Tracker/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/Jaimon-James/Tracker/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/Jaimon-James/Tracker/compare/v0.6.0...v0.7.0

@@ -71,12 +71,28 @@ export default defineConfig(() => ({
             purpose: 'maskable',
           },
         ],
+        // Shown by Chrome on Android in the install dialog. Taken from the app with demo
+        // data (see README); they are 824×1830, as listed.
+        screenshots: [
+          ['today', 'Calories and protein against your daily goals'],
+          ['workout', 'Log a workout set by set, with last time to beat'],
+          ['insights', 'Monthly averages and a goal adherence calendar'],
+          ['progress', 'Personal records and progress for each exercise'],
+          ['products', 'Your products, scanned from labels or typed in'],
+        ].map(([name, label]) => ({
+          src: `screenshots/${name}.png`,
+          sizes: '824x1830',
+          type: 'image/png',
+          form_factor: 'narrow',
+          label,
+        })),
       },
       workbox: {
         // Precache the app shell so it opens offline. The label reader (about 5 MB) is
         // cached the first time it is used, or from Settings → Label reader.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
-        globIgnores: ['tesseract/**'],
+        // The screenshots are only for the install dialog and the docs.
+        globIgnores: ['tesseract/**', 'screenshots/**'],
         cleanupOutdatedCaches: true,
         // Control the page from the first visit, so the label reader is cached even if a
         // label is scanned before the app is reloaded. Updates still wait for "Update".
