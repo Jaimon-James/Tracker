@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useAppData } from '../../app/appData';
 import { navigate, useRoute } from '../../app/router';
-import { ComingSoon } from '../../components/ComingSoon';
 import { useConfirm } from '../../components/confirm';
 import { Icon } from '../../components/Icon';
 import { Link } from '../../components/Link';
@@ -14,6 +13,7 @@ import type { FoodLogEntry, GoalPlan, ISODate, MealType, Nutrients } from '../..
 import { addDays, formatLongDate, isISODate, todayISO } from '../../lib/dates';
 import { MEALS, mealLabel, portionText, remainingText, sumNutrients } from '../../lib/portion';
 import { formatDecimal } from '../../lib/units';
+import { GoalReviewBanner } from '../goals/GoalReviewBanner';
 import { BodyWeightCard } from '../weight/BodyWeightCard';
 import { dayFromQuery, dayPath, dayTitle, logPath } from './day';
 
@@ -25,10 +25,16 @@ const gramsText = (value: number) => `${formatDecimal(value)} g`;
 
 /** The food diary for a day (today unless ?date= says otherwise), with totals and goals. */
 export function TodayPage() {
-  const { profile } = useAppData();
   const { query } = useRoute();
   const today = todayISO();
   const date = dayFromQuery(query.get('date'), today);
+  // Keyed by day: switching days starts fresh instead of briefly showing the previous
+  // day's entries and goal while the new ones load.
+  return <DayView key={date} date={date} today={today} />;
+}
+
+function DayView({ date, today }: { date: ISODate; today: ISODate }) {
+  const { profile } = useAppData();
   const entries = useDayLog(date);
   const { goal, loaded: goalLoaded } = useGoalForDate(date);
   const [openEntry, setOpenEntry] = useState<number | null>(null);
@@ -41,6 +47,7 @@ export function TodayPage() {
       <PageHeader title={dayTitle(date, today)} subtitle={subtitle} />
       <DayNav date={date} today={today} />
 
+      {date === today && <GoalReviewBanner />}
       {entries !== undefined && goalLoaded && <DaySummary totals={sumNutrients(entries)} goal={goal} />}
 
       <Link to={logPath(date, today)} className="btn btn-primary btn-block btn-lg log-food-button">
@@ -60,16 +67,20 @@ export function TodayPage() {
 
       {date === today && <BodyWeightCard />}
 
-      {!goal && goalLoaded && (
-        <ComingSoon
-          milestone={5}
-          title="Goal plans"
-          items={[
-            'BMR and TDEE (Mifflin-St Jeor, or Katch-McArdle with body fat %)',
-            'Cut, maintenance and bulk plans with a protein target',
-            'Safety warnings for very low calories or fast weight loss',
-          ]}
-        />
+      {!goal && goalLoaded && date === today && (
+        <section className="card" aria-labelledby="set-goal-title">
+          <h2 className="card-title" id="set-goal-title">
+            <Icon name="flame" />
+            Set a daily goal
+          </h2>
+          <p className="muted">
+            Choose a plan (cut, maintenance or bulk) to see calories and protein against a goal,
+            with what is left for the day.
+          </p>
+          <Link to="/goals" className="btn btn-primary">
+            Choose a plan
+          </Link>
+        </section>
       )}
     </>
   );
@@ -167,12 +178,7 @@ function DaySummary({ totals, goal }: { totals: Nutrients; goal: GoalPlan | unde
         </div>
       )}
       {others.length > 0 && <p className="macro-line">{others.join(' · ')}</p>}
-      {!goal && (
-        <p className="muted small summary-note">
-          No daily goal yet. Goal plans for a calorie deficit, maintenance or surplus arrive in
-          milestone 5.
-        </p>
-      )}
+      {!goal && <p className="muted small summary-note">No daily goal for this day.</p>}
     </section>
   );
 }

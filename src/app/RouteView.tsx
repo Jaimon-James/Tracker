@@ -3,6 +3,8 @@ import { EmptyState } from '../components/EmptyState';
 import { ErrorBoundary } from '../components/ErrorBoundary';
 import { FoodEntryPage } from '../features/food/FoodEntryPage';
 import { LogFoodPage } from '../features/food/LogFoodPage';
+import { GoalPlanPage } from '../features/goals/GoalPlanPage';
+import { GoalPlansPage } from '../features/goals/GoalPlansPage';
 import { InsightsPage } from '../features/insights/InsightsPage';
 import { ProductAddPage } from '../features/products/ProductAddPage';
 import { ProductDetailPage } from '../features/products/ProductDetailPage';
@@ -48,6 +50,8 @@ const ROUTES: readonly RouteDefinition[] = [
   { pattern: '/workout', render: () => <WorkoutPage /> },
   { pattern: '/insights', render: () => <InsightsPage /> },
   { pattern: '/settings', render: () => <SettingsPage /> },
+  { pattern: '/goals', render: () => <GoalPlansPage /> },
+  { pattern: '/goals/:planId', render: ({ planId }) => <GoalPlanPage planId={planId} /> },
   { pattern: '/settings/profile', render: () => <ProfileEditPage /> },
 ];
 

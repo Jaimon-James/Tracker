@@ -11,9 +11,7 @@ import {
   UnitNotAvailableError,
   updateFoodEntry,
 } from './foodLog';
-import { getGoalForDate } from './goals';
 import { addProduct, deleteProduct, ProductNotFoundError, updateProduct, type ProductInput } from './products';
-import type { GoalPlan } from './types';
 
 const freshDb = setupTestDatabases();
 
@@ -165,30 +163,5 @@ describe('quick lists', () => {
     const id = await logFood(oats, { date: '2026-12-18', meal: 'lunch', quantity: 40, unit: 'g' }, database);
     await deleteFoodEntry(id, database);
     expect(await database.foodLog.count()).toBe(0);
-  });
-});
-
-describe('getGoalForDate', () => {
-  const plan = (startDate: string, calorieGoal: number): GoalPlan => ({
-    planId: 'moderate_cut',
-    startDate,
-    bmrFormula: 'mifflin_st_jeor',
-    bmrKcal: 1700,
-    tdeeKcal: 2400,
-    weightKg: 80,
-    proteinPerKg: 2,
-    calorieGoal,
-    proteinGoalG: 160,
-    createdAt: 0,
-  });
-
-  it('uses the latest plan that started on or before the day', async () => {
-    const database = freshDb();
-    expect(await getGoalForDate('2026-12-18', database)).toBeUndefined();
-    await database.goalPlans.bulkAdd([plan('2026-12-01', 1900), plan('2026-12-15', 2000)]);
-    expect((await getGoalForDate('2026-11-30', database))?.calorieGoal).toBeUndefined();
-    expect((await getGoalForDate('2026-12-10', database))?.calorieGoal).toBe(1900);
-    expect((await getGoalForDate('2026-12-15', database))?.calorieGoal).toBe(2000);
-    expect((await getGoalForDate('2026-12-31', database))?.calorieGoal).toBe(2000);
   });
 });

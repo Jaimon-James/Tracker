@@ -6,6 +6,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-18
+
+Milestone 5: goal plans.
+
+### Added
+
+- **Daily energy use:** BMR by Mifflin-St Jeor, or Katch-McArdle when your body fat % is known, and TDEE from your activity level (sedentary is assumed, and pointed out, if it isn't set).
+- **Six goal plans:** aggressive cut (about 25% below TDEE), moderate cut (−500 kcal), mild cut (−250 kcal), maintenance, lean bulk (+250 kcal) and bulk (+500 kcal).
+  - The plan list shows each plan's calorie goal and expected weekly change for you.
+  - Each plan has an explanation screen: what it is, who it suits and what to expect.
+- **Protein target:** 1.6–2.2 g per kg of body weight on a slider; 2.0 g/kg by default on a cut, 1.8 g/kg on maintenance and bulks.
+- **Safety:** a goal below your BMR shows a clear warning and needs "I understand" before it can be used; losing more than 1% of body weight a week is warned about; "general guidance, not medical advice" is shown.
+- **Goal updates:** when your weight or profile changes the goals, Today and Settings ask "Update your goals?". Nothing changes until you accept; "Keep current goals" stops asking for that proposal.
+- **Goal history:** a plan starts on the day it is chosen, so past days keep the goals they had.
+- **Today:** calories and protein against the goal as rings with what is left; a "Set a daily goal" card until a plan is chosen.
+- **Settings → Goal:** the current plan, its goals and its start date.
+
+### Fixed
+
+- Switching days on Today no longer flashes the previous day's entries and goal for a moment.
+
 ## [0.4.0] - 2026-12-17
 
 Milestone 4: food logging and the Today screen.
@@ -99,7 +120,8 @@ Milestone 1: setup.
 - **CI:** a GitHub Actions workflow that type-checks, lints, tests and builds on every push, and deploys `main` to GitHub Pages.
 - **Documentation:** README, roadmap, database schema, and ADR 0001 (a PWA instead of a Flutter APK).
 
-[Unreleased]: https://github.com/Jaimon-James/Tracker/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/Jaimon-James/Tracker/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/Jaimon-James/Tracker/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/Jaimon-James/Tracker/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/Jaimon-James/Tracker/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Jaimon-James/Tracker/compare/v0.1.0...v0.2.0

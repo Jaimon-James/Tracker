@@ -25,11 +25,11 @@ Each milestone is built on its own `feature/…` branch. Before it is merged int
   - [x] Log in grams/ml or servings to Breakfast, Lunch, Snack, Dinner, Pre-workout or Post-workout
   - [x] Calories and protein against the goal, with what is left; entries grouped by meal
   - [x] Swipe to edit or delete; recent and frequent products; logging for past dates
-- [ ] **5. Goal plans**
-  - [ ] BMR (Mifflin-St Jeor; Katch-McArdle when body fat % is known) and TDEE
-  - [ ] Six plans from aggressive cut to bulk, each with an explanation screen
-  - [ ] Protein target of 1.6–2.2 g/kg; warnings for goals below BMR and for losing more than ~1% of body weight a week; "not medical advice" note
-  - [ ] Recalculate when the profile or weight changes, and ask before applying
+- [x] **5. Goal plans** (`v0.5.0`)
+  - [x] BMR (Mifflin-St Jeor; Katch-McArdle when body fat % is known) and TDEE
+  - [x] Six plans from aggressive cut to bulk, each with an explanation screen
+  - [x] Protein target of 1.6–2.2 g/kg; warnings for goals below BMR and for losing more than ~1% of body weight a week; "not medical advice" note
+  - [x] Recalculate when the profile or weight changes, and ask before applying
 - [ ] **6. Exercise library**
   - [ ] Built-in library: 10–15 exercises per major body part, across beginner, intermediate and advanced
   - [ ] Exercise detail screen: purpose, muscles worked, form cues, common mistakes

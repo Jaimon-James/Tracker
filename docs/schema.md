@@ -90,7 +90,7 @@ Optional fields are marked with `?`.
 
 **`warmupEntries`**: `id`, `sessionId`, `kind` (`cardio` | `mobility`), `exerciseId?`, `name`, `durationMin?`, `distanceKm?`, `reps?`, `kcal?`, `note?`, `createdAt`.
 
-**`settings`**: `id`, `theme` (`system` | `light` | `dark`), `weightUnit` (`kg` | `lb`), `exerciseTimerEnabled` (off by default), `restTimerEnabled`, `restTimerSeconds` (default 90), `restTimerSound`, `restTimerVibrate`, `onboardingComplete`, `lastBackupAt?`.
+**`settings`**: `id`, `theme` (`system` | `light` | `dark`), `weightUnit` (`kg` | `lb`), `exerciseTimerEnabled` (off by default), `restTimerEnabled`, `restTimerSeconds` (default 90), `restTimerSound`, `restTimerVibrate`, `onboardingComplete`, `dismissedGoalReview?` (a goal update the user chose not to apply, so it isn't offered again), `lastBackupAt?`.
 
 **`meta`**: `key`, `value`.
 
