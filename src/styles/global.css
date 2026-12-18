@@ -2487,3 +2487,357 @@ button.list-row {
 .chart-table .num {
   text-align: right;
 }
+
+/* ---------------------------------------------------------------- Insights */
+
+.insights-body {
+  margin-top: 12px;
+}
+
+.insights-body > * + * {
+  margin-top: 12px;
+}
+
+.insights-loading {
+  min-height: 320px;
+}
+
+.period-nav {
+  margin-bottom: 0;
+}
+
+.period-nav .day-picker {
+  flex: 1;
+  justify-content: center;
+}
+
+.period-label {
+  flex: 1;
+  margin: 0;
+  font-weight: 700;
+  text-align: center;
+}
+
+.month-picker select {
+  min-height: 38px;
+  padding: 0 4px;
+  background: none;
+  border: 0;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.month-picker option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.card-intro {
+  margin: -4px 0 12px;
+}
+
+.chart-title {
+  margin: 16px 0 6px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.card-title + .chart-title,
+.card-intro + .chart-title {
+  margin-top: 4px;
+}
+
+.chart-gap {
+  height: 12px;
+}
+
+.progress-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.progress-link > .icon:first-child {
+  color: var(--primary);
+}
+
+/* Goal adherence: the same colours in the badge, the calendar and its legend. */
+.adherence-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--surface-2);
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.adherence-swatch {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.level-on {
+  background: var(--adherence-3);
+  color: var(--on-adherence-3);
+}
+
+.level-close {
+  background: var(--adherence-2);
+  color: var(--on-adherence-2);
+}
+
+.level-off {
+  background: var(--adherence-1);
+  color: var(--on-adherence-1);
+}
+
+.level-no_goal {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+.level-not_logged {
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+
+.adherence-swatch.level-not_logged,
+.adherence-swatch.level-no_goal {
+  border: 1px solid var(--border);
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.calendar-weekday {
+  padding-bottom: 2px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.calendar-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+button.calendar-cell {
+  cursor: pointer;
+}
+
+.calendar-cell.is-empty {
+  background: none;
+}
+
+.calendar-cell.is-future {
+  border: 1px dashed var(--border);
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.calendar-cell.is-today {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--text-muted);
+}
+
+.calendar-cell[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--text);
+}
+
+.calendar-readout {
+  min-height: 92px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border-radius: var(--radius);
+}
+
+.calendar-readout p {
+  margin: 0 0 6px;
+}
+
+.calendar-readout-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 12px 0 0;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  list-style: none;
+}
+
+.calendar-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* A total against its goal: the fill, and the goal as a tick. */
+.goal-meter {
+  position: relative;
+  height: 8px;
+  margin: 8px 0 6px;
+  background: var(--surface-2);
+  border-radius: 2px;
+}
+
+.goal-meter-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--series-color);
+  border-radius: 0 4px 4px 0;
+}
+
+.goal-meter-goal {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--text);
+}
+
+/* Macro split: one bar, 2px surface gaps between the parts. */
+.macro-bar {
+  display: flex;
+  gap: 2px;
+  height: 20px;
+  margin: 4px 0 12px;
+}
+
+.macro-segment {
+  min-width: 3px;
+  background: var(--series-color);
+}
+
+.macro-segment:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.macro-segment:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+.macro-segment:only-child {
+  border-radius: 4px;
+}
+
+.macro-segment.is-active {
+  opacity: 0.75;
+}
+
+.macro-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.macro-table th,
+.macro-table td {
+  padding: 7px 4px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.macro-table thead th {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.macro-table tbody th {
+  font-weight: 600;
+}
+
+.macro-table .num {
+  text-align: right;
+}
+
+.macro-table tr.is-active {
+  background: var(--surface-2);
+}
+
+.chart-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  background: var(--series-color);
+  border-radius: 3px;
+  vertical-align: -1px;
+}
+
+/* Ranked bars, each labelled with its count. */
+.bar-list {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar-list li {
+  display: contents;
+}
+
+.bar-list-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.bar-list-track {
+  height: 14px;
+}
+
+.bar-list-bar {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  background: var(--series-color);
+  border-radius: 0 4px 4px 0;
+}
+
+.bar-list-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
