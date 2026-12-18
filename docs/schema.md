@@ -79,7 +79,7 @@ Optional fields are marked with `?`.
 
 **`splitTemplates`**: `id`, `name`, `bodyParts[]`, `program` (e.g. "Push/Pull/Legs"; "Custom" for the user's own), `isBuiltIn`, `createdAt`.
 
-**`workoutSessions`**: `id`, `date`, `title`, `bodyParts[]`, `templateId?`, `status` (`in_progress` | `completed`), `startedAt?`, `endedAt?`, `durationSec?`, `notes?`, `createdAt`, `updatedAt`.
+**`workoutSessions`**: `id`, `date`, `title`, `bodyParts[]`, `templateId?`, `status` (`in_progress` | `completed`), `startedAt?` (when the first exercise timer started), `endedAt?`, `durationSec?` (measured, or typed in when logging afterwards), `restTimerEndsAt?` (when the rest in progress ends), `notes?`, `createdAt`, `updatedAt`. Timers are stored as timestamps, so they keep running while the app is in the background.
 
 - `startedAt` is when the first exercise started.
 - `durationSec` is measured, or typed in when the workout is logged afterwards.
@@ -137,7 +137,7 @@ Built-in data is versioned separately from the schema, by `SEED_VERSION` in `src
 - **v1:** the default settings.
 - **v2:** the built-in exercise library: 136 exercises in `src/data/exercises/*.json`, one file per body part, checked by `parseExerciseLibrary()` in `src/lib/exercises.ts`. Built-in exercises have slug ids and `isCustom: false`; the user's own have `custom-…` ids, so seeding never touches them.
 
-Split templates are added in milestone 7.
+- **v3:** the built-in split templates: Push/Pull/Legs, Bro split, Upper/Lower, classic pairs (Chest + Triceps, Back + Biceps + Shoulders, Legs + Abs) and Full body. The user's own templates have `isBuiltIn: false` and are kept.
 
 When a release adds built-in data, it bumps `SEED_VERSION` and adds a step. Each step runs once, in order, and never overwrites the user's data.
 

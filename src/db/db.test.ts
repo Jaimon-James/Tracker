@@ -143,7 +143,8 @@ describe('seed data', () => {
 
     await ensureSeedData(database);
 
-    expect(await getSeedVersion(database)).toBe(2);
+    expect(await getSeedVersion(database)).toBe(SEED_VERSION);
+    expect(await database.splitTemplates.count()).toBe(14);
     expect(await database.exercises.count()).toBe(RAW_EXERCISE_LIBRARY.length + 1);
     expect((await database.exercises.get('custom-my-row-1'))?.name).toBe('My row');
     expect((await getSettings(database)).theme).toBe('light');

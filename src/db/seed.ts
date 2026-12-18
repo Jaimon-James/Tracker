@@ -1,6 +1,7 @@
 import { parseExerciseLibrary, toExerciseRows } from '../lib/exercises';
 import { db as appDb, type TrackerDB } from './db';
 import { DEFAULT_SETTINGS } from './settings';
+import { BUILT_IN_TEMPLATES } from './splitTemplates';
 
 /**
  * Built-in data is versioned separately from the schema. When a release ships new
@@ -9,8 +10,9 @@ import { DEFAULT_SETTINGS } from './settings';
  *
  * - v1: default settings
  * - v2: the built-in exercise library (src/data/exercises/*.json)
+ * - v3: the built-in split templates (Push/Pull/Legs, Bro split, Upper/Lower…)
  */
-export const SEED_VERSION = 2;
+export const SEED_VERSION = 3;
 
 const SEED_VERSION_KEY = 'seedVersion';
 
@@ -48,6 +50,18 @@ export async function ensureSeedData(database: TrackerDB = appDb, now: Date = ne
       // Built-in exercises have slug ids; custom ones start with "custom-", so they
       // never collide.
       await database.exercises.bulkPut(toExerciseRows(library, now));
+    }
+
+    if (current < 3) {
+      // The user's own templates are kept; built-in ones are added alongside.
+      await database.splitTemplates.bulkAdd(
+        BUILT_IN_TEMPLATES.map((template) => ({
+          ...template,
+          bodyParts: [...template.bodyParts],
+          isBuiltIn: true,
+          createdAt: now.getTime(),
+        })),
+      );
     }
 
     await database.meta.put({ key: SEED_VERSION_KEY, value: SEED_VERSION });

@@ -230,6 +230,8 @@ export interface WorkoutSession {
   endedAt?: Timestamp;
   /** Total duration in seconds: measured, or typed in when logging after the workout. */
   durationSec?: number;
+  /** When the current rest between sets ends; cleared when skipped. */
+  restTimerEndsAt?: Timestamp;
   notes?: string;
   createdAt: Timestamp;
   updatedAt: Timestamp;
