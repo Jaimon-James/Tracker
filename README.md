@@ -8,7 +8,7 @@ A personal app for tracking **daily food intake** (calories and protein) and **g
 
 **Open the app:** https://jaimon-james.github.io/Tracker/
 
-> **Status:** milestones 1–4 of 10 are done. The app installs and works offline, sets up your profile on first launch, keeps a body-weight log, has a product database you can fill by scanning nutrition labels, and logs what you eat on the Today screen. The other screens show what each upcoming milestone adds. See [docs/ROADMAP.md](docs/ROADMAP.md) for progress and [CHANGELOG.md](CHANGELOG.md) for what each release changed.
+> **Status:** milestones 1–5 of 10 are done. The app installs and works offline, sets up your profile on first launch, keeps a body-weight log, has a product database you can fill by scanning nutrition labels, logs what you eat on the Today screen, and sets daily calorie and protein goals from a cut, maintenance or bulk plan. The other screens show what each upcoming milestone adds. See [docs/ROADMAP.md](docs/ROADMAP.md) for progress and [CHANGELOG.md](CHANGELOG.md) for what each release changed.
 
 ## What it does
 
@@ -23,8 +23,10 @@ A personal app for tracking **daily food intake** (calories and protein) and **g
 - **Food diary** *(ready)*:
   - Log food from your products in grams, ml or servings, by meal, in a few taps; recent and frequent products come first.
   - The Today screen shows the day's calories and protein by meal; swipe an entry to edit or delete it. Past days can be viewed and logged too.
-- **Goals** *(milestone 5)*:
-  - See calories and protein against a goal from a cut, maintenance or bulk plan.
+- **Goals** *(ready)*:
+  - Daily calorie and protein goals from six plans, from an aggressive cut to a bulk, worked out from your BMR and activity, with an explanation of each plan.
+  - Today shows what is left of each goal. When your weight changes, the app offers to update the goals.
+  - Safety warnings for goals below your BMR or weight loss faster than 1% a week. General guidance, not medical advice.
 - **Workouts** *(milestones 6–7)*:
   - Choose the day's body parts (for example Chest + Triceps).
   - Pick exercises from a library that runs from beginner to advanced, with form guidance.
@@ -88,9 +90,10 @@ src/
   components/   Shared UI components
   db/           Database: schema and migrations (Dexie), types, seed data, and one
                 module per area (settings, profile, body weights)
-  features/     One folder per area: onboarding, profile, weight, today, food,
+  features/     One folder per area: onboarding, profile, weight, today, food, goals,
                 products, scan (label reader and parser), workout, insights, settings
-  lib/          Plain helper functions (dates, units, portions, validation, storage)
+  lib/          Plain helper functions (dates, units, portions, goal plans, validation,
+                storage)
   styles/       Global CSS and design tokens
   test/         Test setup and helpers
 docs/
