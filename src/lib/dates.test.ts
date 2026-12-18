@@ -1,10 +1,22 @@
 import { describe, expect, it } from 'vitest';
 import {
   addDays,
+  addMonths,
+  daysBetween,
+  daysInRange,
   describeDay,
+  formatDateRange,
+  formatDayMonth,
+  formatMonth,
+  formatMonthShort,
   formatShortDate,
   isISODate,
+  isISOMonth,
+  monthEnd,
+  monthOf,
+  monthStart,
   parseISODate,
+  startOfWeek,
   toISODate,
 } from './dates';
 
@@ -78,5 +90,72 @@ describe('describeDay', () => {
 
   it('shows older days as a short date', () => {
     expect(describeDay('2026-12-15', '2026-12-17', 'en-GB')).toMatch(/^Tue,? 15 Dec$/);
+  });
+});
+
+describe('months', () => {
+  it('validates months', () => {
+    expect(isISOMonth('2026-12')).toBe(true);
+    expect(isISOMonth('2026-13')).toBe(false);
+    expect(isISOMonth('2026-00')).toBe(false);
+    expect(isISOMonth('2026-12-01')).toBe(false);
+  });
+
+  it('finds the first and last day', () => {
+    expect(monthOf('2026-12-17')).toBe('2026-12');
+    expect(monthStart('2026-12')).toBe('2026-12-01');
+    expect(monthEnd('2026-12')).toBe('2026-12-31');
+    expect(monthEnd('2028-02')).toBe('2028-02-29');
+    expect(monthEnd('2026-02')).toBe('2026-02-28');
+    expect(monthEnd('2026-04')).toBe('2026-04-30');
+  });
+
+  it.each([
+    ['2026-12', 1, '2027-01'],
+    ['2026-01', -1, '2025-12'],
+    ['2026-06', -12, '2025-06'],
+    ['2026-06', 0, '2026-06'],
+    ['2026-11', 14, '2028-01'],
+  ])('%s %+d months → %s', (month, months, expected) => {
+    expect(addMonths(month, months)).toBe(expected);
+  });
+
+  it('formats months', () => {
+    expect(formatMonth('2026-12', 'en-GB')).toBe('December 2026');
+    expect(formatMonthShort('2026-12', 'en-GB')).toBe('Dec');
+  });
+});
+
+describe('weeks and ranges', () => {
+  it.each([
+    ['2026-12-14', '2026-12-14'], // Monday
+    ['2026-12-17', '2026-12-14'], // Thursday
+    ['2026-12-20', '2026-12-14'], // Sunday
+    ['2027-01-01', '2026-12-28'], // across a year end
+  ])('the week of %s starts on %s', (day, monday) => {
+    expect(startOfWeek(day)).toBe(monday);
+  });
+
+  it('counts days between dates, across daylight-saving changes', () => {
+    expect(daysBetween('2026-12-14', '2026-12-20')).toBe(6);
+    expect(daysBetween('2026-03-01', '2026-04-01')).toBe(31);
+    expect(daysBetween('2026-10-20', '2026-11-03')).toBe(14);
+    expect(daysBetween('2026-12-20', '2026-12-14')).toBe(-6);
+  });
+
+  it('lists the days of a range', () => {
+    expect(daysInRange('2026-12-30', '2027-01-02')).toEqual([
+      '2026-12-30',
+      '2026-12-31',
+      '2027-01-01',
+      '2027-01-02',
+    ]);
+    expect(daysInRange('2026-12-17', '2026-12-17')).toEqual(['2026-12-17']);
+    expect(daysInRange('2026-12-18', '2026-12-17')).toEqual([]);
+  });
+
+  it('formats days and ranges', () => {
+    expect(formatDayMonth('2026-12-14', 'en-GB')).toBe('14 Dec');
+    expect(formatDateRange('2026-12-14', '2026-12-20', 'en-GB')).toMatch(/^14\s?[–-]\s?20 Dec 2026$/);
   });
 });
