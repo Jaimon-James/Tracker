@@ -65,3 +65,83 @@ export function describeDay(value: ISODate, today: ISODate = todayISO(), locale?
   if (value === addDays(today, -1)) return 'yesterday';
   return formatShortDate(value, today, locale);
 }
+
+/* ------------------------------------------------------ Weeks and months */
+
+/** A calendar month as "YYYY-MM", e.g. "2026-12". */
+export type ISOMonth = string;
+
+const ISO_MONTH_RE = /^(\d{4})-(\d{2})$/;
+
+export function isISOMonth(value: string): boolean {
+  const match = ISO_MONTH_RE.exec(value);
+  return match !== null && Number(match[2]) >= 1 && Number(match[2]) <= 12;
+}
+
+/** The month a day belongs to: "2026-12-17" → "2026-12". */
+export function monthOf(date: ISODate): ISOMonth {
+  return date.slice(0, 7);
+}
+
+export function monthStart(month: ISOMonth): ISODate {
+  return `${month}-01`;
+}
+
+export function monthEnd(month: ISOMonth): ISODate {
+  const [year, monthNumber] = month.split('-').map(Number);
+  // Day 0 of the next month is the last day of this one.
+  return toISODate(new Date(year, monthNumber, 0));
+}
+
+export function addMonths(month: ISOMonth, months: number): ISOMonth {
+  const [year, monthNumber] = month.split('-').map(Number);
+  return toISODate(new Date(year, monthNumber - 1 + months, 1)).slice(0, 7);
+}
+
+/** The Monday on or before `date`: weeks run Monday to Sunday. */
+export function startOfWeek(date: ISODate): ISODate {
+  const weekday = parseISODate(date).getDay(); // 0 = Sunday
+  return addDays(date, -((weekday + 6) % 7));
+}
+
+/** Whole days from `from` to `to` (negative when `to` is earlier). */
+export function daysBetween(from: ISODate, to: ISODate): number {
+  // Calendar arithmetic on UTC dates, so a daylight-saving change can't shift the count.
+  const utc = (value: ISODate) => {
+    const [year, month, day] = value.split('-').map(Number);
+    return Date.UTC(year, month - 1, day);
+  };
+  return Math.round((utc(to) - utc(from)) / 86_400_000);
+}
+
+/** Every day from `start` to `end`, both included. Empty when `end` is before `start`. */
+export function daysInRange(start: ISODate, end: ISODate): ISODate[] {
+  const days: ISODate[] = [];
+  for (let day = start; day <= end; day = addDays(day, 1)) days.push(day);
+  return days;
+}
+
+/** e.g. "December 2026". */
+export function formatMonth(month: ISOMonth, locale?: string): string {
+  return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(
+    parseISODate(monthStart(month)),
+  );
+}
+
+/** e.g. "Dec", for chart axes. */
+export function formatMonthShort(month: ISOMonth, locale?: string): string {
+  return new Intl.DateTimeFormat(locale, { month: 'short' }).format(parseISODate(monthStart(month)));
+}
+
+/** e.g. "14 Dec". */
+export function formatDayMonth(date: ISODate, locale?: string): string {
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' }).format(parseISODate(date));
+}
+
+/** A span of days, e.g. "14 – 20 Dec 2026" (the exact form follows the locale). */
+export function formatDateRange(start: ISODate, end: ISODate, locale?: string): string {
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).formatRange(
+    parseISODate(start),
+    parseISODate(end),
+  );
+}

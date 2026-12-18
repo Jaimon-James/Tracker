@@ -8,6 +8,7 @@ import { FoodEntryPage } from '../features/food/FoodEntryPage';
 import { LogFoodPage } from '../features/food/LogFoodPage';
 import { GoalPlanPage } from '../features/goals/GoalPlanPage';
 import { GoalPlansPage } from '../features/goals/GoalPlansPage';
+import { ExerciseProgressPage } from '../features/insights/ExerciseProgressPage';
 import { InsightsPage } from '../features/insights/InsightsPage';
 import { ProductAddPage } from '../features/products/ProductAddPage';
 import { ProductDetailPage } from '../features/products/ProductDetailPage';
@@ -64,6 +65,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { pattern: '/exercises/:id', render: ({ id }) => <ExerciseDetailPage exerciseId={id} /> },
   { pattern: '/exercises/:id/edit', render: ({ id }) => <ExerciseEditPage exerciseId={id} /> },
   { pattern: '/insights', render: () => <InsightsPage /> },
+  { pattern: '/insights/exercise/:id', render: ({ id }) => <ExerciseProgressPage exerciseId={id} /> },
   { pattern: '/settings', render: () => <SettingsPage /> },
   { pattern: '/goals', render: () => <GoalPlansPage /> },
   { pattern: '/goals/:planId', render: ({ planId }) => <GoalPlanPage planId={planId} /> },

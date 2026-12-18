@@ -6,6 +6,7 @@ import { Icon } from '../../components/Icon';
 import { Link } from '../../components/Link';
 import { PageHeader } from '../../components/PageHeader';
 import { deleteCustomExercise, useExercise } from '../../db/exercises';
+import { useExerciseSetCount } from '../../db/insights';
 import {
   difficultyLabel,
   equipmentLabel,
@@ -36,6 +37,7 @@ export function ExerciseNotFound({ title }: { title: string }) {
 /** What an exercise is for, the muscles it works, how to do it and what to avoid. */
 export function ExerciseDetailPage({ exerciseId }: { exerciseId: string }) {
   const { exercise, loaded } = useExercise(exerciseId);
+  const setCount = useExerciseSetCount(exerciseId);
   const confirm = useConfirm();
   const [status, setStatus] = useState<'idle' | 'deleting' | 'failed'>('idle');
 
@@ -77,6 +79,19 @@ export function ExerciseDetailPage({ exerciseId }: { exerciseId: string }) {
         <li>Logged as {trackingLabel(exercise.tracking).toLowerCase()}</li>
         {exercise.isCustom && <li>Your exercise</li>}
       </ul>
+
+      {setCount !== undefined && setCount > 0 && (
+        <Link to={`/insights/exercise/${encodeURIComponent(exercise.id)}`} className="card progress-link">
+          <Icon name="chart" />
+          <span className="list-row-main">
+            <span className="list-row-title">Your progress and records</span>
+            <span className="list-row-sub">
+              {setCount} {setCount === 1 ? 'set' : 'sets'} logged
+            </span>
+          </span>
+          <Icon name="chevronRight" size={18} className="list-row-chevron" />
+        </Link>
+      )}
 
       {exercise.purpose && (
         <section className="card" aria-labelledby="purpose-title">

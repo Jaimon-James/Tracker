@@ -40,6 +40,21 @@
   --on-danger: #3b0a0a;
   --warning: #fbbf24;
   --shadow: 0 8px 24px rgb(0 0 0 / 0.4);
+
+  /* Charts: categorical slots in fixed order, an ordinal ramp for goal adherence (with
+     the text colour that reads on each step), gridlines and axis. Validated against
+     the card surface with the dataviz palette checks. */
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --adherence-1: #1757ac;
+  --adherence-2: #338ced;
+  --adherence-3: #9dc8f7;
+  --on-adherence-1: #ffffff;
+  --on-adherence-2: #0f172a;
+  --on-adherence-3: #0f172a;
+  --chart-grid: #26324d;
+  --chart-axis: #4a5a7a;
 }
 
 :root[data-theme='light'] {
@@ -58,6 +73,18 @@
   --on-danger: #ffffff;
   --warning: #a15c07;
   --shadow: 0 8px 24px rgb(15 23 42 / 0.12);
+
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --adherence-1: #84b9f3;
+  --adherence-2: #2370cd;
+  --adherence-3: #0e3d7e;
+  --on-adherence-1: #0f172a;
+  --on-adherence-2: #ffffff;
+  --on-adherence-3: #ffffff;
+  --chart-grid: #e6eaf0;
+  --chart-axis: #b4bfcd;
 }
 
 /* ---------------------------------------------------------------- Base */
@@ -2230,4 +2257,587 @@ button.list-row {
 .rest-text strong {
   font-size: 1.2rem;
   font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ Charts */
+
+.series-1 {
+  --series-color: var(--series-1);
+}
+
+.series-2 {
+  --series-color: var(--series-2);
+}
+
+.series-3 {
+  --series-color: var(--series-3);
+}
+
+.chart {
+  position: relative;
+  width: 100%;
+}
+
+.chart svg {
+  display: block;
+  overflow: visible;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.chart svg:focus-visible {
+  border-radius: 4px;
+  outline-offset: 4px;
+}
+
+.chart-grid {
+  stroke: var(--chart-grid);
+  stroke-width: 1;
+}
+
+.chart-baseline {
+  stroke: var(--chart-axis);
+  stroke-width: 1;
+}
+
+.chart-tick {
+  fill: var(--text-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-column {
+  fill: var(--series-color);
+}
+
+.chart-column.is-active {
+  opacity: 0.75;
+}
+
+.chart-focus {
+  fill: var(--text);
+  opacity: 0.06;
+}
+
+.chart-reference {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-dasharray: 6 4;
+  stroke-width: 1.5;
+}
+
+.chart-reference-label,
+.chart-end-label {
+  font-size: 11px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-linejoin: round;
+  stroke-width: 3px;
+}
+
+.chart-reference-label {
+  fill: var(--text-muted);
+}
+
+.chart-end-label {
+  fill: var(--text);
+  font-size: 12px;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--series-color);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.chart-marker {
+  fill: var(--series-color);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.chart-crosshair {
+  stroke: var(--text-muted);
+  stroke-width: 1;
+}
+
+.chart-tooltip {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  min-width: 120px;
+  max-width: 220px;
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+
+.chart-tooltip p {
+  margin: 0;
+}
+
+.chart-tooltip-title {
+  margin-bottom: 2px !important;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.chart-tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.chart-tooltip-row strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-tooltip-row span:last-child,
+.chart-tooltip-note {
+  color: var(--text-muted);
+}
+
+.chart-tooltip-note {
+  margin-top: 2px !important;
+  font-size: 0.78rem;
+}
+
+.chart-key {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 14px;
+  border-top: 2px solid var(--series-color);
+}
+
+.chart-key-reference {
+  border-top: 2px dashed var(--text-muted);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 8px;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  list-style: none;
+}
+
+.chart-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart-table {
+  margin-top: 8px;
+}
+
+.chart-table summary {
+  padding: 6px 0;
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chart-table-scroll {
+  max-height: 320px;
+  overflow: auto;
+}
+
+.chart-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-table th,
+.chart-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.chart-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.chart-table tbody th {
+  font-weight: 600;
+}
+
+.chart-table .num {
+  text-align: right;
+}
+
+/* ---------------------------------------------------------------- Insights */
+
+.insights-body {
+  margin-top: 12px;
+}
+
+.insights-body > * + * {
+  margin-top: 12px;
+}
+
+.insights-loading {
+  min-height: 320px;
+}
+
+.period-nav {
+  margin-bottom: 0;
+}
+
+.period-nav .day-picker {
+  flex: 1;
+  justify-content: center;
+}
+
+.period-label {
+  flex: 1;
+  margin: 0;
+  font-weight: 700;
+  text-align: center;
+}
+
+.month-picker select {
+  min-height: 38px;
+  padding: 0 4px;
+  background: none;
+  border: 0;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.month-picker option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.card-intro {
+  margin: -4px 0 12px;
+}
+
+.chart-title {
+  margin: 16px 0 6px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.card-title + .chart-title,
+.card-intro + .chart-title {
+  margin-top: 4px;
+}
+
+.chart-gap {
+  height: 12px;
+}
+
+.progress-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.progress-link > .icon:first-child {
+  color: var(--primary);
+}
+
+/* Goal adherence: the same colours in the badge, the calendar and its legend. */
+.adherence-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--surface-2);
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.adherence-swatch {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.level-on {
+  background: var(--adherence-3);
+  color: var(--on-adherence-3);
+}
+
+.level-close {
+  background: var(--adherence-2);
+  color: var(--on-adherence-2);
+}
+
+.level-off {
+  background: var(--adherence-1);
+  color: var(--on-adherence-1);
+}
+
+.level-no_goal {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+.level-not_logged {
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+
+.adherence-swatch.level-not_logged,
+.adherence-swatch.level-no_goal {
+  border: 1px solid var(--border);
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.calendar-weekday {
+  padding-bottom: 2px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.calendar-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+button.calendar-cell {
+  cursor: pointer;
+}
+
+.calendar-cell.is-empty {
+  background: none;
+}
+
+.calendar-cell.is-future {
+  border: 1px dashed var(--border);
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.calendar-cell.is-today {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--text-muted);
+}
+
+.calendar-cell[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--text);
+}
+
+.calendar-readout {
+  min-height: 92px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border-radius: var(--radius);
+}
+
+.calendar-readout p {
+  margin: 0 0 6px;
+}
+
+.calendar-readout-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 12px 0 0;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  list-style: none;
+}
+
+.calendar-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* A total against its goal: the fill, and the goal as a tick. */
+.goal-meter {
+  position: relative;
+  height: 8px;
+  margin: 8px 0 6px;
+  background: var(--surface-2);
+  border-radius: 2px;
+}
+
+.goal-meter-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--series-color);
+  border-radius: 0 4px 4px 0;
+}
+
+.goal-meter-goal {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--text);
+}
+
+/* Macro split: one bar, 2px surface gaps between the parts. */
+.macro-bar {
+  display: flex;
+  gap: 2px;
+  height: 20px;
+  margin: 4px 0 12px;
+}
+
+.macro-segment {
+  min-width: 3px;
+  background: var(--series-color);
+}
+
+.macro-segment:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.macro-segment:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+.macro-segment:only-child {
+  border-radius: 4px;
+}
+
+.macro-segment.is-active {
+  opacity: 0.75;
+}
+
+.macro-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.macro-table th,
+.macro-table td {
+  padding: 7px 4px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.macro-table thead th {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.macro-table tbody th {
+  font-weight: 600;
+}
+
+.macro-table .num {
+  text-align: right;
+}
+
+.macro-table tr.is-active {
+  background: var(--surface-2);
+}
+
+.chart-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  background: var(--series-color);
+  border-radius: 3px;
+  vertical-align: -1px;
+}
+
+/* Ranked bars, each labelled with its count. */
+.bar-list {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar-list li {
+  display: contents;
+}
+
+.bar-list-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.bar-list-track {
+  height: 14px;
+}
+
+.bar-list-bar {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  background: var(--series-color);
+  border-radius: 0 4px 4px 0;
+}
+
+.bar-list-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }
