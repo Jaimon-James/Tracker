@@ -310,6 +310,11 @@ export interface AppSettings {
   restTimerSound: boolean;
   restTimerVibrate: boolean;
   onboardingComplete: boolean;
+  /**
+   * A goal update the user chose not to apply ("Keep current goals"), so it isn't
+   * offered again until the numbers change. See goalReview() in lib/goalPlans.ts.
+   */
+  dismissedGoalReview?: string;
   lastBackupAt?: Timestamp;
 }
 
