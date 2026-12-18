@@ -1,0 +1,212 @@
+[
+  {
+    "id": "treadmill-walk",
+    "name": "Treadmill walk",
+    "bodyPart": "cardio",
+    "primaryMuscle": "Heart and lungs",
+    "secondaryMuscles": ["Legs"],
+    "equipment": "machine",
+    "difficulty": "beginner",
+    "type": "cardio",
+    "tracking": "distance_time",
+    "purpose": "Easy cardio and a good warm-up; an incline makes it harder without running.",
+    "formCues": [
+      "Stand tall and walk naturally",
+      "Hold the rails only for balance",
+      "Raise the incline to work harder"
+    ],
+    "commonMistakes": [
+      "Leaning on the rails at a steep incline",
+      "Looking down at the feet"
+    ]
+  },
+  {
+    "id": "treadmill-run",
+    "name": "Treadmill run",
+    "bodyPart": "cardio",
+    "primaryMuscle": "Heart and lungs",
+    "secondaryMuscles": ["Legs"],
+    "equipment": "machine",
+    "difficulty": "intermediate",
+    "type": "cardio",
+    "tracking": "distance_time",
+    "purpose": "Running indoors at a steady pace or in intervals.",
+    "formCues": [
+      "Start with a few minutes of walking",
+      "Short, light steps landing under the body",
+      "Relax the shoulders and swing the arms"
+    ],
+    "commonMistakes": [
+      "Over-striding and landing hard on the heels",
+      "Starting too fast"
+    ]
+  },
+  {
+    "id": "outdoor-run",
+    "name": "Running (outdoors)",
+    "bodyPart": "cardio",
+    "primaryMuscle": "Heart and lungs",
+    "secondaryMuscles": ["Legs"],
+    "equipment": "other",
+    "difficulty": "intermediate",
+    "type": "cardio",
+    "tracking": "distance_time",
+    "purpose": "Running outside; builds fitness and burns energy.",
+    "formCues": [
+      "Warm up with a brisk walk",
+      "Run at a pace where you can still talk in short sentences",
+      "Increase distance gradually from week to week"
+    ],
+    "commonMistakes": [
+      "Adding distance too quickly",
+      "Skipping the warm-up"
+    ]
+  },
+  {
+    "id": "stationary-bike",
+    "name": "Stationary bike",
+    "bodyPart": "cardio",
+    "primaryMuscle": "Heart and lungs",
+    "secondaryMuscles": ["Quads", "Glutes"],
+    "equipment": "machine",
+    "difficulty": "beginner",
+    "type": "cardio",
+    "tracking": "distance_time",
+    "purpose": "Low-impact cardio that is easy on the joints; also a good warm-up before leg day.",
+    "formCues": [
+      "Set the seat so the knee is slightly bent at the bottom",
+      "Keep a steady cadence",
+      "Add resistance rather than bouncing in the saddle"
+    ],
+    "commonMistakes": [
+      "Seat too low, which strains the knees",
+      "Too little resistance"
+    ]
+  },
+  {
+    "id": "elliptical",
+    "name": "Elliptical",
+    "bodyPart": "cardio",
+    "primaryMuscle": "Heart and lungs",
+    "secondaryMuscles": ["Legs", "Arms"],
+    "equipment": "machine",
+    "difficulty": "beginner",
+    "type": "cardio",
+    "tracking": "time",
+    "purpose": "Smooth, low-impact cardio for the whole body.",
+    "formCues": [
+      "Stand tall with the whole foot on the pedals",
+      "Push and pull the handles",
+      "Use resistance to raise the effort"
+    ],
+    "commonMistakes": [
+      "Leaning on the handles",
+      "Coasting with no resistance"
+    ]
+  },
+  {
+    "id": "rowing-machine",
+    "name": "Rowing machine",
+    "bodyPart": "cardio",
+    "primaryMuscle": "Heart and lungs",
+    "secondaryMuscles": ["Back", "Legs", "Core"],
+    "equipment": "machine",
+    "difficulty": "intermediate",
+    "type": "cardio",
+    "tracking": "distance_time",
+    "purpose": "Full-body cardio that also works the back and legs.",
+    "formCues": [
+      "Push with the legs first, then lean back, then pull with the arms",
+      "Return in reverse: arms, body, then legs",
+      "Keep the back straight"
+    ],
+    "commonMistakes": [
+      "Pulling with the arms before the legs drive",
+      "Rounding the back at the catch"
+    ]
+  },
+  {
+    "id": "stair-climber",
+    "name": "Stair climber",
+    "bodyPart": "cardio",
+    "primaryMuscle": "Heart and lungs",
+    "secondaryMuscles": ["Glutes", "Quads", "Calves"],
+    "equipment": "machine",
+    "difficulty": "intermediate",
+    "type": "cardio",
+    "tracking": "time",
+    "purpose": "Climbing steps; hard cardio that also works the glutes and legs.",
+    "formCues": [
+      "Stand upright and step with the whole foot",
+      "Hold the rails lightly for balance only",
+      "Choose a speed you can keep without leaning"
+    ],
+    "commonMistakes": [
+      "Hanging on the rails",
+      "Taking tiny steps on the toes"
+    ]
+  },
+  {
+    "id": "jump-rope",
+    "name": "Jump rope",
+    "bodyPart": "cardio",
+    "primaryMuscle": "Heart and lungs",
+    "secondaryMuscles": ["Calves", "Shoulders"],
+    "equipment": "other",
+    "difficulty": "intermediate",
+    "type": "cardio",
+    "tracking": "time",
+    "purpose": "Skipping rope; quick, intense cardio that needs little space.",
+    "formCues": [
+      "Turn the rope with the wrists, elbows close",
+      "Small, quick jumps on the balls of the feet",
+      "Land softly"
+    ],
+    "commonMistakes": [
+      "Jumping too high",
+      "Swinging the whole arms"
+    ]
+  },
+  {
+    "id": "jumping-jacks",
+    "name": "Jumping jacks",
+    "bodyPart": "cardio",
+    "primaryMuscle": "Heart and lungs",
+    "secondaryMuscles": ["Calves", "Shoulders"],
+    "equipment": "bodyweight",
+    "difficulty": "beginner",
+    "type": "cardio",
+    "tracking": "time",
+    "purpose": "A simple cardio warm-up that raises the heart rate.",
+    "formCues": [
+      "Jump the feet apart while raising the arms overhead",
+      "Jump back together, arms down",
+      "Land softly on the balls of the feet"
+    ],
+    "commonMistakes": [
+      "Landing heavily on the heels",
+      "Going so fast that the arms only half lift"
+    ]
+  },
+  {
+    "id": "bike-sprints",
+    "name": "Bike sprint intervals",
+    "bodyPart": "cardio",
+    "primaryMuscle": "Heart and lungs",
+    "secondaryMuscles": ["Quads", "Glutes"],
+    "equipment": "machine",
+    "difficulty": "advanced",
+    "type": "cardio",
+    "tracking": "time",
+    "purpose": "Short all-out sprints with easy recovery between; builds fitness in little time.",
+    "formCues": [
+      "Warm up for 5 minutes",
+      "Sprint hard for 15–30 seconds, then pedal easily for 1–2 minutes",
+      "Repeat 4–8 times, then cool down"
+    ],
+    "commonMistakes": [
+      "Skipping the warm-up",
+      "Shortening the recovery so the sprints aren't hard"
+    ]
+  }
+]

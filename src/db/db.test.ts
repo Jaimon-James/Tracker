@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { RAW_EXERCISE_LIBRARY } from '../data/exerciseLibrary';
 import { setupTestDatabases } from '../test/databases';
 import { SCHEMA_V1 } from './db';
 import { ensureSeedData, getSeedVersion, SEED_VERSION } from './seed';
@@ -104,6 +105,48 @@ describe('seed data', () => {
     await ensureSeedData(database);
     expect(await database.settings.count()).toBe(1);
     expect(await database.meta.count()).toBe(1);
+    expect(await database.exercises.count()).toBe(RAW_EXERCISE_LIBRARY.length);
+  });
+
+  it('installs the built-in exercise library', async () => {
+    const database = freshDb();
+    await ensureSeedData(database, new Date(5));
+    expect(await database.exercises.get('barbell-bench-press')).toMatchObject({
+      name: 'Barbell bench press',
+      bodyPart: 'chest',
+      isCustom: false,
+      createdAt: 5,
+    });
+  });
+
+  it('adds the library when upgrading from version 1, keeping custom exercises', async () => {
+    const database = freshDb();
+    await database.settings.put({ ...DEFAULT_SETTINGS, theme: 'light' });
+    await database.meta.put({ key: 'seedVersion', value: 1 });
+    await database.exercises.put({
+      id: 'custom-my-row-1',
+      name: 'My row',
+      bodyPart: 'back',
+      primaryMuscle: 'Upper back',
+      secondaryMuscles: [],
+      equipment: 'cable',
+      difficulty: 'beginner',
+      type: 'compound',
+      tracking: 'weight_reps',
+      purpose: '',
+      formCues: [],
+      commonMistakes: [],
+      isCustom: true,
+      createdAt: 1,
+      updatedAt: 1,
+    });
+
+    await ensureSeedData(database);
+
+    expect(await getSeedVersion(database)).toBe(2);
+    expect(await database.exercises.count()).toBe(RAW_EXERCISE_LIBRARY.length + 1);
+    expect((await database.exercises.get('custom-my-row-1'))?.name).toBe('My row');
+    expect((await getSettings(database)).theme).toBe('light');
   });
 });
 

@@ -1,6 +1,9 @@
 import { useEffect, type ReactNode } from 'react';
 import { EmptyState } from '../components/EmptyState';
 import { ErrorBoundary } from '../components/ErrorBoundary';
+import { ExerciseDetailPage } from '../features/exercises/ExerciseDetailPage';
+import { ExerciseEditPage, ExerciseNewPage } from '../features/exercises/ExerciseFormPages';
+import { ExerciseLibraryPage } from '../features/exercises/ExerciseLibraryPage';
 import { FoodEntryPage } from '../features/food/FoodEntryPage';
 import { LogFoodPage } from '../features/food/LogFoodPage';
 import { GoalPlanPage } from '../features/goals/GoalPlanPage';
@@ -48,6 +51,10 @@ const ROUTES: readonly RouteDefinition[] = [
   { pattern: '/products/:id', render: ({ id }) => <ProductDetailPage productId={Number(id)} /> },
   { pattern: '/products/:id/edit', render: ({ id }) => <ProductEditPage productId={Number(id)} /> },
   { pattern: '/workout', render: () => <WorkoutPage /> },
+  { pattern: '/exercises', render: () => <ExerciseLibraryPage /> },
+  { pattern: '/exercises/new', render: () => <ExerciseNewPage /> },
+  { pattern: '/exercises/:id', render: ({ id }) => <ExerciseDetailPage exerciseId={id} /> },
+  { pattern: '/exercises/:id/edit', render: ({ id }) => <ExerciseEditPage exerciseId={id} /> },
   { pattern: '/insights', render: () => <InsightsPage /> },
   { pattern: '/settings', render: () => <SettingsPage /> },
   { pattern: '/goals', render: () => <GoalPlansPage /> },

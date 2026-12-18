@@ -8,7 +8,7 @@ A personal app for tracking **daily food intake** (calories and protein) and **g
 
 **Open the app:** https://jaimon-james.github.io/Tracker/
 
-> **Status:** milestones 1–5 of 10 are done. The app installs and works offline, sets up your profile on first launch, keeps a body-weight log, has a product database you can fill by scanning nutrition labels, logs what you eat on the Today screen, and sets daily calorie and protein goals from a cut, maintenance or bulk plan. The other screens show what each upcoming milestone adds. See [docs/ROADMAP.md](docs/ROADMAP.md) for progress and [CHANGELOG.md](CHANGELOG.md) for what each release changed.
+> **Status:** milestones 1–6 of 10 are done. The app installs and works offline, sets up your profile on first launch, keeps a body-weight log, has a product database you can fill by scanning nutrition labels, logs what you eat on the Today screen, sets daily calorie and protein goals from a cut, maintenance or bulk plan, and has an exercise library with form guidance. The other screens show what each upcoming milestone adds. See [docs/ROADMAP.md](docs/ROADMAP.md) for progress and [CHANGELOG.md](CHANGELOG.md) for what each release changed.
 
 ## What it does
 
@@ -27,9 +27,11 @@ A personal app for tracking **daily food intake** (calories and protein) and **g
   - Daily calorie and protein goals from six plans, from an aggressive cut to a bulk, worked out from your BMR and activity, with an explanation of each plan.
   - Today shows what is left of each goal. When your weight changes, the app offers to update the goals.
   - Safety warnings for goals below your BMR or weight loss faster than 1% a week. General guidance, not medical advice.
-- **Workouts** *(milestones 6–7)*:
-  - Choose the day's body parts (for example Chest + Triceps).
-  - Pick exercises from a library that runs from beginner to advanced, with form guidance.
+- **Exercise library** *(ready)*:
+  - 136 exercises for every body part, from beginner to advanced, each with its purpose, the muscles it works, form cues and common mistakes.
+  - Search and filter by body part, equipment and level; add your own exercises.
+- **Workouts** *(milestone 7)*:
+  - Choose the day's body parts (for example Chest + Triceps) and pick exercises from the library.
   - Log weight, reps and set type for every set, plus warm-ups and optional timers.
 - **Insights** *(milestone 8)*:
   - Daily, weekly and monthly trends.
@@ -91,7 +93,9 @@ src/
   db/           Database: schema and migrations (Dexie), types, seed data, and one
                 module per area (settings, profile, body weights)
   features/     One folder per area: onboarding, profile, weight, today, food, goals,
-                products, scan (label reader and parser), workout, insights, settings
+                products, scan (label reader and parser), exercises, workout, insights,
+                settings
+  data/         Built-in data: the exercise library (JSON, one file per body part)
   lib/          Plain helper functions (dates, units, portions, goal plans, validation,
                 storage)
   styles/       Global CSS and design tokens

@@ -1,0 +1,284 @@
+[
+  {
+    "id": "cable-pushdown",
+    "name": "Cable pushdown",
+    "bodyPart": "triceps",
+    "primaryMuscle": "Triceps",
+    "secondaryMuscles": [],
+    "equipment": "cable",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "The basic triceps isolation exercise; easy to learn and to load.",
+    "formCues": [
+      "Stand close to a high pulley with a straight or angled bar",
+      "Elbows tucked at your sides",
+      "Push down until the arms are straight",
+      "Let the bar rise to about chest height"
+    ],
+    "commonMistakes": [
+      "Elbows drifting forward and back",
+      "Leaning over the bar to push with bodyweight"
+    ]
+  },
+  {
+    "id": "rope-pushdown",
+    "name": "Rope pushdown",
+    "bodyPart": "triceps",
+    "primaryMuscle": "Triceps",
+    "secondaryMuscles": [],
+    "equipment": "cable",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "A pushdown with a rope that lets you spread the hands at the bottom for a stronger squeeze.",
+    "formCues": [
+      "Elbows at your sides",
+      "Push down and pull the rope ends apart at the bottom",
+      "Return slowly"
+    ],
+    "commonMistakes": [
+      "Flaring the elbows",
+      "Short reps"
+    ]
+  },
+  {
+    "id": "band-pushdown",
+    "name": "Band pushdown",
+    "bodyPart": "triceps",
+    "primaryMuscle": "Triceps",
+    "secondaryMuscles": [],
+    "equipment": "band",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "reps",
+    "purpose": "A pushdown with a band anchored high, for home or travel.",
+    "formCues": [
+      "Anchor the band above head height",
+      "Elbows tucked in",
+      "Push down to straight arms, return slowly"
+    ],
+    "commonMistakes": [
+      "Letting the band pull the elbows up",
+      "Hunching forward"
+    ]
+  },
+  {
+    "id": "bench-dip",
+    "name": "Bench dip",
+    "bodyPart": "triceps",
+    "primaryMuscle": "Triceps",
+    "secondaryMuscles": ["Front shoulders", "Chest"],
+    "equipment": "bodyweight",
+    "difficulty": "beginner",
+    "type": "compound",
+    "tracking": "reps",
+    "purpose": "A bodyweight triceps exercise using a bench behind you.",
+    "formCues": [
+      "Hands on the bench edge behind you, fingers forward",
+      "Keep the hips close to the bench",
+      "Lower until the upper arms are about parallel to the floor",
+      "Push back up to straight arms"
+    ],
+    "commonMistakes": [
+      "Dropping too low, which strains the shoulders",
+      "Moving the hips away from the bench"
+    ]
+  },
+  {
+    "id": "assisted-dip-machine",
+    "name": "Assisted dip (machine)",
+    "bodyPart": "triceps",
+    "primaryMuscle": "Triceps",
+    "secondaryMuscles": ["Chest", "Front shoulders"],
+    "equipment": "machine",
+    "difficulty": "beginner",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "Dips with a counterweight helping, to build up to bodyweight dips.",
+    "formCues": [
+      "Kneel or stand on the pad; more weight means more help",
+      "Torso fairly upright for triceps",
+      "Lower until the upper arms are about parallel",
+      "Press up to straight arms"
+    ],
+    "commonMistakes": [
+      "Forgetting that a higher number on the stack makes it easier",
+      "Shrugging at the bottom"
+    ]
+  },
+  {
+    "id": "overhead-dumbbell-extension",
+    "name": "Overhead dumbbell extension",
+    "bodyPart": "triceps",
+    "primaryMuscle": "Triceps (long head)",
+    "secondaryMuscles": [],
+    "equipment": "dumbbell",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "Works the long head of the triceps in a stretch, which pushdowns miss.",
+    "formCues": [
+      "Hold one dumbbell overhead with both hands",
+      "Lower it behind the head, elbows pointing up",
+      "Extend back up to straight arms"
+    ],
+    "commonMistakes": [
+      "Elbows flaring wide",
+      "Arching the lower back"
+    ]
+  },
+  {
+    "id": "dumbbell-kickback",
+    "name": "Dumbbell kickback",
+    "bodyPart": "triceps",
+    "primaryMuscle": "Triceps",
+    "secondaryMuscles": [],
+    "equipment": "dumbbell",
+    "difficulty": "beginner",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "A light isolation exercise that is hardest with the arm fully straight.",
+    "formCues": [
+      "Hinge forward, upper arm alongside the body",
+      "Straighten the arm behind you",
+      "Hold briefly, then bend back to 90°"
+    ],
+    "commonMistakes": [
+      "Swinging the weight",
+      "Letting the upper arm drop"
+    ]
+  },
+  {
+    "id": "skull-crusher",
+    "name": "Skull crusher",
+    "bodyPart": "triceps",
+    "primaryMuscle": "Triceps",
+    "secondaryMuscles": [],
+    "equipment": "barbell",
+    "difficulty": "intermediate",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "A lying triceps extension with an EZ bar; one of the best triceps builders.",
+    "formCues": [
+      "Lie on a bench, bar over the shoulders",
+      "Bend the elbows to lower the bar toward the forehead or just behind the head",
+      "Keep the upper arms still",
+      "Extend back up"
+    ],
+    "commonMistakes": [
+      "Elbows flaring out",
+      "Turning it into a press by moving the upper arms"
+    ]
+  },
+  {
+    "id": "close-grip-bench-press",
+    "name": "Close-grip bench press",
+    "bodyPart": "triceps",
+    "primaryMuscle": "Triceps",
+    "secondaryMuscles": ["Chest", "Front shoulders"],
+    "equipment": "barbell",
+    "difficulty": "intermediate",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "A bench press with a shoulder-width grip; a heavy compound for the triceps.",
+    "formCues": [
+      "Grip at shoulder width, not narrower",
+      "Elbows close to the body",
+      "Lower the bar to the lower chest",
+      "Press up to lockout"
+    ],
+    "commonMistakes": [
+      "A very narrow grip that strains the wrists",
+      "Flaring the elbows"
+    ]
+  },
+  {
+    "id": "overhead-cable-extension",
+    "name": "Overhead cable extension",
+    "bodyPart": "triceps",
+    "primaryMuscle": "Triceps (long head)",
+    "secondaryMuscles": [],
+    "equipment": "cable",
+    "difficulty": "intermediate",
+    "type": "isolation",
+    "tracking": "weight_reps",
+    "purpose": "Trains the triceps in a deep stretch with constant cable tension.",
+    "formCues": [
+      "Face away from the pulley, rope behind the head",
+      "Staggered stance, slight forward lean",
+      "Extend the arms forward and up",
+      "Return slowly into the stretch"
+    ],
+    "commonMistakes": [
+      "Moving the elbows a lot",
+      "Using a weight too heavy to reach full stretch"
+    ]
+  },
+  {
+    "id": "diamond-push-up",
+    "name": "Diamond push-up",
+    "bodyPart": "triceps",
+    "primaryMuscle": "Triceps",
+    "secondaryMuscles": ["Chest", "Front shoulders"],
+    "equipment": "bodyweight",
+    "difficulty": "intermediate",
+    "type": "compound",
+    "tracking": "reps",
+    "purpose": "A close-hand push-up that shifts the work to the triceps.",
+    "formCues": [
+      "Hands together under the chest, thumbs and index fingers touching",
+      "Body straight",
+      "Lower the chest to the hands, elbows back",
+      "Press up to straight arms"
+    ],
+    "commonMistakes": [
+      "Hips sagging",
+      "Elbows flaring straight out"
+    ]
+  },
+  {
+    "id": "triceps-dip",
+    "name": "Triceps dip",
+    "bodyPart": "triceps",
+    "primaryMuscle": "Triceps",
+    "secondaryMuscles": ["Chest", "Front shoulders"],
+    "equipment": "bodyweight",
+    "difficulty": "advanced",
+    "type": "compound",
+    "tracking": "reps",
+    "purpose": "A parallel-bar dip with an upright torso to load the triceps.",
+    "formCues": [
+      "Torso upright, elbows pointing back",
+      "Lower until the upper arms are about parallel",
+      "Keep the shoulders down",
+      "Press up to straight arms"
+    ],
+    "commonMistakes": [
+      "Leaning far forward, which turns it into a chest dip",
+      "Going too deep with tight shoulders"
+    ]
+  },
+  {
+    "id": "jm-press",
+    "name": "JM press",
+    "bodyPart": "triceps",
+    "primaryMuscle": "Triceps",
+    "secondaryMuscles": ["Chest"],
+    "equipment": "barbell",
+    "difficulty": "advanced",
+    "type": "compound",
+    "tracking": "weight_reps",
+    "purpose": "A cross between a close-grip press and a skull crusher; builds lockout strength.",
+    "formCues": [
+      "Close grip, elbows pointing toward the feet",
+      "Lower the bar toward the chin by bending the elbows and letting the bar travel down",
+      "Press back up along the same path",
+      "Start light to learn the path"
+    ],
+    "commonMistakes": [
+      "Letting the elbows flare",
+      "Going heavy before the movement feels natural"
+    ]
+  }
+]

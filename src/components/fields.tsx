@@ -151,6 +151,89 @@ export function DateField(props: InputFieldProps & { min?: string; max?: string 
   return <InputField {...props} type="date" />;
 }
 
+/** A dropdown for a fixed set of choices. */
+export function SelectField<T extends string>({
+  id,
+  label,
+  optional,
+  hint,
+  error,
+  flag,
+  value,
+  options,
+  onChange,
+}: FieldBaseProps & {
+  value: T;
+  options: readonly { value: T; label: string }[];
+  onChange: (value: T) => void;
+}) {
+  return (
+    <div className={fieldClass('field', error, flag)}>
+      <label className="field-label" htmlFor={id}>
+        {label}
+        <OptionalTag optional={optional} />
+      </label>
+      <select
+        id={id}
+        className="input select"
+        value={value}
+        onChange={(event) => onChange(event.target.value as T)}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy(id, hint, error, flag)}
+      >
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+      <FieldMessages id={id} hint={hint} error={error} flag={flag} />
+    </div>
+  );
+}
+
+/** Multi-line text, e.g. one form cue per line. */
+export function TextAreaField({
+  id,
+  label,
+  optional,
+  hint,
+  error,
+  flag,
+  value,
+  onChange,
+  rows = 4,
+  maxLength,
+  placeholder,
+}: FieldBaseProps & {
+  value: string;
+  onChange: (value: string) => void;
+  rows?: number;
+  maxLength?: number;
+  placeholder?: string;
+}) {
+  return (
+    <div className={fieldClass('field', error, flag)}>
+      <label className="field-label" htmlFor={id}>
+        {label}
+        <OptionalTag optional={optional} />
+      </label>
+      <textarea
+        id={id}
+        className="input textarea"
+        rows={rows}
+        maxLength={maxLength}
+        placeholder={placeholder}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy(id, hint, error, flag)}
+      />
+      <FieldMessages id={id} hint={hint} error={error} flag={flag} />
+    </div>
+  );
+}
+
 export interface RadioOption<T extends string> {
   value: T;
   label: string;

@@ -30,10 +30,10 @@ Each milestone is built on its own `feature/…` branch. Before it is merged int
   - [x] Six plans from aggressive cut to bulk, each with an explanation screen
   - [x] Protein target of 1.6–2.2 g/kg; warnings for goals below BMR and for losing more than ~1% of body weight a week; "not medical advice" note
   - [x] Recalculate when the profile or weight changes, and ask before applying
-- [ ] **6. Exercise library**
-  - [ ] Built-in library: 10–15 exercises per major body part, across beginner, intermediate and advanced
-  - [ ] Exercise detail screen: purpose, muscles worked, form cues, common mistakes
-  - [ ] Custom exercises: add, edit, delete
+- [x] **6. Exercise library** (`v0.6.0`)
+  - [x] Built-in library: 10–15 exercises per major body part, across beginner, intermediate and advanced
+  - [x] Exercise detail screen: purpose, muscles worked, form cues, common mistakes
+  - [x] Custom exercises: add, edit, delete
 - [ ] **7. Workout logging**
   - [ ] Multi-select body parts; split templates (Push/Pull/Legs, Bro split, Upper/Lower, custom)
   - [ ] Exercise picker filtered by body part, equipment and difficulty

@@ -1774,3 +1774,95 @@ button.list-row {
 .review-changes dd {
   font-variant-numeric: tabular-nums;
 }
+
+/* ----------------------------------------------------------- Exercises */
+
+.select {
+  appearance: auto;
+  padding-right: 10px;
+}
+
+.textarea {
+  min-height: 0;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.filter-selects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.filter-selects .input {
+  min-height: 44px;
+  font-size: 0.95rem;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: -4px 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-list li {
+  padding: 4px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.tag-list .level {
+  border-color: transparent;
+}
+
+.tag-list .level-beginner {
+  background: color-mix(in srgb, var(--primary) 18%, var(--surface-2));
+}
+
+.tag-list .level-intermediate {
+  background: color-mix(in srgb, var(--warning) 20%, var(--surface-2));
+}
+
+.tag-list .level-advanced {
+  background: color-mix(in srgb, var(--danger) 20%, var(--surface-2));
+}
+
+.card-text {
+  margin: 0;
+}
+
+.cue-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.cue-list li::marker {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.mistake-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mistake-list li {
+  display: flex;
+  gap: 8px;
+}
+
+.mistake-list .icon {
+  margin-top: 3px;
+  color: var(--danger);
+}

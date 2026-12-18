@@ -132,7 +132,12 @@ this.version(2)
 
 ## Seed data
 
-Built-in data is versioned separately from the schema, by `SEED_VERSION` in `src/db/seed.ts`; the installed version is stored in `meta` under `seedVersion`. Today that data is the default settings; the exercise library and split templates are added in milestones 6 and 7.
+Built-in data is versioned separately from the schema, by `SEED_VERSION` in `src/db/seed.ts`; the installed version is stored in `meta` under `seedVersion`.
+
+- **v1:** the default settings.
+- **v2:** the built-in exercise library: 136 exercises in `src/data/exercises/*.json`, one file per body part, checked by `parseExerciseLibrary()` in `src/lib/exercises.ts`. Built-in exercises have slug ids and `isCustom: false`; the user's own have `custom-…` ids, so seeding never touches them.
+
+Split templates are added in milestone 7.
 
 When a release adds built-in data, it bumps `SEED_VERSION` and adds a step. Each step runs once, in order, and never overwrites the user's data.
 
