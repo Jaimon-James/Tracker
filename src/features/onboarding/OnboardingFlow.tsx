@@ -16,6 +16,7 @@ import {
   type ProfileFormValues,
 } from '../profile/profileForm';
 import { WEIGHT_UNIT_OPTIONS } from '../profile/profileOptions';
+import { RestoreFromFile } from '../settings/RestoreFromFile';
 
 interface Step {
   id: 'welcome' | 'about' | 'body' | 'goal';
@@ -191,6 +192,10 @@ export function OnboardingFlow({ initialUnit }: { initialUnit: WeightUnit }) {
             <p className="muted small">
               Setup takes about a minute. You can change everything later in Settings.
             </p>
+            <div className="onboarding-restore">
+              <p className="muted small">Used Tracker before? Restore your backup instead.</p>
+              <RestoreFromFile chooseLabel="Restore from a backup" confirmReplace={false} />
+            </div>
           </>
         )}
 

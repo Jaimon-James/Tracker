@@ -21,6 +21,9 @@ import { BACKUP_TABLES, type BackupTable, type TableName } from './backupTables'
 export const BACKUP_APP = 'tracker';
 export const BACKUP_FORMAT = 1;
 
+/** The largest file the app reads as a backup: far more than years of daily logging. */
+export const MAX_BACKUP_BYTES = 100 * 1024 * 1024;
+
 export type Row = Record<string, unknown>;
 export type BackupTables = Record<TableName, Row[]>;
 
@@ -173,6 +176,11 @@ export function parseBackup(text: string, schemaVersion: number): ParseResult {
     if (error instanceof BackupError) return { ok: false, error: `This backup is damaged. ${error.message}` };
     throw error;
   }
+}
+
+/** How many rows each table of a backup holds. */
+export function tableCounts(tables: BackupTables): Record<TableName, number> {
+  return Object.fromEntries(Object.entries(tables).map(([name, rows]) => [name, rows.length])) as Record<TableName, number>;
 }
 
 /** What a backup holds, in words, for the restore screen: "412 foods logged", … */

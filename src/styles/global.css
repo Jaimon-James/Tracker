@@ -290,10 +290,6 @@ textarea {
   margin-top: 4px;
 }
 
-.coming-soon {
-  border-style: dashed;
-}
-
 .muted {
   color: var(--text-muted);
 }
@@ -1427,6 +1423,62 @@ textarea {
 .settings-status .icon {
   margin-top: 2px;
   color: var(--primary);
+}
+
+/* ---------------------------------------------------------- Backup */
+
+.restore {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.restore > .notice,
+.restore > .form-error {
+  justify-self: stretch;
+}
+
+.restore-preview {
+  justify-self: stretch;
+  padding: 12px 14px;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+}
+
+.restore-preview h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.restore-file {
+  margin: 2px 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.backup-contents {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.status-message {
+  margin-top: 12px;
+}
+
+.csv-list {
+  margin-top: 12px;
+}
+
+.onboarding-restore {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.onboarding-restore > p {
+  margin: 0;
 }
 
 /* ------------------------------------------------------------ Food log */

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useAppData } from '../../app/appData';
 import { checkForUpdates, type UpdateCheckResult } from '../../app/serviceWorker';
-import { ComingSoon } from '../../components/ComingSoon';
 import { Icon } from '../../components/Icon';
 import { Link } from '../../components/Link';
 import { PageHeader } from '../../components/PageHeader';
@@ -17,6 +16,7 @@ import {
 } from '../../lib/storage';
 import { formatDecimal, formatWeight } from '../../lib/units';
 import { activityLabel, sexLabel, WEIGHT_UNIT_OPTIONS } from '../profile/profileOptions';
+import { formatBackupTime } from './backupText';
 import { GoalSection } from './GoalSection';
 import { LabelReaderSection } from './LabelReaderSection';
 import { WorkoutSettingsSection } from './WorkoutSettingsSection';
@@ -149,7 +149,17 @@ export function SettingsPage() {
               <dd>{formatBytes(storage.usageBytes)}</dd>
             </div>
           )}
+          <div>
+            <dt>Last backup</dt>
+            <dd>{settings.lastBackupAt ? formatBackupTime(settings.lastBackupAt) : 'Never'}</dd>
+          </div>
         </dl>
+        <div className="button-row">
+          <Link to="/settings/backup" className="btn">
+            <Icon name="download" size={18} />
+            Backup and restore
+          </Link>
+        </div>
         {storage?.persisted === false && (
           <>
             <p className="muted small">
@@ -201,13 +211,6 @@ export function SettingsPage() {
           </p>
         )}
       </div>
-
-      <ComingSoon
-        title="More settings"
-        items={[
-          'Backup: export and import as JSON, CSV per table (milestone 9)',
-        ]}
-      />
     </>
   );
 }

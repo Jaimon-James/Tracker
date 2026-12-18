@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { backupContents, backupFileName, parseBackup } from './backupFormat';
+import { backupContents, backupFileName, parseBackup, tableCounts } from './backupFormat';
 import { BACKUP_TABLES } from './backupTables';
 import { SCHEMA_V1 } from './db';
 
@@ -39,6 +39,7 @@ describe('parseBackup', () => {
     expect(result.backup.appVersion).toBe('0.9.0');
     expect(result.backup.tables.foodLog).toHaveLength(1);
     expect(result.backup.tables.sets).toEqual([]);
+    expect(tableCounts(result.backup.tables)).toMatchObject({ foodLog: 1, sets: 0, settings: 1, profile: 1 });
     expect(Object.keys(result.backup.tables).sort()).toEqual(Object.keys(SCHEMA_V1).sort());
   });
 
