@@ -17,6 +17,7 @@ import {
 } from '../../lib/storage';
 import { formatDecimal, formatWeight } from '../../lib/units';
 import { activityLabel, sexLabel, WEIGHT_UNIT_OPTIONS } from '../profile/profileOptions';
+import { GoalSection } from './GoalSection';
 import { LabelReaderSection } from './LabelReaderSection';
 
 const THEME_OPTIONS = [
@@ -85,6 +86,9 @@ export function SettingsPage() {
           </Link>
         </div>
       </div>
+
+      <h2 className="section-title">Goal</h2>
+      <GoalSection />
 
       <h2 className="section-title">Units</h2>
       <div className="card">
@@ -197,7 +201,6 @@ export function SettingsPage() {
       <ComingSoon
         title="More settings"
         items={[
-          'Goal plan (milestone 5)',
           'Exercise timer and rest timer (milestone 7)',
           'Backup: export and import as JSON, CSV per table (milestone 9)',
         ]}

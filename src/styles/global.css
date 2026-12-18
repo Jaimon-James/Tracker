@@ -1678,3 +1678,99 @@ button.list-row {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
+
+/* --------------------------------------------------------------- Goals */
+
+.tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--primary) 18%, transparent);
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.plan-warning-icon {
+  color: var(--warning);
+}
+
+.plan-explainer p {
+  margin: 0 0 14px;
+}
+
+.plan-explainer p:last-child {
+  margin-bottom: 0;
+}
+
+.plan-explainer .card-title {
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+}
+
+.goal-figure {
+  font-size: 1.15rem;
+}
+
+.protein-field {
+  margin-top: 14px;
+}
+
+.range {
+  width: 100%;
+  min-height: var(--tap);
+  accent-color: var(--primary);
+}
+
+.warning-card {
+  border-color: var(--warning);
+}
+
+.warning-card .card-title .icon {
+  color: var(--warning);
+}
+
+.warning-card p {
+  margin: 0 0 12px;
+}
+
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: var(--tap);
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check-row input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--primary);
+}
+
+.disclaimer {
+  margin: 16px 4px;
+}
+
+.review-card {
+  margin-bottom: 12px;
+  border-color: var(--primary);
+}
+
+.review-card p {
+  margin: 0 0 8px;
+}
+
+.review-changes dd {
+  font-variant-numeric: tabular-nums;
+}

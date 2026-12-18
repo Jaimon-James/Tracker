@@ -14,7 +14,7 @@ const TABS: readonly Tab[] = [
   { path: '/products', label: 'Products', icon: 'package' },
   { path: '/workout', label: 'Workout', icon: 'dumbbell' },
   { path: '/insights', label: 'Insights', icon: 'chart' },
-  { path: '/settings', label: 'Settings', icon: 'settings' },
+  { path: '/settings', label: 'Settings', icon: 'settings', sections: ['/goals'] },
 ];
 
 export function BottomNav() {
